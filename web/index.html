@@ -468,7 +468,7 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
 .rubup-avatar-trigger{display:block;width:42px;height:42px;padding:0;border:0}
 .rubup-avatar-trigger .avatar{width:42px;height:42px;flex-basis:42px;border-radius:50%;background:linear-gradient(135deg,#38445f,#111827)}
 .rubup-avatar-trigger .profile-copy,.rubup-avatar-trigger .chevron{display:none}
-@media(max-width:390px){.rubup-header{gap:5px}.brand-slot{flex-basis:74px;min-width:64px}.brand-slot img{width:74px}.rubup-header .balance-area{padding:5px 6px;gap:4px}.rubup-header .star-token{width:26px;height:26px;flex-basis:26px}.rubup-header .balance-value{font-size:13px}.rubup-deposit{padding:11px 10px;font-size:11px}.rubup-header .profile-trigger,.rubup-avatar-trigger,.rubup-avatar-trigger .avatar{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:390px){.rubup-header{gap:5px}.brand-slot{flex-basis:74px;min-width:64px}.brand-slot img{width:74px}.rubup-header .balance-area{padding:5px 6px;gap:4px}.rubup-header .star-token{width:26px;height:26px;flex-basis:26px}.rubup-header .balance-value{font-size:14px}.rubup-deposit{padding:11px 10px;font-size:11px}.rubup-header .profile-trigger,.rubup-avatar-trigger,.rubup-avatar-trigger .avatar{width:36px;height:36px;flex-basis:36px}}
 .deposit-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:188px;margin:6px 0 15px;padding:22px 18px;border:1px solid #8e7dff99;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 78% 48%,#7546fa 0,#4524b5 32%,transparent 65%),linear-gradient(115deg,#17145a,#3122a0 52%,#202c91);box-shadow:0 12px 30px #090b1d88,inset 0 1px 0 #ffffff55}
 .deposit-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 25%,#ffffffb0 0 1px,transparent 2px),radial-gradient(circle at 68% 75%,#ffffff80 0 1px,transparent 2px),linear-gradient(130deg,transparent 35%,#9c7dff40 52%,transparent 70%);background-size:70px 80px,90px 90px,auto}
 .deposit-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:58%}
@@ -564,30 +564,30 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 
 /* Header alignment and compact Telegram Stars control */
-.rubup-header{width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:2px;padding-left:1px;padding-right:1px;overflow:visible}
+.rubup-header{width:100%;max-width:100%;min-width:0;box-sizing:border-box;gap:1px;padding-left:1px;padding-right:1px;overflow:visible}
 .rubup-header>*{min-width:0}
-.rubup-header .brand-slot{flex:1 1 0;min-width:0;max-width:105px}
-.rubup-header .balance-area{flex:0 0 auto;min-width:0;gap:5px;padding:5px 8px;box-sizing:border-box}
-.rubup-header .star-token{width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:transparent!important;box-shadow:none!important;overflow:visible}
+.rubup-header .brand-slot{flex:1 1 0;min-width:0;max-width:112px}
+.rubup-header .balance-area{flex:0 0 auto;min-width:0;gap:5px;padding:6px 8px;box-sizing:border-box;margin-right:-1px}
+.rubup-header .star-token{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:transparent!important;box-shadow:none!important;overflow:visible}
 .rubup-header .star-token:after{display:none!important;content:none!important;animation:none!important}
-.rubup-header .star-token img{width:15px;height:15px;filter:none!important;object-fit:contain}
-.rubup-header .balance-value{font-size:14px;line-height:1;font-weight:850}
+.rubup-header .star-token img{width:17px;height:17px;filter:none!important;object-fit:contain}
+.rubup-header .balance-value{font-size:15px;line-height:1;font-weight:850}
 .rubup-header .balance-chevron{display:block;width:13px;height:13px;flex:0 0 13px;margin:0;color:#dce4ff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.rubup-header .rubup-deposit{flex:0 0 auto;min-width:0;white-space:nowrap;padding:11px 12px}
-.rubup-header .profile-area{flex:0 0 36px;width:36px;min-width:36px;height:42px;overflow:visible}
-.rubup-header .rubup-avatar-trigger{width:36px;height:36px;min-width:36px;max-width:36px;overflow:hidden;border-radius:50%;box-sizing:border-box}
-.rubup-header .rubup-avatar-trigger .avatar{width:36px;height:36px;min-width:36px;max-width:36px;flex:0 0 36px;overflow:hidden;border-radius:50%;box-sizing:border-box}
+.rubup-header .rubup-deposit{flex:0 0 auto;min-width:0;white-space:nowrap;padding:12px 13px;margin-right:-1px}
+.rubup-header .profile-area{flex:0 0 39px;width:39px;min-width:39px;height:44px;overflow:visible}
+.rubup-header .rubup-avatar-trigger{width:39px;height:39px;min-width:39px;max-width:39px;overflow:hidden;border-radius:50%;box-sizing:border-box}
+.rubup-header .rubup-avatar-trigger .avatar{width:39px;height:39px;min-width:39px;max-width:39px;flex:0 0 39px;overflow:hidden;border-radius:50%;box-sizing:border-box}
 .rubup-header .rubup-avatar-trigger .avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 @media(max-width:390px){
  .rubup-header{gap:2px}
- .rubup-header .brand-slot{flex:1 1 0;min-width:0;max-width:76px}
- .rubup-header .balance-area{padding:4px 6px;gap:3px}
- .rubup-header .star-token{width:22px;height:22px;flex-basis:22px}
- .rubup-header .star-token img{width:14px;height:14px}
+ .rubup-header .brand-slot{flex:1 1 0;min-width:0;max-width:80px}
+ .rubup-header .balance-area{padding:5px 6px;gap:3px;margin-right:-1px}
+ .rubup-header .star-token{width:24px;height:24px;flex-basis:24px}
+ .rubup-header .star-token img{width:15px;height:15px}
  .rubup-header .balance-value{font-size:13px}
- .rubup-header .rubup-deposit{padding:10px 9px;font-size:11px}
- .rubup-header .profile-area{flex-basis:32px;width:32px;min-width:32px}
- .rubup-header .rubup-avatar-trigger,.rubup-header .rubup-avatar-trigger .avatar{width:32px;height:32px;min-width:32px;max-width:32px;flex-basis:32px}
+ .rubup-header .rubup-deposit{padding:11px 10px;font-size:11px;margin-right:-1px}
+ .rubup-header .profile-area{flex-basis:35px;width:35px;min-width:35px}
+ .rubup-header .rubup-avatar-trigger,.rubup-header .rubup-avatar-trigger .avatar{width:35px;height:35px;min-width:35px;max-width:35px;flex-basis:35px}
 }
 
 
@@ -766,7 +766,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .case-art>svg.rubup-inline-art{position:relative;z-index:2;width:100%;height:100%;border-radius:16px;object-fit:cover;object-position:center;filter:none}
 .game-tile-art>svg.rubup-inline-art{width:100%;height:100%;object-fit:contain;opacity:1;transform:translate3d(0,0,0)}
 .brand-slot>svg.rubup-inline-art{width:74px;max-width:82px;height:48px;object-fit:contain;object-position:left center}
-.star-token>svg.rubup-inline-art{width:15px;height:15px;max-width:none;flex:0 0 15px}
+.star-token>svg.rubup-inline-art{width:17px;height:17px;max-width:none;flex:0 0 17px}
 .case-price>svg.rubup-inline-art,.case-prize-value>svg.rubup-inline-art{width:13px;height:13px;max-width:none}
 .earn-payout-value>svg.rubup-inline-art{width:25px;height:25px;max-width:none}
 .bonus-hero-art>svg.rubup-inline-art,.giveaway-art>svg.rubup-inline-art{width:100%;height:100%;object-fit:contain}
