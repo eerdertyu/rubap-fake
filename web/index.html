@@ -601,6 +601,16 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
  .rubup-header .rubup-avatar-trigger,.rubup-header .rubup-avatar-trigger .avatar{width:32px;height:32px;min-width:32px;max-width:32px;flex-basis:32px}
 }
 
+
+/* Slow, subtle snowfall across the Mini App */
+.snowfall-layer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden;contain:strict}
+.snowflake{position:absolute;top:-14px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(255,255,255,var(--snow-opacity));box-shadow:0 0 5px rgba(255,255,255,.16);animation:snowDrift var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
+@keyframes snowDrift{0%{transform:translate3d(0,-5vh,0)}50%{transform:translate3d(var(--snow-sway),50vh,0)}100%{transform:translate3d(calc(var(--snow-sway)*-.45),110vh,0)}}
+.bottom-nav:after{content:"";position:absolute;z-index:4;pointer-events:none;left:-2px;right:-2px;top:-1px;height:13px;border-radius:24px 24px 0 0;background:radial-gradient(ellipse at 12% 100%,#f8fbff 0 3px,transparent 4px),radial-gradient(ellipse at 31% 100%,#f8fbff 0 4px,transparent 5px),radial-gradient(ellipse at 52% 100%,#f8fbff 0 3px,transparent 4px),radial-gradient(ellipse at 73% 100%,#f8fbff 0 4px,transparent 5px),radial-gradient(ellipse at 92% 100%,#f8fbff 0 3px,transparent 4px);filter:drop-shadow(0 2px 2px rgba(255,255,255,.14))}
+.upgrader-online{left:10px;top:10px;gap:6px;padding:6px 10px}
+.upgrader-online-count{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
+
 </style>
 </head>
 <body>
@@ -643,14 +653,14 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   <h2 class="home-section-title">Игры</h2>
   <section class="game-tiles" aria-label="Другие игры">
     <button class="game-tile upgrader" type="button" aria-label="Открыть Апгрейдер">
-      <span class="upgrader-online" aria-label="52 игрока онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="upgraderOnlineCount" aria-live="polite">52</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
+      <span class="upgrader-online" aria-label="1478 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="upgraderOnlineCount" aria-live="polite">1478</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
       <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/cherry-redo-pepe-chicken.webp" alt="" loading="eager" decoding="async"></span>
-      <span class="game-tile-title">Апгрейд &gt;</span>
+      <span class="game-tile-title">Апгрейд</span>
     </button>
     <button class="game-tile mines" type="button" aria-label="Открыть Крафты">
-      <span class="upgrader-online" aria-label="61 игрок онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="minesOnlineCount" aria-live="polite">61</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
+      <span class="upgrader-online" aria-label="621 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="minesOnlineCount" aria-live="polite">621</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
       <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/redo-craft.webp" alt="" loading="eager" decoding="async"></span>
-      <span class="game-tile-title">Коровка &gt;</span>
+      <span class="game-tile-title">Коровка</span>
     </button>
   </section>
   <section class="game-tiles extra-game-tiles" aria-label="Другие игры">
@@ -932,8 +942,8 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       window.setInterval(updateOnlineCount,9000+Math.random()*9000);
     },initialDelay);
   }
-  setupOnlineCounter('upgraderOnlineCount',52,52,73);
-  setupOnlineCounter('minesOnlineCount',61,52,73);
+  setupOnlineCounter('upgraderOnlineCount',1478,1460,1495);
+  setupOnlineCounter('minesOnlineCount',621,608,638);
   setupOnlineCounter('rocketOnlineCount',87,87,199);
   setupOnlineCounter('fishOnlineCount',12,12,34);
   setupOnlineCounter('pvpOnlineCount',34,25,48);
@@ -1172,6 +1182,25 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     });
   });
   document.querySelector('[data-home]')?.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+
+
+  // Decorative snowfall: gentle, low-density particles above content.
+  (function(){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const layer=document.createElement('div');layer.className='snowfall-layer';layer.setAttribute('aria-hidden','true');
+    const count=26;
+    for(let i=0;i<count;i++){
+      const flake=document.createElement('i');flake.className='snowflake';
+      flake.style.setProperty('--snow-x',(Math.random()*100)+'%');
+      flake.style.setProperty('--snow-size',(2+Math.random()*3)+'px');
+      flake.style.setProperty('--snow-opacity',(0.22+Math.random()*0.48).toFixed(2));
+      flake.style.setProperty('--snow-duration',(13+Math.random()*17)+'s');
+      flake.style.setProperty('--snow-delay',(-Math.random()*28)+'s');
+      flake.style.setProperty('--snow-sway',(-24+Math.random()*48)+'px');
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+  })();
 
   const multiplierCards=Array.from(document.querySelectorAll('.multiplier-card'));
   const runDuration=15000;
