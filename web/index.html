@@ -780,9 +780,10 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 /* Home promo carousel and real uploaded artwork */
 .promo-carousel{height:174px!important;margin:8px 0 18px!important;overflow:hidden!important;border-radius:22px;background:#17284b!important;touch-action:pan-y}
-.promo-slide{position:absolute;inset:0;display:none;align-items:center;padding:17px 18px;isolation:isolate}
-.promo-slide.active{display:flex;animation:promoFade .28s ease}
-@keyframes promoFade{from{opacity:.55;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-100%);transition:transform .48s cubic-bezier(.22,.75,.25,1),opacity .38s ease}
+.promo-slide.active{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
+.promo-slide.promo-leaving{visibility:visible;opacity:0;transform:translateX(100%);z-index:1}
+.promo-slide.promo-entering{visibility:visible;opacity:0;transform:translateX(-100%);z-index:2}
 .promo-slide:after{display:none!important}
 .promo-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .promo-copy{position:relative;z-index:2;max-width:70%;text-shadow:none}
@@ -2025,7 +2026,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   if(!slides.length)return;
   let active=0,timer=null,startX=null,startY=null;
   const carousel=document.querySelector('.promo-carousel');
-  function show(index){active=(index+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle('active',i===active));dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});}
+  function show(index){const next=(index+slides.length)%slides.length;if(next===active)return;const previous=slides[active],current=slides[next];previous.classList.remove('active');previous.classList.add('promo-leaving');current.classList.add('promo-entering');requestAnimationFrame(()=>{current.classList.remove('promo-entering');current.classList.add('active');});window.setTimeout(()=>previous.classList.remove('promo-leaving'),520);active=next;dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});}
   function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1),3000);}
   carousel?.addEventListener('touchstart',e=>{const t=e.touches&&e.touches[0];if(t){startX=t.clientX;startY=t.clientY;}},{passive:true});
   carousel?.addEventListener('touchend',e=>{const t=e.changedTouches&&e.changedTouches[0];if(!t||startX===null)return;const dx=t.clientX-startX,dy=t.clientY-startY;startX=null;startY=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart();}},{passive:true});
