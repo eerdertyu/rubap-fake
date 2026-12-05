@@ -17,9 +17,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 def main() -> None:
-    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    token = os.getenv("BOT_TOKEN")
     if not token:
-        raise RuntimeError("Установи переменную окружения TELEGRAM_BOT_TOKEN")
+        raise RuntimeError("Установи переменную окружения BOT_TOKEN")
 
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
