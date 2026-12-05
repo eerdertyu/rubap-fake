@@ -779,20 +779,20 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 
 /* Home promo carousel and real uploaded artwork */
-.promo-carousel{height:174px!important;margin:8px 0 18px!important;overflow:hidden!important;border-radius:22px;background:#17284b!important}
+.promo-carousel{height:174px!important;margin:8px 0 18px!important;overflow:hidden!important;border-radius:22px;background:#17284b!important;touch-action:pan-y}
 .promo-slide{position:absolute;inset:0;display:none;align-items:center;padding:17px 18px;isolation:isolate}
 .promo-slide.active{display:flex;animation:promoFade .28s ease}
 @keyframes promoFade{from{opacity:.55;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
-.promo-slide:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(5,13,28,.94) 0%,rgba(5,13,28,.76) 48%,rgba(5,13,28,.08) 100%)}
+.promo-slide:after{display:none!important}
 .promo-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.promo-copy{position:relative;z-index:2;max-width:70%;text-shadow:0 2px 10px #0008}
+.promo-copy{position:relative;z-index:2;max-width:70%;text-shadow:none}
 .promo-kicker{display:block;margin-bottom:7px;color:#b8d7ff;font-size:8px;font-weight:900;letter-spacing:1.1px}
 .promo-slide h1{margin:0 0 2px;font-size:27px;line-height:1;font-weight:950;letter-spacing:-.7px}
 .promo-slide p{margin:5px 0 0;font-size:12px;font-weight:750;color:#eef4ff}
 .promo-slide .deposit-hero-button{margin-top:12px;padding:8px 13px;font-size:10px;border-radius:13px}
-.promo-controls{position:absolute;z-index:5;left:0;right:0;bottom:7px;display:flex;align-items:center;justify-content:center;gap:14px}
-.promo-arrow{width:24px;height:24px;border:1px solid #ffffff45;border-radius:50%;background:#07162dbb;color:#fff;font-size:19px;line-height:1;display:grid;place-items:center}
-.deposit-hero-dots{position:static;display:flex;align-items:center;justify-content:center;gap:6px}
+.promo-controls{position:absolute;z-index:5;right:15px;bottom:12px;left:auto;display:flex;align-items:center;justify-content:flex-end;gap:0}
+.promo-arrow{display:none!important}
+.deposit-hero-dots{position:static;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:5px 7px;border-radius:20px;background:rgba(5,13,28,.22)}
 .deposit-hero-dots button{width:6px;height:6px;padding:0;border:0;border-radius:8px;background:#ffffff75}
 .deposit-hero-dots button[aria-current="true"]{width:19px;background:#fff}
 .home-game-tiles{margin-bottom:26px}
@@ -841,25 +841,21 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   <section class="deposit-hero promo-carousel" aria-label="Акции RubUP" aria-roledescription="карусель">
     <article class="promo-slide active" data-promo-slide="0">
       <img src="/static/images/gift.png" alt="" class="promo-image">
-      <div class="promo-copy"><h1>Подарок</h1><p>за пополнение</p><button class="deposit-hero-button" type="button">Пополнить <span>›</span></button></div>
+      <div class="promo-copy"><h1>Подарок</h1><p>за пополнение</p><button class="deposit-hero-button" type="button" data-promo-action="topup">Пополнить <span>›</span></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="1">
       <img src="/static/images/addfriend.jpg" alt="" class="promo-image">
       <div class="promo-copy"><span class="promo-kicker">РЕФЕРАЛЬНАЯ ПРОГРАММА</span><h1>1300 звёзд</h1><p>за каждого друга</p><button class="deposit-hero-button" type="button" data-promo-action="friends">Пригласить <span>›</span></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="2">
-      <img src="/static/images/kruticase.png" alt="" class="promo-image">
-      <div class="promo-copy"><span class="promo-kicker">КАЖДУЮ ПЯТНИЦУ</span><h1>До 9%</h1><p>кэшбек по пятницам</p><button class="deposit-hero-button" type="button" data-promo-action="cashback">Подробнее <span>›</span></button></div>
-    </article>
-    <article class="promo-slide" data-promo-slide="3">
       <img src="/static/images/prizido18000000.jpg" alt="" class="promo-image">
       <div class="promo-copy"><span class="promo-kicker">БОЛЬШОЙ РОЗЫГРЫШ</span><h1>500 NFT</h1><p>призы на 1 800 000</p><button class="deposit-hero-button" type="button" data-promo-action="raffle">Участвовать <span>›</span></button></div>
     </article>
-    <article class="promo-slide" data-promo-slide="4">
+    <article class="promo-slide" data-promo-slide="3">
       <img src="/static/images/kruticase.png" alt="" class="promo-image">
       <div class="promo-copy"><h1>Кейсы</h1><p>открывай и забирай призы</p><button class="deposit-hero-button" type="button" data-promo-action="cases">Открыть <span>›</span></button></div>
     </article>
-    <div class="promo-controls"><button type="button" class="promo-arrow" data-promo-prev aria-label="Предыдущая акция">‹</button><div class="deposit-hero-dots" aria-label="Выбрать акцию"><button type="button" data-promo-dot="0" aria-label="Акция 1" aria-current="true"></button><button type="button" data-promo-dot="1" aria-label="Акция 2" ></button><button type="button" data-promo-dot="2" aria-label="Акция 3" ></button><button type="button" data-promo-dot="3" aria-label="Акция 4" ></button><button type="button" data-promo-dot="4" aria-label="Акция 5" ></button></div><button type="button" class="promo-arrow" data-promo-next aria-label="Следующая акция">›</button></div>
+    <div class="promo-controls"><div class="deposit-hero-dots" aria-label="Выбрать акцию"><button type="button" data-promo-dot="0" aria-label="Акция 1" aria-current="true"></button><button type="button" data-promo-dot="1" aria-label="Акция 2"></button><button type="button" data-promo-dot="2" aria-label="Акция 3"></button><button type="button" data-promo-dot="3" aria-label="Акция 4"></button></div></div>
   </section>
   <section class="gifts-live" aria-label="Недавно выбитые подарки">
   <span class="gifts-live-label"><span class="gifts-live-heading"><span class="gifts-live-word">LIVE</span><i class="gifts-live-dot" aria-hidden="true"></i></span></span>
@@ -2027,11 +2023,12 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   const slides=[...document.querySelectorAll('[data-promo-slide]')];
   const dots=[...document.querySelectorAll('[data-promo-dot]')];
   if(!slides.length)return;
-  let active=0,timer=null;
+  let active=0,timer=null,startX=null,startY=null;
+  const carousel=document.querySelector('.promo-carousel');
   function show(index){active=(index+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle('active',i===active));dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});}
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1),6500);}
-  document.querySelector('[data-promo-prev]')?.addEventListener('click',()=>{show(active-1);restart();});
-  document.querySelector('[data-promo-next]')?.addEventListener('click',()=>{show(active+1);restart();});
+  function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1),3000);}
+  carousel?.addEventListener('touchstart',e=>{const t=e.touches&&e.touches[0];if(t){startX=t.clientX;startY=t.clientY;}},{passive:true});
+  carousel?.addEventListener('touchend',e=>{const t=e.changedTouches&&e.changedTouches[0];if(!t||startX===null)return;const dx=t.clientX-startX,dy=t.clientY-startY;startX=null;startY=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(active+(dx<0?1:-1));restart();}},{passive:true});
   dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.promoDot));restart();}));
   document.querySelectorAll('[data-promo-action]').forEach(button=>button.addEventListener('click',()=>{
     const action=button.dataset.promoAction;
