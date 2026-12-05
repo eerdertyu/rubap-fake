@@ -9,18 +9,18 @@
 1. Установи Python 3.10+.
 2. Установи зависимости: `pip install -r requirements.txt`.
 3. Создай бота через [@BotFather](https://t.me/BotFather) и получи токен.
-4. Передай токен через переменную окружения `TELEGRAM_BOT_TOKEN`.
+4. Передай токен через переменную окружения `BOT_TOKEN`.
 
 Linux/macOS:
 
 ```bash
-export TELEGRAM_BOT_TOKEN="твой-токен"
+export BOT_TOKEN="твой-токен"
 python bot.py
 ```
 
 Windows PowerShell:
 
 ```powershell
-$env:TELEGRAM_BOT_TOKEN="твой-токен"
+$env:BOT_TOKEN="твой-токен"
 python bot.py
 ```
