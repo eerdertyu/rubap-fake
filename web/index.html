@@ -611,6 +611,42 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .upgrader-online-count{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 
+
+/* Screenshot-matched online badges: compact dark glass + green status dot */
+.upgrader-online,
+.upgrader-online.rocket-online{
+  position:absolute!important;z-index:20!important;top:10px!important;left:10px!important;right:auto!important;
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  min-height:29px!important;padding:6px 11px!important;box-sizing:border-box!important;
+  border:1px solid rgba(255,255,255,.10)!important;border-radius:999px!important;
+  background:rgba(9,12,22,.76)!important;color:#fff!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.24)!important;
+  font-size:12px!important;font-weight:800!important;line-height:1!important;
+  -webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;
+}
+.upgrader-online-dot{width:8px!important;height:8px!important;flex:0 0 8px!important;background:#35e68b!important;box-shadow:0 0 8px rgba(53,230,139,.35)!important}
+.upgrader-online-count{min-width:0!important;text-align:left!important;font-variant-numeric:tabular-nums}
+.online-people-icon{display:none!important}
+.gifts-live-label{flex:0 0 42px!important;width:42px!important;height:100%!important;align-self:stretch!important;border-radius:20px!important;background:#26314f!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important}
+.gifts-live-label>.gifts-live-heading{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:none!important}
+.gifts-live-word{font-size:11px;font-weight:950;letter-spacing:1px;line-height:1}
+.gifts-live-dot{width:8px;height:8px;display:block;border-radius:50%;background:#35e68b;box-shadow:0 0 8px rgba(53,230,139,.45);animation:upgraderOnlinePulse 1.8s ease-out infinite}
+.gifts-live-wifi{display:none!important}
+.gift-live-item{flex:0 0 145px!important;width:145px!important;height:58px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;padding:6px 9px!important;border-radius:17px!important}
+.gift-live-art{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:11px!important}
+.gift-live-copy{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;font-size:12px!important;font-weight:750!important;line-height:1.05!important}
+.gift-live-copy>span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f5f6ff}
+.gift-live-copy strong{font-size:13px!important;font-weight:900!important;color:#59e8b3!important;white-space:nowrap}
+.game-tile{position:relative;overflow:hidden}
+.game-tile-art{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.game-tile-title{position:absolute;left:16px;right:12px;bottom:14px;z-index:2}
+@media(max-width:370px){
+ .upgrader-online,.upgrader-online.rocket-online{top:9px!important;left:9px!important;min-height:26px!important;padding:5px 8px!important;font-size:10px!important}
+ .gifts-live-label{flex-basis:38px!important;width:38px!important}
+ .gift-live-item{flex-basis:132px!important;width:132px!important;height:54px!important;padding:5px 7px!important}
+ .gift-live-art{width:38px!important;height:38px!important;flex-basis:38px!important}
+}
+
 </style>
 </head>
 <body>
@@ -647,13 +683,13 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     <div class="deposit-hero-dots"><i></i><i></i><i></i><i></i></div>
   </section>
   <section class="gifts-live" aria-label="Недавно выбитые подарки">
-  <span class="gifts-live-label"><span class="gifts-live-heading"><svg class="gifts-live-wifi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8.8a14.2 14.2 0 0 1 19 0"/><path d="M5.8 12.1a9.2 9.2 0 0 1 12.4 0"/><path d="M9.2 15.4a4.5 4.5 0 0 1 5.6 0"/><path d="M12 19.1h.01"/></svg><span>LIVE</span></span></span>
+  <span class="gifts-live-label"><span class="gifts-live-heading"><span class="gifts-live-word">LIVE</span><i class="gifts-live-dot" aria-hidden="true"></i></span></span>
   <div class="gifts-live-track" id="giftsLiveTrack" aria-live="off"></div>
 </section>
   <h2 class="home-section-title">Игры</h2>
   <section class="game-tiles" aria-label="Другие игры">
     <button class="game-tile upgrader" type="button" aria-label="Открыть Апгрейдер">
-      <span class="upgrader-online" aria-label="1478 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="upgraderOnlineCount" aria-live="polite">1478</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
+      <span class="upgrader-online" aria-label="1478 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="upgraderOnlineCount" aria-live="polite">1478</span></span>
       <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/cherry-redo-pepe-chicken.webp" alt="" loading="eager" decoding="async"></span>
       <span class="game-tile-title">Апгрейд</span>
     </button>
@@ -664,20 +700,20 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     </button>
   </section>
   <section class="game-tiles extra-game-tiles" aria-label="Другие игры">
-    <button class="game-tile rocket-card" type="button" aria-label="Ракетка">
-      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">621</span><span>играет</span></span>
+    <button class="game-tile rocket-card" type="button" aria-label="Открыть Ракетка">
+      <span class="upgrader-online" aria-label="621 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">621</span><span>играют</span></span>
       <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Ракетка</span>
     </button>
-    <button class="game-tile race-card" type="button" aria-label="Рейс">
-      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">360</span><span>играет</span></span>
+    <button class="game-tile race-card" type="button" aria-label="Открыть Рейс">
+      <span class="upgrader-online" aria-label="360 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">360</span><span>играют</span></span>
       <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Рейс</span>
     </button>
-    <button class="game-tile storm-card" type="button" aria-label="Шторм">
-      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">428</span><span>играет</span></span>
+    <button class="game-tile storm-card" type="button" aria-label="Открыть Шторм">
+      <span class="upgrader-online" aria-label="428 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">428</span><span>играют</span></span>
       <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Шторм</span>
     </button>
-    <button class="game-tile mines-card" type="button" aria-label="Мины">
-      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">146</span><span>играет</span></span>
+    <button class="game-tile mines-card" type="button" aria-label="Открыть Мины">
+      <span class="upgrader-online" aria-label="146 играют"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">146</span><span>играют</span></span>
       <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Мины</span>
     </button>
   </section>
