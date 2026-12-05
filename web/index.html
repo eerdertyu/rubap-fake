@@ -464,6 +464,72 @@ body.page-loading main,body.page-loading section,body.page-loading header{oversc
 .upgrader-play{cursor:pointer;transition:transform .15s,filter .15s}.upgrader-play:active{transform:scale(.985);filter:brightness(.92)}
 .upgrader-play:disabled{cursor:wait}
 @media(max-width:370px){.upgrader-screen{padding-left:11px;padding-right:11px}.upgrader-roulette-wrap{width:min(245px,75vw)}.upgrader-wheel-center{width:68px;height:68px}}
+
+/* RubUP home visual refresh */
+:root{--bg:#191f31;--purple:#7659f5;--muted:#aab2cb}
+html,body{background:#191f31}
+body{background:radial-gradient(1px 1px at 9% 12%,#ffffffa0 0 1px,transparent 1.8px),radial-gradient(1px 1px at 78% 18%,#ffffff88 0 1px,transparent 1.8px),radial-gradient(1.5px 1.5px at 42% 38%,#ffffff70 0 1px,transparent 2px),radial-gradient(1px 1px at 92% 63%,#ffffff88 0 1px,transparent 1.8px),#191f31;background-size:170px 190px,230px 250px,290px 310px,210px 220px,auto}
+main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
+.rubup-header{height:68px;display:flex;align-items:center;gap:7px;padding:4px 5px 10px;margin-bottom:8px}
+.brand-slot{display:flex;align-items:center;justify-content:flex-start;flex:0 1 112px;min-width:72px;height:48px;overflow:hidden}
+.brand-slot img{display:block;width:100%;max-width:112px;height:48px;object-fit:contain;object-position:left center}
+.header-online{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:850;letter-spacing:.2px}
+.header-online i{width:8px;height:8px;border-radius:50%;background:#57e7a5;box-shadow:0 0 10px #57e7a5}
+.rubup-header .balance-area{order:0;flex:0 0 auto;gap:6px;padding:6px 9px;border:1px solid #ffffff32;border-radius:22px;background:#171d30}
+.rubup-header .star-token{width:30px;height:30px;flex-basis:30px;border-radius:50%}
+.rubup-header .balance-value{font-size:15px}
+.balance-chevron{font-size:17px;color:#c5cbe0;margin-left:1px}
+.rubup-deposit{order:0;display:flex;align-items:center;gap:8px;padding:13px 15px;border:1px solid #a69aff80;border-radius:28px;background:linear-gradient(135deg,#7774ff,#7953ec);box-shadow:0 6px 18px #7455f54d,inset 0 1px 0 #ffffff60;font-size:13px}
+.rubup-deposit b{font-size:20px;line-height:12px}
+.rubup-header .profile-area{order:0;flex:0 0 auto;margin:0}
+.rubup-avatar-trigger{display:block;width:42px;height:42px;padding:0;border:0}
+.rubup-avatar-trigger .avatar{width:42px;height:42px;flex-basis:42px;border-radius:50%;background:linear-gradient(135deg,#38445f,#111827)}
+.rubup-avatar-trigger .profile-copy,.rubup-avatar-trigger .chevron{display:none}
+@media(max-width:390px){.rubup-header{gap:5px}.brand-slot{flex-basis:74px;min-width:64px}.brand-slot img{width:74px}.header-online{font-size:10px;gap:4px}.rubup-header .balance-area{padding:5px 6px;gap:4px}.rubup-header .star-token{width:26px;height:26px;flex-basis:26px}.rubup-header .balance-value{font-size:13px}.rubup-deposit{padding:11px 10px;font-size:11px}.rubup-header .profile-trigger,.rubup-avatar-trigger,.rubup-avatar-trigger .avatar{width:36px;height:36px;flex-basis:36px}}
+.deposit-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:188px;margin:6px 0 15px;padding:22px 18px;border:1px solid #8e7dff99;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 78% 48%,#7546fa 0,#4524b5 32%,transparent 65%),linear-gradient(115deg,#17145a,#3122a0 52%,#202c91);box-shadow:0 12px 30px #090b1d88,inset 0 1px 0 #ffffff55}
+.deposit-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 25%,#ffffffb0 0 1px,transparent 2px),radial-gradient(circle at 68% 75%,#ffffff80 0 1px,transparent 2px),linear-gradient(130deg,transparent 35%,#9c7dff40 52%,transparent 70%);background-size:70px 80px,90px 90px,auto}
+.deposit-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:58%}
+.deposit-hero-copy h1{margin:0;font-size:clamp(30px,8vw,42px);line-height:1;font-weight:950;letter-spacing:-1.6px}
+.deposit-hero-copy p{margin:8px 0 0;font-size:15px;font-weight:800}
+.deposit-hero-button{margin-top:42px;padding:13px 18px;border:1px solid #ffffff60;border-radius:28px;background:linear-gradient(135deg,#797aff,#8055ef);box-shadow:0 7px 20px #31209a88,inset 0 1px 0 #ffffff66;color:white;font:800 14px inherit;cursor:pointer}
+.deposit-hero-button span{font-size:20px;margin-left:7px}
+.deposit-hero-art{position:absolute;right:5%;top:13%;width:43%;height:72%;border:1px dashed #ffffff30;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff04);transform:rotate(5deg)}
+.deposit-hero-art:before{content:"";position:absolute;inset:15%;border-radius:18px;background:linear-gradient(145deg,#b4a0ff20,#3420a020);box-shadow:0 0 32px #9a7aff20}
+.deposit-hero-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.deposit-hero-dots i{width:6px;height:6px;border-radius:50%;background:#ffffff70}.deposit-hero-dots i:first-child{width:19px;border-radius:6px;background:#fff}
+.gifts-live{height:84px;width:100%;margin:0 0 24px;padding:0;gap:7px}
+.gifts-live-label{flex-basis:28px;height:78px;border:1px solid #ffffff28;border-radius:18px;background:linear-gradient(180deg,#313c5e,#202a44);color:#e4e9ff;font-size:12px}
+.gifts-live-heading{gap:0}.gifts-live-wifi{display:none}
+.gifts-live-track{gap:8px;overflow-x:auto;scrollbar-width:none}.gifts-live-track::-webkit-scrollbar{display:none}
+.gift-live-item{flex:0 0 142px;width:142px;height:76px;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:7px;border-radius:18px;border:1px solid #a28bff90;background:linear-gradient(135deg,#392d6c,#7951db)!important;box-shadow:0 5px 15px #0005,inset 0 1px 0 #ffffff55}
+.gift-live-item:before{content:"";width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:linear-gradient(135deg,#8b5cff,#182c75);box-shadow:inset 0 1px 0 #ffffff55}
+.gift-live-item img{display:none}
+.gift-live-copy{display:flex;flex-direction:column;gap:5px;min-width:0;color:#fff;font-size:12px;font-weight:800}
+.gift-live-copy strong{color:#69edc1;font-size:14px;white-space:nowrap}
+.gift-live-item:nth-child(4n+2){background:linear-gradient(135deg,#193a72,#326fd3)!important;border-color:#76b9ff99}
+.gift-live-item:nth-child(4n+3){background:linear-gradient(135deg,#6e263b,#c33c61)!important;border-color:#ff8aa799}
+.gift-live-item:nth-child(4n){background:linear-gradient(135deg,#174a43,#27936e)!important;border-color:#7be6b899}
+.gift-live-item:nth-child(4n+2):before{background:linear-gradient(135deg,#55c9ff,#243b8d)}
+.gift-live-item:nth-child(4n+3):before{background:linear-gradient(135deg,#ff9eae,#7a2241)}
+.gift-live-item:nth-child(4n):before{background:linear-gradient(135deg,#8cf0bd,#176b56)}
+.home-section-title{margin:0 2px 14px;font-size:27px;font-weight:950;letter-spacing:-.7px}
+.game-tiles{gap:12px;margin-bottom:22px}
+.game-tile{aspect-ratio:.86;border-radius:25px;overflow:hidden;background-image:none!important;background-color:#382052;box-shadow:0 8px 20px #0005,inset 0 1px 0 #ffffff55}
+.game-tile:before{background:linear-gradient(155deg,#ffffff10,transparent 35%,#080b1c88)}
+.game-tile:nth-child(2){background-color:#254c80}.game-tile:nth-child(3){background-color:#3e286c}.game-tile:nth-child(4){background-color:#682a48}
+.game-tile-art{inset:14% 7% 25%;border:1px dashed #ffffff22;border-radius:18px;background:linear-gradient(145deg,#ffffff0b,#00000008)}
+.game-tile-art img{opacity:0}
+.game-tile-title{font-size:22px;padding:0 14px 15px}
+.upgrader-online{top:12px;left:12px}
+.bottom-nav{width:calc(100% - 30px);max-width:680px;bottom:calc(14px + var(--safe-bottom));padding:8px;border-radius:34px;background:linear-gradient(180deg,#34416b,#202b4d 60%,#19233f);border:1px solid #8291c8;box-shadow:0 8px 0 #111a31,0 13px 26px #0008,inset 0 2px 0 #ffffff45;gap:4px}
+.bottom-nav:after{content:"";position:absolute;top:-3px;left:5%;right:5%;height:8px;border-radius:50%;background:#e8efff;opacity:.92;filter:blur(1px)}
+.nav-item{min-height:54px;border-radius:28px;color:#b9c3df;font-size:14px;font-weight:850;gap:0;padding:8px 4px}
+.nav-icon{display:none}
+.nav-item.active{color:#fff;background:linear-gradient(145deg,#6977b7,#48568d);border-color:#9ca9e0;box-shadow:inset 0 1px 0 #ffffff55,0 3px 8px #111a3a}
+.nav-item span:last-child{font-size:14px}
+@media(max-width:370px){.deposit-hero{min-height:174px;padding:18px 15px}.deposit-hero-copy h1{font-size:31px}.deposit-hero-button{margin-top:32px;padding:12px 15px}.gifts-live{height:78px}.gift-live-item{flex-basis:128px;width:128px;height:70px}.gift-live-item:before{width:42px;height:42px;flex-basis:42px}.bottom-nav{width:calc(100% - 24px)}.nav-item{min-height:50px;font-size:12px}.nav-item span:last-child{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.deposit-hero:after,.gift-live-item,.bottom-nav{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -474,58 +540,51 @@ body.page-loading main,body.page-loading section,body.page-loading header{oversc
 </div>
 
 
-<div class="brand-logo-wrap" aria-label="Логотип RubUP"><img class="brand-logo" src="/static/rubup-logo.svg" alt="RubUP"></div>
-<header class="top-header" aria-label="Профиль и баланс">
+<header class="top-header rubup-header" aria-label="Профиль и баланс">
+  <a class="brand-slot" href="#" aria-label="RubUP" data-home><img src="/static/rubup-logo.svg" alt="RubUP"></a>
+  <div class="header-online"><i></i><span>7 479</span></div>
+  <div class="balance-area" aria-label="Баланс Telegram Stars">
+    <span class="star-token"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/stars-telegram.png" alt=""></span>
+    <span class="balance-value"><span id="starsBalanceValue">0</span></span>
+    <span class="balance-chevron">⌄</span>
+  </div>
+  <button class="deposit-button rubup-deposit" type="button" aria-label="Пополнить баланс"><span>Пополнить</span><b>›</b></button>
   <div class="profile-area">
-    <button class="profile-trigger" id="profileTrigger" type="button" aria-expanded="false" aria-controls="profileMenu">
+    <button class="profile-trigger rubup-avatar-trigger" id="profileTrigger" type="button" aria-expanded="false" aria-controls="profileMenu" aria-label="Профиль Telegram">
       <span class="avatar" id="headerAvatar" aria-hidden="true">?</span>
       <span class="profile-copy"><span class="profile-name" id="headerName">Гость</span><span class="profile-hint" id="headerHint">Ваш профиль</span></span>
       <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
     </button>
-    <button class="deposit-button" type="button" aria-label="Пополнить баланс">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H20v14H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 8h16M16 12h4"/><circle cx="16" cy="12" r=".6" fill="currentColor" stroke="none"/></svg>Пополнить
-    </button>
     <div class="profile-menu" id="profileMenu" role="menu" aria-label="Меню профиля">
-      <div class="menu-user">
-        <span class="avatar" id="menuAvatar" aria-hidden="true">?</span>
-        <span class="menu-user-copy"><span class="menu-user-name" id="menuName">Гость</span><span class="menu-user-caption" id="menuUsername">Telegram Mini App</span></span>
-      </div>
-      <button class="menu-item" type="button" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z" transform="translate(-1 -1)"/></svg>Настройки<span class="soon">Скоро</span></button>
-      <a class="menu-item" href="https://t.me/rubup?direct" target="_blank" rel="noopener noreferrer" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 3v-14Z"/><path d="M8 9h8M8 13h5"/></svg>Поддержка</a>
-      <a class="menu-item" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v12H4z"/><path d="m4 8 8 6 8-6"/></svg>Наш канал</a>
+      <div class="menu-user"><span class="avatar" id="menuAvatar">?</span><span class="menu-user-copy"><span class="menu-user-name" id="menuName">Гость</span><span class="menu-user-caption" id="menuUsername">Telegram Mini App</span></span></div>
+      <button class="menu-item" type="button" role="menuitem">Настройки <span class="soon">Скоро</span></button>
+      <a class="menu-item" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer" role="menuitem">Поддержка</a>
     </div>
-  </div>
-  <div class="balance-area" aria-label="Ваш баланс: 1000 звёзд">
-    <span class="star-token"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/stars-telegram.png" alt="" aria-hidden="true"></span>
-    <span class="balance-copy"><span class="balance-label">Ваш баланс</span><span class="balance-value"><span id="starsBalanceValue">1000</span><span class="balance-unit">⭐</span></span></span>
   </div>
 </header>
 
-<section class="gifts-live" aria-label="Недавно выбитые подарки">
+
+<main id="gamesScreen" aria-label="Главная область">
+  <section class="deposit-hero" aria-label="Подарок за пополнение">
+    <div class="deposit-hero-copy"><h1>Подарок</h1><p>за пополнение</p><button class="deposit-hero-button" type="button">Пополнить <span>›</span></button></div>
+    <div class="deposit-hero-art" aria-hidden="true"></div>
+    <div class="deposit-hero-dots"><i></i><i></i><i></i><i></i></div>
+  </section>
+  <section class="gifts-live" aria-label="Недавно выбитые подарки">
   <span class="gifts-live-label"><span class="gifts-live-heading"><svg class="gifts-live-wifi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8.8a14.2 14.2 0 0 1 19 0"/><path d="M5.8 12.1a9.2 9.2 0 0 1 12.4 0"/><path d="M9.2 15.4a4.5 4.5 0 0 1 5.6 0"/><path d="M12 19.1h.01"/></svg><span>LIVE</span></span></span>
   <div class="gifts-live-track" id="giftsLiveTrack" aria-live="off"></div>
 </section>
-<main id="gamesScreen" aria-label="Главная область">
-  <section class="game-hero" aria-label="Игры">
-    <div class="game-hero-copy">
-      <div class="game-hero-badges"><span class="game-hero-eyebrow"><svg class="flame-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.2 2.7-1.2 4.1-2.4 5.8C8.4 10.2 7.2 11.6 7.2 14a4.8 4.8 0 0 0 9.6 0c0-3.1-2-6.9-4.8-11.2Z"/><path class="flame-core" d="M12 12.2c-.1 1.1-1.5 2.1-1.5 3.5a1.5 1.5 0 0 0 3 0c0-1.1-.6-2.2-1.5-3.5Z"/></svg><span>ХИТ</span></span><span class="upgrader-online rocket-online" aria-label="87 игроков онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="rocketOnlineCount" aria-live="polite">87</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span></div>
-      <h1 class="game-hero-title">ИГРА-РАКЕТА &gt;</h1>
-    </div>
-    <img class="game-hero-rocket" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/chpic.su_-_StellarRocketRO_020-ezgif.com-tgs-to-webp-converter.webp" alt="" fetchpriority="high">
-    <div class="multiplier-card one" data-start="12.1" data-target="89.34" aria-label="Множитель">x12.1</div>
-    <div class="multiplier-card two" data-start="27.82" data-target="54.77" aria-label="Множитель">x27.82</div>
-    <div class="multiplier-card three" data-start="1.12" data-target="67.93" aria-label="Множитель">x1.12</div>
-  </section>
+  <h2 class="home-section-title">Игры</h2>
   <section class="game-tiles" aria-label="Другие игры">
     <button class="game-tile upgrader" type="button" aria-label="Открыть Апгрейдер">
       <span class="upgrader-online" aria-label="52 игрока онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="upgraderOnlineCount" aria-live="polite">52</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
       <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/cherry-redo-pepe-chicken.webp" alt="" loading="eager" decoding="async"></span>
-      <span class="game-tile-title">Апгрейдер &gt;</span>
+      <span class="game-tile-title">Апгрейд &gt;</span>
     </button>
     <button class="game-tile mines" type="button" aria-label="Открыть Крафты">
       <span class="upgrader-online" aria-label="61 игрок онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="minesOnlineCount" aria-live="polite">61</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
       <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/redo-craft.webp" alt="" loading="eager" decoding="async"></span>
-      <span class="game-tile-title">Крафты &gt;</span>
+      <span class="game-tile-title">Коровка &gt;</span>
     </button>
   </section>
   <section class="fish-hero" aria-label="Игра Рыба">
@@ -706,11 +765,10 @@ body.page-loading main,body.page-loading section,body.page-loading header{oversc
 <div id="caseDropPopup" class="case-drop-popup" role="dialog" aria-live="polite" aria-label="Возможный дроп" hidden><div class="case-drop-popup-top"><span class="case-drop-popup-kicker">ВОЗМОЖНЫЙ ДРОП</span><button type="button" class="case-drop-close" aria-label="Закрыть">×</button></div><h3 id="caseDropTitle"></h3><div id="caseDropList" class="case-drop-list"></div><span class="case-drop-autoclose">Окно закроется автоматически</span></div>
 
 <nav class="bottom-nav" aria-label="Основная навигация">
-<button class="nav-item active" type="button" data-tab="games" aria-current="page">
-<span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.35 5.65l-.8 2.75a2.3 2.3 0 0 1-3.8 1.05L13.8 15h-3.6l-2.45 2.45a2.3 2.3 0 0 1-3.8-1.05l-.8-2.75A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8 10.5v4M6 12.5h4M16 11.5h.01M18 14h.01"/></svg></span><span>Игры</span></button>
-<button class="nav-item" type="button" data-tab="cases"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16v11H4z"/><path d="M3 5.5h18v4H3zM12 5.5v14"/><path d="M12 5.5C8 5.5 6.2 4.8 6.7 2.9 7.3 1 10.6 2 12 5.5Zm0 0c4 0 5.8-.7 5.3-2.6C16.7 1 13.4 2 12 5.5Z"/></svg></span><span>Кейсы</span></button>
-<button class="nav-item" type="button" data-tab="earn"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5 13h6l-.5 8.5L19 10h-6l.5-7.5Z"/><path d="M4 4.5 5 6M19 17l1 1.5"/></svg></span><span>Заработок</span></button>
-<button class="nav-item" type="button" data-tab="bonuses"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14.4 8l5.3.8-3.85 3.75.9 5.3L12 15.35l-4.75 2.5.9-5.3L4.3 8.8 9.6 8 12 3.2Z"/><path d="m19.2 2 .5 1.4 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5.5-1.4Z"/></svg></span><span>Бонусы</span></button>
+<button class="nav-item active" type="button" data-tab="games" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.35 5.65l-.8 2.75a2.3 2.3 0 0 1-3.8 1.05L13.8 15h-3.6l-2.45 2.45a2.3 2.3 0 0 1-3.8-1.05l-.8-2.75A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8 10.5v4M6 12.5h4M16 11.5h.01M18 14h.01"/></svg></span><span>Игры</span></button>
+<button class="nav-item" type="button" data-tab="cases"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16v11H4zM3 5.5h18v4H3zM12 5.5v14"/></svg></span><span>Кейсы</span></button>
+<button class="nav-item" type="button" data-tab="earn"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7l8 4 8-4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span><span>Задания</span></button>
+<button class="nav-item" type="button" data-tab="bonuses"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8L12 3Z"/></svg></span><span>Бонусы</span></button>
 </nav>
 <script>
 (function(){
