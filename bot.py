@@ -1,8 +1,13 @@
 import os
 import logging
+import hashlib
+import hmac
+import json
+import time
+from urllib.parse import parse_qsl
 from threading import Thread
 
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import Application, CommandHandler, ContextTypes
 
@@ -24,6 +29,44 @@ server = Flask(
 @server.get("/")
 def index():
     return send_from_directory(WEB_DIR, "index.html")
+
+
+def verify_telegram_init_data(init_data: str):
+    token = os.getenv("BOT_TOKEN", "")
+    if not token or not init_data:
+        return None
+    try:
+        pairs = dict(parse_qsl(init_data, keep_blank_values=True))
+        received_hash = pairs.pop("hash", "")
+        if not received_hash:
+            return None
+        data_check_string = "\\n".join(f"{key}={value}" for key, value in sorted(pairs.items()))
+        secret_key = hmac.new(b"WebAppData", token.encode(), hashlib.sha256).digest()
+        calculated = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(calculated, received_hash):
+            return None
+        auth_date = int(pairs.get("auth_date", "0"))
+        if time.time() - auth_date > 86400 or auth_date > time.time() + 60:
+            return None
+        user = json.loads(pairs.get("user", "{}"))
+        return user if isinstance(user, dict) and user.get("id") else None
+    except (ValueError, TypeError, json.JSONDecodeError):
+        return None
+
+
+@server.post("/api/auth")
+def auth():
+    payload = request.get_json(silent=True) or {}
+    user = verify_telegram_init_data(str(payload.get("init_data", "")))
+    if not user:
+        return jsonify({"ok": False, "error": "invalid_telegram_init_data"}), 401
+    return jsonify({"ok": True, "user": {
+        "id": user.get("id"),
+        "first_name": user.get("first_name", ""),
+        "last_name": user.get("last_name", ""),
+        "username": user.get("username", ""),
+        "photo_url": user.get("photo_url", ""),
+    }})
 
 
 @server.get("/api/health")
