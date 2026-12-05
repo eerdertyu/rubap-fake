@@ -530,6 +530,57 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
 @media(max-width:370px){.deposit-hero{min-height:174px;padding:18px 15px}.deposit-hero-copy h1{font-size:31px}.deposit-hero-button{margin-top:32px;padding:12px 15px}.gifts-live{height:78px}.gift-live-item{flex-basis:128px;width:128px;height:70px}.gift-live-item:before{width:42px;height:42px;flex-basis:42px}.bottom-nav{width:calc(100% - 24px)}.nav-item{min-height:50px;font-size:12px}.nav-item span:last-child{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.deposit-hero:after,.gift-live-item,.bottom-nav{animation:none;transition:none}}
 
+
+/* Phone-first Telegram Mini App layout */
+html{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+#gamesScreen,.upgrader-screen,.rocket-game-screen,.case-detail-screen{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+#gamesScreen{padding-left:12px;padding-right:12px}
+.top-header{width:100%;max-width:100%;min-width:0}
+.game-tiles{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.game-tile{min-width:0;width:100%;aspect-ratio:.86;overflow:hidden}
+.game-tile-art{max-width:100%;overflow:hidden}
+.gifts-live{width:100%;max-width:100%;margin-left:0;margin-right:0;gap:6px;overflow:hidden}
+.gifts-live-track{width:0;min-width:0;flex:1 1 auto;gap:6px;overflow:hidden;touch-action:pan-y}
+.gift-live-item{flex:0 0 88px;width:88px;height:72px;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:5px;padding:5px;border-radius:14px}
+.gift-live-item:before{width:34px;height:42px;flex:0 0 34px;border-radius:9px}
+.gift-live-art{width:34px;height:42px;flex:0 0 34px;border-radius:9px;background:linear-gradient(145deg,#a88bff,#38256d)}
+.gift-live-copy{min-width:0;gap:4px;font-size:10px;line-height:1.05;overflow:hidden}
+.gift-live-copy>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gift-live-copy strong{font-size:11px;white-space:nowrap}
+.deposit-hero,.home-section-title,.game-tiles{max-width:100%}
+.deposit-hero{margin-left:0;margin-right:0}
+.rubup-header{width:100%;min-width:0;overflow:visible}
+@media(max-width:430px){
+  #gamesScreen{padding-left:10px;padding-right:10px}
+  .rubup-header{gap:5px}
+  .brand-slot{flex:0 1 82px;min-width:58px}
+  .brand-slot img{max-width:82px}
+  .header-online{font-size:10px}
+  .rubup-header .balance-area{min-width:0}
+  .rubup-deposit{white-space:nowrap}
+  .game-tiles{gap:9px}
+  .game-tile{border-radius:22px}
+  .gifts-live{height:74px}
+}
+@media(max-width:370px){
+  .brand-slot{flex-basis:68px;min-width:52px}
+  .brand-slot img{max-width:68px}
+  .header-online{font-size:9px}
+  .rubup-deposit{padding:10px 8px;font-size:10px}
+  .rubup-header .balance-area{padding:4px 5px}
+  .gift-live-item{flex-basis:82px;width:82px;height:68px;padding:4px}
+  .gift-live-item:before,.gift-live-art{width:30px;height:38px;flex-basis:30px}
+}
+.rocket-card{background-image:linear-gradient(145deg,#092e70,#21146a 55%,#090f27)!important}
+.race-card{background-image:linear-gradient(145deg,#174e76,#39206d 55%,#111b36)!important}
+.storm-card{background-image:linear-gradient(145deg,#382078,#182e72 55%,#10182e)!important}
+.mines-card{background-image:linear-gradient(145deg,#17604f,#17436d 55%,#10182e)!important}
+.rocket-card .game-tile-art{background:radial-gradient(circle at 50% 45%,#69caff55,transparent 58%)}
+.race-card .game-tile-art{background:radial-gradient(circle at 50% 45%,#f5c66b55,transparent 58%)}
+.storm-card .game-tile-art{background:radial-gradient(circle at 50% 45%,#a78bfa55,transparent 58%)}
+.mines-card .game-tile-art{background:radial-gradient(circle at 50% 45%,#64e5b455,transparent 58%)}
+
 </style>
 </head>
 <body>
@@ -587,21 +638,22 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
       <span class="game-tile-title">Коровка &gt;</span>
     </button>
   </section>
-  <section class="fish-hero" aria-label="Игра Рыба">
-    <span class="upgrader-online fish-online" aria-label="12 игроков онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="fishOnlineCount" aria-live="polite">12</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
-    <span class="game-hero-eyebrow"><svg class="flame-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.2 2.7-1.2 4.1-2.4 5.8C8.4 10.2 7.2 11.6 7.2 14a4.8 4.8 0 0 0 9.6 0c0-3.1-2-6.9-4.8-11.2Z"/><path class="flame-core" d="M12 12.2c-.1 1.1-1.5 2.1-1.5 3.5a1.5 1.5 0 0 0 3 0c0-1.1-.6-2.2-1.5-3.5Z"/></svg><span>ХИТ</span></span><div class="fish-hero-copy"><h2 class="fish-hero-title">Рыба &gt;</h2></div>
-    <img class="fish-hero-art" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/fish-pink.webp" alt="" loading="eager" decoding="async">
-  </section>
-  <section class="game-tiles extra-game-tiles" aria-label="ПвП и Мины">
-    <button class="game-tile pvp-tile" type="button" aria-label="Открыть ПвП с игроками">
-      <span class="upgrader-online" aria-label="34 игрока онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="pvpOnlineCount" aria-live="polite">34</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
-      <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/mamont.webp" alt="" loading="eager" decoding="async"></span>
-      <span class="game-tile-title">ПвП с игроками &gt;</span>
+  <section class="game-tiles extra-game-tiles" aria-label="Другие игры">
+    <button class="game-tile rocket-card" type="button" aria-label="Ракетка">
+      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">621</span><span>играет</span></span>
+      <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Ракетка</span>
     </button>
-    <button class="game-tile mines-tile" type="button" aria-label="Открыть Мины">
-      <span class="upgrader-online" aria-label="46 игроков онлайн"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="minesGameOnlineCount" aria-live="polite">46</span><img class="online-people-icon" src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/images/person-online.svg" alt="" aria-hidden="true"></span>
-      <span class="game-tile-art"><img src="https://raw.githubusercontent.com/KsiziDev/Mini-app/main/assets/videos/heart-pink.webp" alt="" loading="eager" decoding="async"></span>
-      <span class="game-tile-title">Мины &gt;</span>
+    <button class="game-tile race-card" type="button" aria-label="Рейс">
+      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">360</span><span>играет</span></span>
+      <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Рейс</span>
+    </button>
+    <button class="game-tile storm-card" type="button" aria-label="Шторм">
+      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">428</span><span>играет</span></span>
+      <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Шторм</span>
+    </button>
+    <button class="game-tile mines-card" type="button" aria-label="Мины">
+      <span class="upgrader-online"><span class="upgrader-online-dot"></span><span class="upgrader-online-count">146</span><span>играет</span></span>
+      <span class="game-tile-art" aria-hidden="true"></span><span class="game-tile-title">Мины</span>
     </button>
   </section>
 </main>
@@ -1050,8 +1102,8 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
     }
 
     function trimLiveGifts(){
-      const itemWidth=150;
-      const visibleCount=Math.max(1,Math.floor((giftsTrack.clientWidth+5)/itemWidth));
+      const itemWidth=100;
+      const visibleCount=Math.min(4,Math.max(1,Math.floor((giftsTrack.clientWidth+5)/itemWidth)+1));
       while(giftsTrack.children.length>visibleCount){
         const removed=giftsTrack.lastElementChild;
         if(removed && removed.contains(activeGiftImage)) activeGiftImage=null;
@@ -1079,7 +1131,7 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
 
     // Restore the gift videos. Existing gifts stay on a captured still frame;
     // only the newest gift's animated WebP is allowed to play.
-    for(let i=0;i<14;i++) addLiveGift(false);
+    for(let i=0;i<4;i++) addLiveGift(false);
     if(window.ResizeObserver){
       new ResizeObserver(trimLiveGifts).observe(giftsTrack);
     }else{
