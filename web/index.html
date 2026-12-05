@@ -1050,7 +1050,7 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
     }
 
     function trimLiveGifts(){
-      const itemWidth=41;
+      const itemWidth=150;
       const visibleCount=Math.max(1,Math.floor((giftsTrack.clientWidth+5)/itemWidth));
       while(giftsTrack.children.length>visibleCount){
         const removed=giftsTrack.lastElementChild;
@@ -1059,38 +1059,21 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
       }
     }
 
+    const liveNames=['Yura','МАРИК','Ksizi','Mira','Alex','Nika','Dima','Lena','Vlad','Sofi','Max','Eva'];
+    const livePrices=['23,4','19,45','20,12','3,16','8,75','12,9','5,42','31,6','2,85','16,4'];
     function addLiveGift(shouldAnimate){
       const item=document.createElement('span');
       item.className='gift-live-item';
       const giftColor=giftColors[giftSequence%giftColors.length];
-      item.style.backgroundColor=giftBackgrounds[giftColor]||giftBackgrounds.gray;
-      const image=document.createElement('img');
-      image.alt='';
-      image.setAttribute('aria-hidden','true');
-      image.decoding='async';
-      image.loading='eager';
-      image.dataset.animatedSrc=giftAssets[giftSequence%giftAssets.length];
-      item.appendChild(image);
-      giftsTrack.prepend(item);
-      giftSequence++;
-      if(shouldAnimate){
-        pauseActiveGift();
-        activeGiftImage=image;
-        image.addEventListener('load',function onLoad(){
-          image.removeEventListener('load',onLoad);
-          if(activeGiftImage!==image) freezeGiftImage(image);
-        });
-        image.addEventListener('error',function(){
-          if(activeGiftImage===image) activeGiftImage=null;
-        },{once:true});
-        image.src=image.dataset.animatedSrc;
-      }else{
-        image.addEventListener('load',function onLoad(){
-          image.removeEventListener('load',onLoad);
-          if(activeGiftImage!==image) freezeGiftImage(image);
-        });
-        image.src=image.dataset.animatedSrc;
-      }
+      item.style.backgroundColor=giftBackgrounds[giftColor]||giftBackgrounds.violet;
+      const name=liveNames[Math.floor(Math.random()*liveNames.length)];
+      const price=livePrices[Math.floor(Math.random()*livePrices.length)];
+      const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
+      const copy=document.createElement('span');copy.className='gift-live-copy';
+      const username=document.createElement('span');username.textContent=name;
+      const amount=document.createElement('strong');amount.textContent=price+' ◆';
+      copy.append(username,amount);item.append(art,copy);giftsTrack.prepend(item);giftSequence++;
+      if(shouldAnimate){item.animate([{opacity:0,transform:'translateX(-12px) scale(.94)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});}
       trimLiveGifts();
     }
 
@@ -1104,16 +1087,6 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
     }
     // Start animation on the newest visible gift after the initial still frames
     // have loaded, without briefly animating every gift at once.
-    const firstGift=giftsTrack.firstElementChild&&giftsTrack.firstElementChild.querySelector('img');
-    if(firstGift){
-      firstGift.addEventListener('load',function onLoad(){
-        firstGift.removeEventListener('load',onLoad);
-        if(activeGiftImage!==firstGift){
-          activeGiftImage=firstGift;
-          firstGift.src=firstGift.dataset.animatedSrc;
-        }
-      });
-    }
     function scheduleNextGift(){
       window.setTimeout(function(){
         addLiveGift(true);
@@ -1122,6 +1095,16 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
     }
     scheduleNextGift();
   }
+
+
+  document.querySelectorAll('.rubup-deposit,.deposit-hero-button').forEach(function(button){
+    button.addEventListener('click',function(){
+      const target=document.getElementById('topupScreen')||document.getElementById('depositScreen');
+      if(target){target.hidden=false;target.scrollIntoView({behavior:'smooth',block:'start'});}
+      else{const tg=window.Telegram&&window.Telegram.WebApp;if(tg&&tg.showAlert)tg.showAlert('Пополнение будет доступно после подключения платёжного провайдера.');}
+    });
+  });
+  document.querySelector('[data-home]')?.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
 
   const multiplierCards=Array.from(document.querySelectorAll('.multiplier-card'));
   const runDuration=15000;
