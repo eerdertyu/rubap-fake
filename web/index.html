@@ -2042,6 +2042,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     const action=button.dataset.promoAction;
     if(action==='friends'){document.querySelector('[data-tab="earn"]')?.click();return;}
     if(action==='cases'){document.querySelector('[data-tab="cases"]')?.click();return;}
+    if(action==='cashback'){document.querySelector('[data-tab="bonuses"]')?.click();return;}
     if(action==='raffle'){document.querySelector('[data-tab="bonuses"]')?.click();return;}
     const topup=document.querySelector('.deposit-hero-button:not([data-promo-action])');if(topup)topup.click();
   }));
