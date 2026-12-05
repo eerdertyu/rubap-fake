@@ -797,8 +797,8 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .deposit-hero-dots button[aria-current="true"]{width:19px;background:#fff}
 .home-game-tiles{margin-bottom:26px}
 .game-tile{overflow:hidden!important;aspect-ratio:1/1.05}
-.game-tile-art{position:absolute!important;inset:0!important;display:block!important;width:100%;height:100%;z-index:0;pointer-events:none}
-.game-tile-art img{display:block!important;width:100%;height:100%;opacity:1!important;visibility:visible!important;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 10px #0008) saturate(1.08)}\n.game-tile-art .game-character-overlay{position:absolute;right:2%;bottom:16%;width:62%;height:65%;object-fit:contain;filter:drop-shadow(0 8px 12px #0009)}
+.game-tile-art{position:absolute!important;inset:0 0 13%!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%;height:auto!important;z-index:0;pointer-events:none;overflow:visible}
+.game-tile-art img{display:block!important;flex:0 1 auto;width:94%!important;height:94%!important;max-width:100%;max-height:100%;opacity:1!important;visibility:visible!important;object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 5px 10px #0008) saturate(1.08)}\n.game-tile-art .game-character-overlay{position:absolute;right:2%;bottom:16%;width:62%;height:65%;object-fit:contain;filter:drop-shadow(0 8px 12px #0009)}
 .game-tile:before{z-index:1!important;background:linear-gradient(180deg,rgba(4,12,23,.02) 18%,rgba(4,12,23,.05) 42%,rgba(4,12,23,.86) 100%)!important}
 .game-tile .upgrader-online,.game-tile .game-tile-title{position:relative;z-index:2}
 .game-tile .game-tile-title{display:block;padding:0 12px 12px;font-size:16px;font-weight:900;text-shadow:0 2px 8px #000}
@@ -848,7 +848,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       <div class="promo-copy"><span class="promo-kicker">РЕФЕРАЛЬНАЯ ПРОГРАММА</span><h1>1300 звёзд</h1><p>за каждого друга</p><button class="deposit-hero-button" type="button" data-promo-action="friends">Пригласить <span>›</span></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="2">
-      <img src="/static/images/pink.png" alt="" class="promo-image">
+      <img src="/static/images/kruticase.png" alt="" class="promo-image">
       <div class="promo-copy"><span class="promo-kicker">КАЖДУЮ ПЯТНИЦУ</span><h1>До 9%</h1><p>кэшбек по пятницам</p><button class="deposit-hero-button" type="button" data-promo-action="cashback">Подробнее <span>›</span></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="3">
@@ -899,9 +899,9 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       <span class="upgrader-online"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">406</span><span>играют</span></span>
       <span class="game-tile-art"><img src="/static/images/rocket.png" alt="" loading="lazy"><img class="game-character-overlay" src="/static/images/Dom%20cow.png" alt="" loading="lazy"></span><span class="game-tile-title">Ракетка</span>
     </button>
-    <button class="game-tile cases-card" type="button" data-coming-game="Кейсы">
+    <button class="game-tile cases-card" type="button" data-coming-game="Pinco">
       <span class="upgrader-online"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">3815</span><span>играют</span></span>
-      <span class="game-tile-art"><img src="/static/images/kruticase.png" alt="" loading="lazy"></span><span class="game-tile-title">Кейсы</span>
+      <span class="game-tile-art"><img src="/static/images/pink.png" alt="" loading="lazy"></span><span class="game-tile-title">Pinco</span>
     </button>
     <button class="game-tile race-card" type="button" data-coming-game="Рейс">
       <span class="upgrader-online"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">372</span><span>играют</span></span>
