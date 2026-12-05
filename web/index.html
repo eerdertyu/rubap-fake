@@ -491,7 +491,7 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
 .deposit-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:58%}
 .deposit-hero-copy h1{margin:0;font-size:clamp(30px,8vw,42px);line-height:1;font-weight:950;letter-spacing:-1.6px}
 .deposit-hero-copy p{margin:8px 0 0;font-size:15px;font-weight:800}
-.deposit-hero-button{margin-top:42px;padding:13px 18px;border:1px solid #ffffff60;border-radius:28px;background:linear-gradient(135deg,#797aff,#8055ef);box-shadow:0 7px 20px #31209a88,inset 0 1px 0 #ffffff66;color:white;font:800 14px inherit;cursor:pointer}
+.deposit-hero-button{margin-top:42px;padding:13px 18px;border:1px solid #ffffff60;border-radius:28px;background:linear-gradient(135deg,#797aff,#8055ef);box-shadow:0 7px 20px #31209a88,inset 0 1px 0 #ffffff66;color:white;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .deposit-hero-button span{font-size:20px;margin-left:7px}
 .deposit-hero-art{position:absolute;right:5%;top:13%;width:43%;height:72%;border:1px dashed #ffffff30;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff04);transform:rotate(5deg)}
 .deposit-hero-art:before{content:"";position:absolute;inset:15%;border-radius:18px;background:linear-gradient(145deg,#b4a0ff20,#3420a020);box-shadow:0 0 32px #9a7aff20}
@@ -1146,7 +1146,7 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
   const casePrizesGrid=document.getElementById('casePrizesGrid');
   const casePrizeCount=document.getElementById('casePrizeCount');
   const starsBalanceValue=document.getElementById('starsBalanceValue');
-  const balanceArea=document.querySelector('.balance-area[aria-label^="Ваш баланс"]');
+  const balanceArea=document.querySelector('.balance-area[aria-label^="Баланс Telegram"]');
   const caseListElements=Array.from(casesScreen.children).filter(function(el){return el!==caseDetail;});
   let starsBalance=1000,activeCase=null,caseSpinning=false,caseSkipping=false,spinTimeout=null,skipTimeout=null,currentWinner=null,caseSoundContext=null,rouletteSoundFrame=null,lastSoundCardIndex=-1,finishCurrentSpin=null;
   function playCaseSound(type){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;if(!caseSoundContext)caseSoundContext=new AudioCtx();if(caseSoundContext.state==='suspended')caseSoundContext.resume();const ctx=caseSoundContext,now=ctx.currentTime;if(type==='spin'){const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type='square';osc.frequency.setValueAtTime(1450,now);osc.frequency.exponentialRampToValueAtTime(620,now+.045);filter.type='bandpass';filter.frequency.setValueAtTime(1800,now);filter.Q.value=1.4;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.004);gain.gain.exponentialRampToValueAtTime(.0001,now+.055);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.06);return;}const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(type==='win'?880:640,now);if(type==='win')osc.frequency.exponentialRampToValueAtTime(1180,now+.12);gain.gain.setValueAtTime(.045,now);gain.gain.exponentialRampToValueAtTime(.001,now+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.19);}catch(e){}}
