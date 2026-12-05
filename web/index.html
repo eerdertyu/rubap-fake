@@ -458,8 +458,6 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
 .rubup-header{height:68px;display:flex;align-items:center;gap:7px;padding:4px 5px 10px;margin-bottom:8px}
 .brand-slot{display:flex;align-items:center;justify-content:flex-start;flex:0 1 112px;min-width:72px;height:48px;overflow:hidden}
 .brand-slot img{display:block;width:100%;max-width:112px;height:48px;object-fit:contain;object-position:left center}
-.header-online{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:850;letter-spacing:.2px}
-.header-online i{width:8px;height:8px;border-radius:50%;background:#57e7a5;box-shadow:0 0 10px #57e7a5}
 .rubup-header .balance-area{order:0;flex:0 0 auto;gap:6px;padding:6px 9px;border:1px solid #ffffff32;border-radius:22px;background:#171d30}
 .rubup-header .star-token{width:30px;height:30px;flex-basis:30px;border-radius:50%}
 .rubup-header .balance-value{font-size:15px}
@@ -470,7 +468,7 @@ main#gamesScreen{padding:0 10px calc(112px + var(--safe-bottom))}
 .rubup-avatar-trigger{display:block;width:42px;height:42px;padding:0;border:0}
 .rubup-avatar-trigger .avatar{width:42px;height:42px;flex-basis:42px;border-radius:50%;background:linear-gradient(135deg,#38445f,#111827)}
 .rubup-avatar-trigger .profile-copy,.rubup-avatar-trigger .chevron{display:none}
-@media(max-width:390px){.rubup-header{gap:5px}.brand-slot{flex-basis:74px;min-width:64px}.brand-slot img{width:74px}.header-online{font-size:10px;gap:4px}.rubup-header .balance-area{padding:5px 6px;gap:4px}.rubup-header .star-token{width:26px;height:26px;flex-basis:26px}.rubup-header .balance-value{font-size:13px}.rubup-deposit{padding:11px 10px;font-size:11px}.rubup-header .profile-trigger,.rubup-avatar-trigger,.rubup-avatar-trigger .avatar{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:390px){.rubup-header{gap:5px}.brand-slot{flex-basis:74px;min-width:64px}.brand-slot img{width:74px}.rubup-header .balance-area{padding:5px 6px;gap:4px}.rubup-header .star-token{width:26px;height:26px;flex-basis:26px}.rubup-header .balance-value{font-size:13px}.rubup-deposit{padding:11px 10px;font-size:11px}.rubup-header .profile-trigger,.rubup-avatar-trigger,.rubup-avatar-trigger .avatar{width:36px;height:36px;flex-basis:36px}}
 .deposit-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:188px;margin:6px 0 15px;padding:22px 18px;border:1px solid #8e7dff99;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 78% 48%,#7546fa 0,#4524b5 32%,transparent 65%),linear-gradient(115deg,#17145a,#3122a0 52%,#202c91);box-shadow:0 12px 30px #090b1d88,inset 0 1px 0 #ffffff55}
 .deposit-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 82% 25%,#ffffffb0 0 1px,transparent 2px),radial-gradient(circle at 68% 75%,#ffffff80 0 1px,transparent 2px),linear-gradient(130deg,transparent 35%,#9c7dff40 52%,transparent 70%);background-size:70px 80px,90px 90px,auto}
 .deposit-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:58%}
@@ -541,7 +539,6 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   .rubup-header{gap:5px}
   .brand-slot{flex:0 1 82px;min-width:58px}
   .brand-slot img{max-width:82px}
-  .header-online{font-size:10px}
   .rubup-header .balance-area{min-width:0}
   .rubup-deposit{white-space:nowrap}
   .game-tiles{gap:9px}
@@ -551,7 +548,6 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 @media(max-width:370px){
   .brand-slot{flex-basis:68px;min-width:52px}
   .brand-slot img{max-width:68px}
-  .header-online{font-size:9px}
   .rubup-deposit{padding:10px 8px;font-size:10px}
   .rubup-header .balance-area{padding:4px 5px}
   .gift-live-item{flex-basis:82px;width:82px;height:68px;padding:4px}
@@ -586,7 +582,6 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 @media(max-width:390px){
  .rubup-header{gap:4px}
  .rubup-header .brand-slot{flex:1 1 0;min-width:0;max-width:76px}
- .rubup-header .header-online{font-size:9px;gap:4px}
  .rubup-header .balance-area{padding:4px 6px;gap:3px}
  .rubup-header .star-token{width:22px;height:22px;flex-basis:22px}
  .rubup-header .star-token img{width:14px;height:14px}
@@ -821,7 +816,6 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 <header class="top-header rubup-header" aria-label="Профиль и баланс">
   <a class="brand-slot" href="#" aria-label="RubUP" data-home><svg class="rubup-inline-art" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 92" role="img" aria-labelledby="ru1-title"><title id="ru1-title">RubUP</title><defs><linearGradient id="ru1-u" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8eaff"/></linearGradient><linearGradient id="ru1-y" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe76b"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs><g font-family="Arial, sans-serif" font-weight="900" font-style="italic" letter-spacing="-5"><text x="8" y="67" font-size="68" fill="url(#ru1-u)">Rub</text><text x="143" y="67" font-size="68" fill="url(#ru1-y)">UP</text></g><path d="M154 77q36 8 68-7" fill="none" stroke="#ffc928" stroke-width="5" stroke-linecap="round"/><path d="m218 62 8 8-11 3" fill="none" stroke="#ffc928" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="header-online"><i></i><span>7 479</span></div>
   <div class="balance-area" aria-label="Баланс Telegram Stars">
     <span class="star-token"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="starGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="starFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="starSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#starFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg></span>
     <span class="balance-value"><span id="starsBalanceValue">0</span></span>
