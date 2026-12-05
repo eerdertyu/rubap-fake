@@ -2032,6 +2032,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.promoDot));restart();}));
   document.querySelectorAll('[data-promo-action]').forEach(button=>button.addEventListener('click',()=>{
     const action=button.dataset.promoAction;
+    if(action==='topup')return;
     if(action==='friends'){document.querySelector('[data-tab="earn"]')?.click();return;}
     if(action==='cases'){document.querySelector('[data-tab="cases"]')?.click();return;}
     if(action==='cashback'){document.querySelector('[data-tab="bonuses"]')?.click();return;}
