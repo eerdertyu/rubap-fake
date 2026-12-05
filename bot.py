@@ -13,16 +13,20 @@ WELCOME_MESSAGE = "Привет! Это Боб. Это просто руба, р
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(WELCOME_MESSAGE)
+    if update.effective_message:
+        logging.info("Received /start from user_id=%s", update.effective_user.id if update.effective_user else "unknown")
+        await update.effective_message.reply_text(WELCOME_MESSAGE)
 
 
 def main() -> None:
     token = os.getenv("BOT_TOKEN")
     if not token:
-        raise RuntimeError("Установи переменную окружения BOT_TOKEN")
+        raise RuntimeError("Не задана переменная окружения BOT_TOKEN в Railway Variables")
 
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
+
+    logging.info("Telegram bot is starting and polling for updates")
     app.run_polling()
 
 
