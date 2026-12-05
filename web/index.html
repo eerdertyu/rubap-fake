@@ -780,10 +780,10 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 /* Home promo carousel and real uploaded artwork */
 .promo-carousel{height:174px!important;margin:8px 0 18px!important;overflow:hidden!important;border-radius:22px;background:#17284b!important;touch-action:pan-y}
-.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-100%);transition:transform .48s cubic-bezier(.22,.75,.25,1),opacity .38s ease}
+.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(100%);transition:transform .48s cubic-bezier(.22,.75,.25,1),opacity .38s ease}
 .promo-slide.active{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
-.promo-slide.promo-leaving{visibility:visible;opacity:0;transform:translateX(100%);z-index:1}
-.promo-slide.promo-entering{visibility:visible;opacity:0;transform:translateX(-100%);z-index:2}
+.promo-slide.promo-leaving{visibility:visible;opacity:0;transform:translateX(-100%);z-index:1}
+.promo-slide.promo-entering{visibility:visible;opacity:0;transform:translateX(100%);z-index:2}
 .promo-slide:after{display:none!important}
 .promo-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .promo-copy{position:relative;z-index:2;max-width:70%;text-shadow:none}
