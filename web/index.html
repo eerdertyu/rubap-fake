@@ -2052,7 +2052,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       const userline=document.createElement('span');userline.className='gift-live-userline';
       const avatarSrc=liveAvatarMap[name];
       if(avatarSrc){const avatar=document.createElement('img');avatar.className='gift-live-avatar';avatar.src=avatarSrc;avatar.alt='';avatar.loading='lazy';userline.append(avatar);}
-      else{const avatar=document.createElement('span');avatar.className='gift-live-avatar';avatar.textContent=Array.from(name.trim())[0]?.toLocaleUpperCase('ru-RU')||'?';userline.append(avatar);}
+      else{const avatar=document.createElement('span');avatar.className='gift-live-avatar gift-live-avatar-fallback';avatar.textContent=Array.from(name.trim())[0]?.toLocaleUpperCase('ru-RU')||'?';userline.append(avatar);}
       const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
       userline.append(username);
       const amount=document.createElement('strong');amount.className='gift-live-price';
@@ -2824,4 +2824,18 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 @media(max-width:370px){
   .gifts-live-label{padding:0!important}
   .gifts-live-label>.gifts-live-heading{padding:0!important}
+}
+
+
+/* Center fallback initials inside the same circular avatar frame. */
+.gift-live-avatar-fallback{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:19px!important;height:19px!important;flex:0 0 19px!important;
+  padding:0!important;box-sizing:border-box!important;
+  border-radius:50%!important;overflow:hidden!important;
+  color:#fff!important;font-size:10px!important;font-weight:900!important;
+  line-height:1!important;text-align:center!important;text-indent:0!important;
+  background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 1px 5px #0005!important;
 }
