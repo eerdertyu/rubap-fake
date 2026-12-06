@@ -1832,6 +1832,62 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 /* Compact Live cards in case detail and eagerly load visible gift art. */
 .case-live-in-detail .gift-live-item{height:65px!important;min-height:65px!important;max-height:65px!important}
 .case-live-in-detail .gifts-live-track{height:69px!important}
+
+/* Screenshot-matched compact mobile upgrader layout */
+.upgrader-screen{padding:7px 14px calc(108px + var(--safe-bottom))!important;min-height:0!important;background:transparent}
+.upgrader-reference-layout{position:relative;display:flex;flex-direction:column;gap:12px;color:#f5f6ff}
+.upgrader-livebar{height:60px;display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap}
+.upgrader-livebar>b{font-size:15px;letter-spacing:.3px;margin-right:2px}
+.upgrader-live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#8c68ff;box-shadow:0 0 9px #8c68ff}
+.upgrader-live-chip{height:58px;min-width:0;flex:1;display:grid;grid-template-columns:1fr;grid-template-rows:24px 18px;align-content:center;justify-items:center;border:1px solid #aeb9d866;border-radius:30px;background:linear-gradient(145deg,#596681,#29334d 55%,#78839b);box-shadow:inset 0 1px 3px #ffffff40,0 3px 8px #0005;font-size:12px}
+.upgrader-live-chip:first-of-type{border:2px solid #e8bd47}.upgrader-live-chip i{display:none}.upgrader-live-chip strong{font-size:13px;font-weight:900}.upgrader-live-chip small{color:#ffdc76;font-size:13px;font-weight:900}
+.upgrader-tools{height:26px;display:flex;align-items:center;gap:28px;padding:0 12px;color:#e4e9f8;font-size:24px;font-weight:800}.upgrader-tools .tools-spacer{flex:1}
+.upgrader-arena{padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center}
+.upgrader-roulette-wrap{position:relative;width:min(430px,68vw)!important;aspect-ratio:1;margin:0 auto 15px!important;padding:17px!important;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffffff22 0deg 1deg,transparent 1deg 5deg),linear-gradient(145deg,#28324b,#10182a 72%);box-shadow:0 0 0 7px #ffffff0a,0 0 0 15px #ffffff0d,inset 0 0 0 2px #ffffff12!important}
+.upgrader-roulette-wrap:before{content:"";position:absolute;inset:17px;border-radius:50%;background:linear-gradient(145deg,#434b5b,#1b2438 70%);box-shadow:inset 0 0 0 8px #252e40,inset 0 0 0 11px #8992a433;pointer-events:none}
+.upgrader-wheel{position:relative;z-index:1;width:100%;height:100%;border:0!important;border-radius:50%;background:radial-gradient(circle at 50% 42%,#303b5a 0,#242e49 66%,#151d31 100%)!important;box-shadow:inset 0 0 0 2px #ffffff28,inset 0 12px 30px #ffffff08!important}
+.upgrader-wheel:before{inset:7px!important;border:1px solid #ffffff20!important;background:repeating-conic-gradient(from 0deg,#ffffff1c 0deg 1deg,transparent 1deg 7deg)!important}
+.upgrader-wheel:after{inset:12px!important;border:1px solid #ffffff25!important}
+.upgrader-wheel-center{width:100px!important;height:100px!important;gap:9px!important;border:1px solid #ffffff25!important;background:radial-gradient(circle at 50% 30%,#313b59,#1b243a 78%)!important;box-shadow:0 4px 20px #0006,inset 0 1px 0 #ffffff15!important}
+.upgrader-wheel-center span{font-size:39px!important;color:#f5f7ff!important;font-weight:300}
+.upgrader-wheel-center strong{display:none!important}.upgrader-wheel-center small{color:#d8def1;font-size:15px;font-weight:850}
+.upgrader-wheel-label{display:none!important}
+.upgrader-pointer{top:auto!important;bottom:-3px!important;left:50%!important;transform:translateX(-50%)!important;width:0!important;height:0!important;border-left:15px solid transparent!important;border-right:15px solid transparent!important;border-top:0!important;border-bottom:54px solid #ffdc72!important;filter:drop-shadow(0 2px 3px #000b)!important}
+.upgrader-chance-summary{display:flex;align-items:center;justify-content:center;gap:15px;margin:3px 0 24px;color:#c6cce0;font-size:16px;font-weight:800}
+.upgrader-chance-summary strong{font-size:27px;color:#aeb8d0}
+.upgrader-select-row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upgrader-select-card{min-width:0;height:112px;padding:12px 13px;border:1px solid #ffffff22;border-radius:23px;background:linear-gradient(145deg,#242d47,#1b243a);box-shadow:inset 0 1px 0 #ffffff0c,0 3px 8px #0002;color:#f3f5ff;text-align:left}
+.upgrader-select-card>span{display:block;color:#aeb8d0;font-size:14px;font-weight:750}
+.upgrader-select-card>strong{display:flex;align-items:center;gap:12px;margin-top:12px}
+.upgrader-select-card i{display:grid;place-items:center;width:53px;height:53px;flex:0 0 53px;border:1px solid #ffffff20;border-radius:50%;font-size:29px;font-style:normal;font-weight:300;color:#e9edff}
+.upgrader-select-card b{font-size:16px;line-height:1.15}.upgrader-select-card small{display:block;margin-top:4px;color:#aeb8d0;font-size:12px;font-weight:650}
+.upgrader-transfer{position:absolute;z-index:2;top:50%;left:50%;display:grid;place-items:center;width:44px;height:44px;transform:translate(-50%,-35%);border:3px solid #222b42;border-radius:50%;background:#29344f;color:#fff;font-size:22px;box-shadow:0 2px 8px #0008}
+.upgrader-action-row{display:flex;align-items:center;gap:9px;margin-top:1px}
+.upgrader-multiplier-picks{display:flex;gap:7px;flex:1;min-width:0}
+.upgrader-multiplier-pick,.upgrader-kind-picks button{height:57px;min-width:0;flex:1;border:1px solid #ffffff16;border-radius:17px;background:#242d45;color:#e5e9f7;font-size:18px;font-weight:900;box-shadow:inset 0 1px #ffffff0b}
+.upgrader-multiplier-pick.active{background:linear-gradient(145deg,#323d5c,#202a42)}
+.upgrader-kind-picks{display:flex;gap:4px;padding:3px;border-radius:24px;background:#222b42}
+.upgrader-kind-picks button{width:48px;flex:0 0 48px;height:51px;border:0;background:transparent;font-size:22px}
+.upgrader-kind-picks button.active{border-radius:22px;background:linear-gradient(130deg,#8065ff,#6246ec);box-shadow:0 2px 10px #7055ff55}
+.upgrader-all{border:0;background:none;color:#ffd65f;font-size:16px;font-weight:850;white-space:nowrap}.upgrader-all span{font-size:22px;margin-left:4px}
+.upgrader-range-row{display:flex;align-items:center;gap:9px;height:47px;padding:0 5px}
+.upgrader-star-toggle{padding:8px 13px;border:1px solid #ffffff20;border-radius:22px;background:#242d45;color:#fff;font-size:13px;font-weight:850;white-space:nowrap}
+.upgrader-star-toggle.active{background:linear-gradient(100deg,#ffdc58,#e9ad31);color:#171b28;border-color:#ffe58a}
+.upgrader-range-row>span{font-size:21px;color:#ffcf47}
+.upgrader-range-row input{min-width:0;flex:1;accent-color:#8b7aff}
+.upgrader-stake-card{min-height:96px;padding:15px;border:1px solid #ffffff20;border-radius:22px;background:#222b43;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.upgrader-stake-card label{text-align:center;color:#aeb8d0;font-size:15px;font-weight:800}
+.upgrader-stake-entry{display:flex;align-items:center;gap:7px}
+.upgrader-stake-entry input{width:100%;min-width:0;height:35px;border:0;background:transparent;color:#fff;font-size:17px;font-weight:850;text-align:center;outline:none}
+.upgrader-stake-entry>span{color:#ffcf47}.upgrader-stake-entry button{padding:6px 9px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff0b;color:#e9edff;font-weight:850}
+.upgrader-play{min-height:91px!important;margin-top:0;border:1px solid #ffffff1b!important;border-radius:22px!important;background:linear-gradient(145deg,#252f4b,#1d2740)!important;color:#aeb8d0!important;box-shadow:inset 0 1px 0 #ffffff12,0 5px 14px #0003!important;font-size:22px!important}
+.upgrader-play span{display:block;font-size:27px;line-height:1}.upgrader-play small{display:block;margin-top:5px;font-size:14px}
+.upgrader-play:disabled{opacity:.7}
+.upgrader-result{min-height:18px;margin:2px 0 0!important;text-align:center}
+.upgrader-hidden-logic{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.upgrader-feed{margin-top:16px}
+@media(max-width:390px){.upgrader-screen{padding-left:11px!important;padding-right:11px!important}.upgrader-livebar{gap:5px}.upgrader-live-chip strong{font-size:11px}.upgrader-roulette-wrap{width:min(430px,72vw)!important}.upgrader-select-card{padding:10px}.upgrader-select-card i{width:46px;height:46px;flex-basis:46px}.upgrader-select-card b{font-size:14px}.upgrader-kind-picks button{width:42px;flex-basis:42px}}
+
 </style>
 </head>
 <body>
@@ -1950,42 +2006,45 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 
 <section id="upgraderScreen" class="upgrader-screen" aria-label="Апгрейдер" hidden>
-  <div class="upgrader-arena">
-    <div class="upgrader-roulette-wrap" aria-label="Рулетка апгрейдера">
-      <div class="upgrader-pointer" aria-hidden="true"></div>
-      <div class="upgrader-wheel" id="upgraderWheel" style="--chance-angle:180deg">
-        <span class="upgrader-wheel-label upgrader-wheel-win">УСПЕХ</span>
-        <span class="upgrader-wheel-label upgrader-wheel-lose">МИМО</span>
-        <div class="upgrader-wheel-center"><span id="upgraderOrbIcon">✦</span><strong id="upgraderMultiplier">x1.90</strong></div>
+  <div class="upgrader-reference-layout">
+    <div class="upgrader-livebar"><span class="upgrader-live-dot"></span><b>LIVE</b><span class="upgrader-live-chip"><i>🔫</i><strong>908 000 ⭐</strong><small>×1,7</small></span><span class="upgrader-live-chip"><i>🎁</i><strong>33 ⭐</strong><small>×1,2</small></span><span class="upgrader-live-chip"><i>💎</i><strong>4 ⭐</strong><small>×2</small></span></div>
+    <div class="upgrader-tools"><span>ϟ</span><span>⚔</span><span class="tools-spacer"></span><span>ⓘ</span><span>♧</span></div>
+    <div class="upgrader-arena">
+      <div class="upgrader-roulette-wrap" aria-label="Рулетка апгрейдера">
+        <div class="upgrader-pointer" aria-hidden="true"></div>
+        <div class="upgrader-wheel" id="upgraderWheel" style="--chance-angle:180deg">
+          <span class="upgrader-wheel-label upgrader-wheel-win">УСПЕХ</span><span class="upgrader-wheel-label upgrader-wheel-lose">МИМО</span>
+          <div class="upgrader-wheel-center"><span id="upgraderOrbIcon">＋</span><strong id="upgraderMultiplier">x1.90</strong><small>Выберите цель</small></div>
+        </div>
       </div>
+      <div class="upgrader-chance-summary"><span>Шанс улучшения</span><strong id="upgraderChanceLabel">50%</strong></div>
     </div>
-    <div class="upgrader-chance-label">Шанс попадания</div>
-    <div class="upgrader-chances" id="upgraderChances">
-      <button class="upgrader-chance" type="button" data-chance="1">1%<small>x95.00</small></button>
-      <button class="upgrader-chance" type="button" data-chance="5">5%<small>x19.00</small></button>
-      <button class="upgrader-chance" type="button" data-chance="10">10%<small>x9.50</small></button>
-      <button class="upgrader-chance" type="button" data-chance="25">25%<small>x3.80</small></button>
-      <button class="upgrader-chance active" type="button" data-chance="50">50%<small>x1.90</small></button>
-      <button class="upgrader-chance" type="button" data-chance="75">75%<small>x1.27</small></button>
+    <div class="upgrader-select-row">
+      <button class="upgrader-select-card" type="button" id="upgraderSourceSelect"><span>Ваш скин</span><strong><i>＋</i><b>Выбрать<small>скины или ⭐</small></b></strong></button>
+      <span class="upgrader-transfer">→</span>
+      <button class="upgrader-select-card" type="button" id="upgraderTargetSelect"><span>Хочу получить</span><strong><i>＋</i><b>Выбрать<small>из всех скинов</small></b></strong></button>
     </div>
-    <label class="upgrader-stake-label" for="upgraderCustomChance">Или укажи свой шанс (1–100%)</label>
-    <div class="upgrader-custom-chance-row"><input id="upgraderCustomChance" class="upgrader-custom-chance" type="number" min="1" max="100" step="1" value="50" inputmode="numeric" aria-label="Свой шанс в процентах"><span>%</span></div>
-    <label class="upgrader-stake-label" for="upgraderStake">Ваша ставка</label>
-    <div class="upgrader-stake-row"><input id="upgraderStake" class="upgrader-stake-input" type="number" min="1" step="1" inputmode="numeric" value="10" autocomplete="off"><span class="upgrader-star-unit">⭐</span></div>
-    <div class="upgrader-quick-buttons">
-      <button type="button" class="upgrader-quick" id="upgraderHalf">½ Половина</button>
-      <button type="button" class="upgrader-quick" id="upgraderDouble">×2 Удвоить</button>
-      <button type="button" class="upgrader-quick" id="upgraderMax">MAX Всё</button>
+    <div class="upgrader-action-row">
+      <div class="upgrader-multiplier-picks">
+        <button type="button" class="upgrader-multiplier-pick active" data-ui-chance="50">✦</button>
+        <button type="button" class="upgrader-multiplier-pick" data-ui-chance="48">×2</button>
+        <button type="button" class="upgrader-multiplier-pick" data-ui-chance="24">×4</button>
+        <button type="button" class="upgrader-multiplier-pick" data-ui-chance="12">×8</button>
+      </div>
+      <div class="upgrader-kind-picks"><button type="button" class="active" data-kind="gifts">♧</button><button type="button" data-kind="skins">🔫</button></div>
+      <button type="button" class="upgrader-all">Все <span>➜</span></button>
     </div>
-    <div class="upgrader-potential"><div><span>При успехе получите</span><strong id="upgraderPayout">19.0 ⭐</strong><small>Включая возвращённую ставку</small></div><div style="text-align:right"><span>Шанс успеха</span><strong id="upgraderChanceLabel">50%</strong></div></div>
-    <button type="button" class="upgrader-play" id="upgraderPlay">КРУТИТЬ РУЛЕТКУ</button>
-    <p class="upgrader-result" id="upgraderResult" aria-live="polite">Выбери ставку и шанс</p>
+    <div class="upgrader-range-row"><button type="button" class="upgrader-star-toggle active" id="upgraderStarToggle">× Множитель</button><span>⭐</span><input id="upgraderChanceSlider" type="range" min="1" max="100" value="50" aria-label="Шанс улучшения"></div>
+    <div class="upgrader-stake-card"><label for="upgraderStake">Добавьте скин или сумму с баланса</label><div class="upgrader-stake-entry"><input id="upgraderStake" type="number" min="1" step="1" value="10" inputmode="numeric"><span>⭐</span><button type="button" id="upgraderHalf" aria-label="Половина">½</button><button type="button" id="upgraderDouble" aria-label="Удвоить">×2</button><button type="button" id="upgraderMax">MAX</button></div></div>
+    <div class="upgrader-hidden-logic" aria-hidden="true">
+      <div id="upgraderChances"><button class="upgrader-chance" type="button" data-chance="1">1%</button><button class="upgrader-chance" type="button" data-chance="5">5%</button><button class="upgrader-chance" type="button" data-chance="10">10%</button><button class="upgrader-chance" type="button" data-chance="25">25%</button><button class="upgrader-chance active" type="button" data-chance="50">50%</button><button class="upgrader-chance" type="button" data-chance="75">75%</button></div>
+      <label for="upgraderCustomChance">Шанс</label><div class="upgrader-custom-chance-row"><input id="upgraderCustomChance" class="upgrader-custom-chance" type="number" min="1" max="100" step="1" value="50"><span>%</span></div>
+      <span id="upgraderBalance"></span><span id="upgraderPayout"></span>
+    </div>
+    <button type="button" class="upgrader-play" id="upgraderPlay"><span>⌃</span> УЛУЧШИТЬ <small>выберите скин</small></button>
+    <p class="upgrader-result" id="upgraderResult" aria-live="polite">Добавьте сумму с баланса, чтобы начать</p>
   </div>
-  <section class="upgrader-feed" aria-label="Последние апгрейды">
-    <div class="upgrader-feed-head"><h2>Последние апгрейды</h2><span class="upgrader-feed-live">LIVE</span></div>
-    <div class="upgrader-feed-list" id="upgraderFeed"></div>
-  </section>
-</section>
+  <section class="upgrader-feed" aria-label="Последние апгрейды"><div class="upgrader-feed-head"><h2>Последние апгрейды</h2><span class="upgrader-feed-live">LIVE</span></div><div class="upgrader-feed-list" id="upgraderFeed"></div></section></section>
 </section>
 
 <section id="rocketGameScreen" class="rocket-game-screen" aria-label="Игра Ракетка" hidden>
@@ -3183,7 +3242,14 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       if(!Number.isFinite(n)||n<1||n>100){resultLabel.className='upgrader-result loss';resultLabel.textContent='Укажи шанс от 1 до 100%';return;}
       chance=Math.round(n);refresh();resultLabel.className='upgrader-result';resultLabel.textContent='Шанс установлен: '+chance+'%';
     }
-    openButton.addEventListener('click',function(){seedFeed();open();});
+    const chanceSlider=document.getElementById('upgraderChanceSlider');
+    if(chanceSlider){chanceSlider.addEventListener('input',function(){customChance.value=chanceSlider.value;customChance.dispatchEvent(new Event('input',{bubbles:true}));});}
+    document.querySelectorAll('[data-ui-chance]').forEach(function(button){button.addEventListener('click',function(){if(locked)return;const value=Number(button.dataset.uiChance);chance=Math.max(1,Math.min(100,value));customChance.value=String(chance);refresh();document.querySelectorAll('[data-ui-chance]').forEach(function(b){b.classList.toggle('active',b===button);});resultLabel.className='upgrader-result';resultLabel.textContent='Шанс установлен: '+chance+'%';});});
+    document.querySelectorAll('[data-kind]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-kind]').forEach(function(b){b.classList.toggle('active',b===button);});});});
+    const sourceSelect=document.getElementById('upgraderSourceSelect'),targetSelect=document.getElementById('upgraderTargetSelect');
+    if(sourceSelect)sourceSelect.addEventListener('click',function(){stakeInput.focus();stakeInput.scrollIntoView({behavior:'smooth',block:'center'});resultLabel.textContent='Укажи сумму со звёздного баланса';});
+    if(targetSelect)targetSelect.addEventListener('click',function(){if(chanceSlider){chanceSlider.focus();chanceSlider.scrollIntoView({behavior:'smooth',block:'center'});}resultLabel.textContent='Выбери желаемый шанс улучшения';});
+        openButton.addEventListener('click',function(){seedFeed();open();});
     chanceButtons.forEach(function(b){b.addEventListener('click',function(){chooseChance(b.dataset.chance);});});
     customChance.addEventListener('input',function(){const n=Number(customChance.value);if(Number.isFinite(n)&&n>=1&&n<=100){chance=Math.round(n);refresh();resultLabel.className='upgrader-result';resultLabel.textContent='Шанс установлен: '+chance+'%';}});
     customChance.addEventListener('change',function(){chooseChance(customChance.value);});
