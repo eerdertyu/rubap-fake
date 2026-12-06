@@ -1222,6 +1222,36 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 @media(max-width:370px){.gifts-live-label{flex-basis:38px!important;width:38px!important}.gifts-live-online-svg{width:13px!important;height:13px!important;flex-basis:13px!important}}
 @media(prefers-reduced-motion:reduce){.gifts-live-online-svg .live-pulse-ring{animation:none;opacity:.5}}
 
+
+/* Live feed: one compact player card per entry, with a matching rarity strip. */
+.gifts-live-track{gap:8px!important;overflow:hidden!important;align-items:center!important}
+.gift-live-item{
+ position:relative!important;box-sizing:border-box!important;flex:0 0 145px!important;
+ width:145px!important;height:58px!important;min-height:58px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:9px!important;padding:7px 10px 9px!important;overflow:hidden!important;
+ border:1px solid rgba(255,255,255,.2)!important;border-radius:15px!important;
+ box-shadow:0 5px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.gift-live-item:before{display:none!important;content:none!important}
+.gift-live-avatar{
+ width:35px!important;height:35px!important;flex:0 0 35px!important;
+ display:grid!important;place-items:center!important;border-radius:11px!important;
+ color:#fff!important;font-size:15px!important;font-weight:950!important;
+ background:linear-gradient(145deg,#ffffff65,#ffffff12)!important;
+ border:1px solid #ffffff55!important;box-shadow:inset 0 1px 0 #ffffff55,0 2px 6px #0003!important;
+}
+.gift-live-copy{min-width:0!important;flex:1!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;overflow:hidden!important}
+.gift-live-username{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#fff!important;font-size:11px!important;font-weight:850!important;line-height:1!important}
+.gift-live-price{display:flex!important;align-items:center!important;gap:4px!important;color:#fff!important;font-size:12px!important;font-weight:950!important;line-height:1!important;white-space:nowrap!important}
+.gift-live-price svg{display:block!important;width:13px!important;height:13px!important;flex:0 0 13px!important;fill:#ffe58a!important;stroke:#fff1b5!important;stroke-width:.7!important;filter:drop-shadow(0 0 3px #ffd65a88)}
+.gift-live-bottom-strip{position:absolute!important;left:9px!important;right:9px!important;bottom:4px!important;height:3px!important;border-radius:99px!important;background:rgba(255,255,255,.72)!important;box-shadow:0 0 7px currentColor!important}
+.gift-live-item[data-tone="blue"] .gift-live-bottom-strip{background:#62d8ff!important;color:#62d8ff!important}
+.gift-live-item[data-tone="red"] .gift-live-bottom-strip{background:#ff7894!important;color:#ff7894!important}
+.gift-live-item[data-tone="violet"] .gift-live-bottom-strip{background:#c59aff!important;color:#c59aff!important}
+.gift-live-item[data-tone="pink"] .gift-live-bottom-strip{background:#ff9bd0!important;color:#ff9bd0!important}
+@media(max-width:370px){.gift-live-item{flex-basis:132px!important;width:132px!important;height:56px!important;min-height:56px!important;padding:6px 8px 8px!important;gap:7px!important}.gift-live-avatar{width:33px!important;height:33px!important;flex-basis:33px!important}}
+
 </style>
 </head>
 <body>
@@ -1750,8 +1780,13 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2329275e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238054c4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2222%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%2235%22%20r%3D%2270%22%20fill%3D%22%23fff%22%20opacity%3D%22.08%22%2F%3E%3Cpath%20d%3D%22M120%2028c34%2022%2044%2058%2034%2092l-34%2034-34-34c-10-34%200-70%2034-92z%22%20fill%3D%22%23e8f4ff%22%20stroke%3D%22%2391c8ff%22%20stroke-width%3D%227%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%2215%22%20fill%3D%22%236476ad%22%2F%3E%3Cpath%20d%3D%22m87%20112-25%2030%2034-8m58-22%2025%2030-34-8%22%20fill%3D%22%23ffb05f%22%2F%3E%3Cpath%20d%3D%22m108%20151%2012%2020%2012-20%22%20fill%3D%22%23ff7c54%22%2F%3E%3C%2Fsvg%3E',
       'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2329275e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238054c4%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20rx%3D%2222%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%2235%22%20r%3D%2270%22%20fill%3D%22%23fff%22%20opacity%3D%22.08%22%2F%3E%3Cpath%20d%3D%22M120%2028c34%2022%2044%2058%2034%2092l-34%2034-34-34c-10-34%200-70%2034-92z%22%20fill%3D%22%23e8f4ff%22%20stroke%3D%22%2391c8ff%22%20stroke-width%3D%227%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%2215%22%20fill%3D%22%236476ad%22%2F%3E%3Cpath%20d%3D%22m87%20112-25%2030%2034-8m58-22%2025%2030-34-8%22%20fill%3D%22%23ffb05f%22%2F%3E%3Cpath%20d%3D%22m108%20151%2012%2020%2012-20%22%20fill%3D%22%23ff7c54%22%2F%3E%3C%2Fsvg%3E'
     ];
-    const giftColors=['gray','gray','gold','gray','blue','gray','violet','gray','teal','gray','red','black','gray','gold','gray','cyan','gray','violet','gray','teal'];
-    const giftBackgrounds={gray:'#737984',gold:'#f6d85b',blue:'#67d9f2',cyan:'#58d7e8',violet:'#b99aff',teal:'#59e2c0',red:'#ed6474',black:'#20242b'};
+    const giftColors=['blue','violet','pink','red','blue','pink','violet','red','blue','violet'];
+    const giftBackgrounds={
+      blue:'linear-gradient(135deg,#123b70,#238bd0)',
+      red:'linear-gradient(135deg,#70263f,#d94e70)',
+      violet:'linear-gradient(135deg,#39245f,#8852d6)',
+      pink:'linear-gradient(135deg,#702b59,#d85a9e)'
+    };
     let giftSequence=0;
     let activeGiftImage=null;
 
@@ -1796,14 +1831,17 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       const item=document.createElement('span');
       item.className='gift-live-item';
       const giftColor=giftColors[giftSequence%giftColors.length];
-      item.style.backgroundColor=giftBackgrounds[giftColor]||giftBackgrounds.violet;
+      item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
+      item.dataset.tone=giftColor;
       const name=liveNames[Math.floor(Math.random()*liveNames.length)];
       const price=livePrices[Math.floor(Math.random()*livePrices.length)];
-      const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
+      const avatar=document.createElement('span');avatar.className='gift-live-avatar';avatar.textContent=name.slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true');
       const copy=document.createElement('span');copy.className='gift-live-copy';
-      const username=document.createElement('span');username.textContent=name;
-      const amount=document.createElement('strong');amount.textContent=price+' ◆';
-      copy.append(username,amount);item.append(art,copy);giftsTrack.prepend(item);giftSequence++;
+      const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
+      const amount=document.createElement('strong');amount.className='gift-live-price';
+      amount.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.43 1.08 6.27L12 17.15l-5.63 2.95 1.08-6.27L2.9 9.4l6.3-.9L12 2.8Z"/></svg><span>'+price+'</span>';
+      const strip=document.createElement('i');strip.className='gift-live-bottom-strip';strip.setAttribute('aria-hidden','true');
+      copy.append(username,amount);item.append(avatar,copy,strip);giftsTrack.prepend(item);giftSequence++;
       if(shouldAnimate){item.animate([{opacity:0,transform:'translateX(-12px) scale(.94)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});}
       trimLiveGifts();
     }
