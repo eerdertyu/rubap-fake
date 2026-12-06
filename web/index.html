@@ -1888,6 +1888,10 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .upgrader-feed{margin-top:16px}
 @media(max-width:390px){.upgrader-screen{padding-left:11px!important;padding-right:11px!important}.upgrader-livebar{gap:5px}.upgrader-live-chip strong{font-size:11px}.upgrader-roulette-wrap{width:min(430px,72vw)!important}.upgrader-select-card{padding:10px}.upgrader-select-card i{width:46px;height:46px;flex-basis:46px}.upgrader-select-card b{font-size:14px}.upgrader-kind-picks button{width:42px;flex-basis:42px}}
 
+
+/* Slim, muted chevrons on the home promo carousel buttons. */
+.deposit-hero-button .promo-arrow-icon{display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;fill:none;stroke:#aeb5c5;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.deposit-hero-button{display:inline-flex;align-items:center;justify-content:center;gap:0}
 </style>
 </head>
 <body>
@@ -1939,19 +1943,19 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   <section class="deposit-hero promo-carousel" aria-label="Акции RubUP" aria-roledescription="карусель">
     <article class="promo-slide active" data-promo-slide="0">
       <img src="/static/images/gift.png" alt="" class="promo-image">
-      <div class="promo-copy"><h1>Подарок</h1><p>за пополнение</p><button class="deposit-hero-button" type="button" data-promo-action="topup">Пополнить <span>›</span></button></div>
+      <div class="promo-copy"><h1>Подарок</h1><p>за пополнение</p><button class="deposit-hero-button" type="button" data-promo-action="topup">Пополнить <svg class="promo-arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="1">
       <img src="/static/images/addfriend.jpg" alt="" class="promo-image">
-      <div class="promo-copy"><h1>1300 звёзд</h1><p>за каждого друга</p><button class="deposit-hero-button" type="button" data-promo-action="friends">Пригласить <span>›</span></button></div>
+      <div class="promo-copy"><h1>1300 звёзд</h1><p>за каждого друга</p><button class="deposit-hero-button" type="button" data-promo-action="friends">Пригласить <svg class="promo-arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="2">
       <img src="/static/images/prizido18000000.jpg" alt="" class="promo-image">
-      <div class="promo-copy"><h1>500 NFT</h1><p>призы на 1 800 000</p><button class="deposit-hero-button" type="button" data-promo-action="raffle">Участвовать <span>›</span></button></div>
+      <div class="promo-copy"><h1>500 NFT</h1><p>призы на 1 800 000</p><button class="deposit-hero-button" type="button" data-promo-action="raffle">Участвовать <svg class="promo-arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button></div>
     </article>
     <article class="promo-slide" data-promo-slide="3">
       <img src="/static/images/kruticase.png" alt="" class="promo-image">
-      <div class="promo-copy"><h1>Кейсы</h1><p>открывай и забирай призы</p><button class="deposit-hero-button" type="button" data-promo-action="cases">Открыть <span>›</span></button></div>
+      <div class="promo-copy"><h1>Кейсы</h1><p>открывай и забирай призы</p><button class="deposit-hero-button" type="button" data-promo-action="cases">Открыть <svg class="promo-arrow-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button></div>
     </article>
     <div class="promo-controls"><div class="deposit-hero-dots" aria-label="Выбрать акцию"><button type="button" data-promo-dot="0" aria-label="Акция 1" aria-current="true"></button><button type="button" data-promo-dot="1" aria-label="Акция 2"></button><button type="button" data-promo-dot="2" aria-label="Акция 3"></button><button type="button" data-promo-dot="3" aria-label="Акция 4"></button></div></div>
   </section>
@@ -1969,9 +1973,9 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       <span class="upgrader-online"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count" id="minesOnlineCount">621</span><span>играют</span></span>
       <span class="game-tile-art"><img src="/static/images/cow.png" alt="" loading="lazy"></span><span class="game-tile-title">Коровка</span>
     </button>
-    <button class="game-tile pvp-card" type="button" data-coming-game="PvP">
+    <button class="game-tile pvp-card" type="button" id="openCasesGame" aria-label="Открыть Кейсы">
       <span class="upgrader-online"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">69</span><span>играют</span></span>
-      <span class="game-tile-art"><img src="/static/images/casebattle.png" alt="" loading="lazy"></span><span class="game-tile-title">PvP</span>
+      <span class="game-tile-art"><img src="/static/images/casebattle.png" alt="" loading="lazy"></span><span class="game-tile-title">Кейсы</span>
     </button>
     <button class="game-tile rocket-card" type="button" data-coming-game="Ракетка">
       <span class="upgrader-online"><span class="upgrader-online-dot" aria-hidden="true"></span><span class="upgrader-online-count">406</span><span>играют</span></span>
@@ -2659,6 +2663,14 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     requestAnimationFrame(frame);
   }
   multiplierCards.forEach(animateMultiplier);
+  const openCasesGame=document.getElementById('openCasesGame');
+  if(openCasesGame){openCasesGame.addEventListener('click',function(){
+    closePopup();if(activeCase)closeCaseDetail(true);
+    ['gamesScreen','rocketGameScreen','upgraderScreen','caseDetailScreen','caseDropPopup','earnScreen','bonusesScreen'].forEach(function(id){const el=document.getElementById(id);if(el)el.hidden=true;});
+    casesScreen.hidden=false;casesScreen.querySelectorAll('.case-group').forEach(function(group){group.hidden=false;});
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(function(item){const active=item.dataset.tab==='cases';item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});
+    window.scrollTo(0,0);
+  });}
   const gamesScreen=document.getElementById('gamesScreen'),casesScreen=document.getElementById('casesScreen'),popup=document.getElementById('caseDropPopup'),popupTitle=document.getElementById('caseDropTitle'),popupList=document.getElementById('caseDropList');let popupTimer=null;
 
   const caseDetail=document.getElementById('caseDetailScreen');
