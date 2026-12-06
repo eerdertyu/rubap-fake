@@ -1613,6 +1613,55 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .case-prize-card .case-prize-value svg.rubup-inline-art{width:15px!important;height:15px!important;flex:0 0 15px!important}
 .case-prize-card .case-prize-rarity{display:none!important}
 @media(prefers-reduced-motion:reduce){.case-prize-card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+
+/* Four equal square gift tiles per row in the "What can drop" section */
+#casePrizesGrid.case-prizes-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch;
+  gap:8px!important;
+}
+#casePrizesGrid .case-prize-card{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1/1;
+  box-sizing:border-box;
+  padding:7px 5px!important;
+  gap:4px!important;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:13px!important;
+}
+#casePrizesGrid .case-prize-art{
+  width:72%;
+  max-width:76px;
+  flex:0 0 auto;
+  aspect-ratio:1/1;
+  border:0!important;
+  background:transparent!important;
+}
+#casePrizesGrid .case-prize-art img.case-gift-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+#casePrizesGrid .case-prize-card .case-prize-name{
+  min-height:0!important;
+  max-width:100%;
+  font-size:clamp(8px,2.4vw,10px)!important;
+  line-height:1.15!important;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+}
+#casePrizesGrid .case-prize-card .case-prize-value{
+  margin-top:0;
+  font-size:clamp(8px,2.4vw,10px)!important;
+  line-height:1.1;
+}
+#casePrizesGrid .case-prize-card .case-prize-rarity{display:none!important}
 </style>
 </head>
 <body>
