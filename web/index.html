@@ -604,7 +604,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 
 /* Slow, subtle snowfall across the Mini App */
-.snowfall-layer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden;contain:strict}
+.snowfall-layer{position:fixed;inset:0;z-index:100001;pointer-events:none;overflow:hidden;contain:strict}
 .snowflake{position:absolute;top:-14px;left:var(--snow-x);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(255,255,255,var(--snow-opacity));box-shadow:0 0 5px rgba(255,255,255,.16);animation:snowDrift var(--snow-duration) linear var(--snow-delay) infinite;will-change:transform}
 @keyframes snowDrift{0%{transform:translate3d(0,-5vh,0)}50%{transform:translate3d(var(--snow-sway),50vh,0)}100%{transform:translate3d(calc(var(--snow-sway)*-.45),110vh,0)}}
 .bottom-nav:after{content:"";position:absolute;z-index:4;pointer-events:none;left:-2px;right:-2px;top:-1px;height:13px;border-radius:24px 24px 0 0;background:radial-gradient(ellipse at 12% 100%,#f8fbff 0 3px,transparent 4px),radial-gradient(ellipse at 31% 100%,#f8fbff 0 4px,transparent 5px),radial-gradient(ellipse at 52% 100%,#f8fbff 0 3px,transparent 4px),radial-gradient(ellipse at 73% 100%,#f8fbff 0 4px,transparent 5px),radial-gradient(ellipse at 92% 100%,#f8fbff 0 3px,transparent 4px);filter:drop-shadow(0 2px 2px rgba(255,255,255,.14))}
