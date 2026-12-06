@@ -1683,12 +1683,14 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 /* Consistent Live card footer: anchor the colored strip to the full card width. */
 .gift-live-item{position:relative!important;overflow:hidden!important;padding-bottom:10px!important}
+.gift-live-item{overflow:hidden!important;contain:paint!important}
 .gift-live-bottom-strip{
-  position:absolute!important;left:-1px!important;right:-1px!important;bottom:-1px!important;
-  display:block!important;width:calc(100% + 2px)!important;height:7px!important;min-height:7px!important;
-  margin:0!important;padding:0!important;border:0!important;border-radius:0 0 12px 12px!important;
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  display:block!important;width:auto!important;height:7px!important;min-height:7px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0 0 11px 11px!important;
   opacity:1!important;transform:none!important;box-sizing:border-box!important;
-  box-shadow:0 0 8px currentColor!important;z-index:3!important;pointer-events:none!important;
+  box-shadow:none!important;outline:1px solid currentColor!important;outline-offset:-1px!important;
+  z-index:3!important;pointer-events:none!important;
 }
 .gift-live-item[data-tone="blue"] .gift-live-bottom-strip{background:#18baff!important;color:#18baff!important}
 .gift-live-item[data-tone="red"] .gift-live-bottom-strip{background:#ff315f!important;color:#ff315f!important}
@@ -2602,6 +2604,16 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     ,'Большая удача 50 на 50':{cost:50,subtitle:'Два исхода с равными шансами',prizes:[['Малый приз',20,'common','stars',50],['Крупный приз',120,'legendary','bouquet',50]]}
   };
   function caseStarSvg(){return "<svg class=\"rubup-inline-art\" role=\"img\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 175 175\"><defs><linearGradient id=\"starGold\" x1=\"35\" y1=\"8\" x2=\"133\" y2=\"169\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fff9ce\"/><stop offset=\".42\" stop-color=\"#ffd94b\"/><stop offset=\"1\" stop-color=\"#f5a000\"/></linearGradient><linearGradient id=\"starFace\" x1=\"55\" y1=\"25\" x2=\"122\" y2=\"137\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#fff8c6\"/><stop offset=\".52\" stop-color=\"#ffe16b\"/><stop offset=\"1\" stop-color=\"#ffb51e\"/></linearGradient><linearGradient id=\"starSide\" x1=\"45\" y1=\"70\" x2=\"140\" y2=\"164\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#ffb51c\"/><stop offset=\"1\" stop-color=\"#e98700\"/></linearGradient></defs><path d=\"M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z\" fill=\"url(#starSide)\" stroke=\"#d98200\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z\" fill=\"url(#starGold)\" stroke=\"#ffc02b\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z\" fill=\"url(#starFace)\"/><path d=\"M87 18 68 63 17 65 55 98 43 151 87 126Z\" fill=\"#fff4a8\" opacity=\".38\"/><path d=\"M87 18 105 63 158 65 119 98 132 151 87 126Z\" fill=\"#ffcf42\" opacity=\".22\"/></svg>";}
+
+  // Add the same header-style star to the two seasonal case price pills.
+  document.querySelectorAll('#casesScreen .case-card').forEach(function(card){
+    const title=card.querySelector('.case-card-name')?.textContent?.trim();
+    if(title!=='Новогодний подарок'&&title!=='Подарок под ёлкой')return;
+    const price=card.querySelector('.case-price');
+    if(!price||price.querySelector('svg.rubup-inline-art'))return;
+    const amount=price.textContent.trim();
+    price.innerHTML=caseStarSvg()+'<span>'+amount+'</span>';
+  });
   const giftSvg={
     star:'<path d="m12 2 2.9 6 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6L2.5 9l6.6-1L12 2Z"/>',
     stars:'<path d="m8 3 1.5 3.5L13 8l-3.5 1.5L8 13l-1.5-3.5L3 8l3.5-1.5L8 3Zm9 8 1.2 2.8L21 15l-2.8 1.2L17 19l-1.2-2.8L13 15l2.8-1.2L17 11Z"/>',
