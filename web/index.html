@@ -2441,7 +2441,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   window.addEventListener('pointerup',e=>{
     if(startX===null)return;
     const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;startY=null;
-    if(dx>35&&dx>Math.abs(dy)*1.15){show(active-1,-1);restart();}
+    if(dx < -35&&Math.abs(dx)>Math.abs(dy)*1.15){show(active+1,1);restart();}
   },{passive:true});
   window.addEventListener('pointercancel',()=>{startX=null;startY=null;},{passive:true});
   dots.forEach(d=>d.addEventListener('click',()=>{show(Number(d.dataset.promoDot));restart();}));
