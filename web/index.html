@@ -2052,7 +2052,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       const userline=document.createElement('span');userline.className='gift-live-userline';
       const avatarSrc=liveAvatarMap[name];
       if(avatarSrc){const avatar=document.createElement('img');avatar.className='gift-live-avatar';avatar.src=avatarSrc;avatar.alt='';avatar.loading='lazy';userline.append(avatar);}
-      else{const avatar=document.createElement('span');avatar.className='gift-live-avatar gift-live-avatar-fallback';avatar.textContent=Array.from(name.trim())[0]?.toLocaleUpperCase('ru-RU')||'?';userline.append(avatar);}
+      else{const avatar=document.createElement('span');avatar.className='gift-live-avatar gift-live-avatar-fallback';avatar.setAttribute('aria-hidden','true');avatar.dataset.initial=Array.from(name.trim())[0]?.toLocaleUpperCase('ru-RU')||'';userline.append(avatar);}
       const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
       userline.append(username);
       const amount=document.createElement('strong');amount.className='gift-live-price';
@@ -2838,4 +2838,64 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   background:rgba(255,255,255,.16)!important;
   border:1px solid rgba(255,255,255,.72)!important;
   box-shadow:0 1px 5px #0005!important;
+}
+
+
+/* Final correction: initials are drawn by CSS, never as inline text that can escape the avatar. */
+.gift-live-avatar-fallback{
+  position:relative!important;display:block!important;isolation:isolate!important;
+  width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;
+  flex:0 0 19px!important;box-sizing:border-box!important;padding:0!important;margin:0!important;
+  overflow:hidden!important;border-radius:50%!important;font-size:0!important;line-height:0!important;
+  color:transparent!important;text-indent:-9999px!important;white-space:nowrap!important;
+}
+.gift-live-avatar-fallback::after{
+  content:attr(data-initial)!important;position:absolute!important;inset:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+  color:#fff!important;font:900 10px/1 Arial,sans-serif!important;letter-spacing:0!important;
+  text-indent:0!important;white-space:normal!important;text-align:center!important;
+  transform:none!important;
+}
+.gift-live-userline{min-width:0!important;align-items:center!important}
+.gift-live-userline .gift-live-avatar{align-self:center!important;vertical-align:middle!important}
+
+/* LIVE marker: vertical grey deposit-button treatment, centered with tight side spacing. */
+.gifts-live{
+  box-sizing:border-box!important;width:100%!important;margin:0 0 9px!important;
+  padding:0!important;gap:4px!important;
+}
+.gifts-live-label{
+  position:relative!important;box-sizing:border-box!important;
+  display:flex!important;flex:0 0 32px!important;width:32px!important;
+  min-width:32px!important;height:58px!important;align-self:center!important;
+  align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#747b85,#505761)!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  color:#fff!important;
+}
+.gifts-live-label>.gifts-live-heading{
+  position:relative!important;display:block!important;
+  box-sizing:border-box!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;transform:none!important;
+}
+.gifts-live-online-svg{
+  position:absolute!important;top:7px!important;left:50%!important;
+  display:block!important;width:11px!important;height:11px!important;
+  margin:0!important;padding:0!important;transform:translateX(-50%)!important;
+  color:#35e68b!important;
+}
+.gifts-live-word{
+  position:absolute!important;top:50%!important;left:50%!important;
+  display:block!important;width:max-content!important;height:auto!important;
+  margin:0!important;padding:0!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.55px!important;
+  line-height:1!important;white-space:nowrap!important;
+  transform:translate(-50%,-50%) rotate(-90deg)!important;
+  transform-origin:center!important;
+}
+@media(max-width:370px){
+  .gifts-live-label{flex-basis:30px!important;width:30px!important;min-width:30px!important;height:56px!important}
 }
