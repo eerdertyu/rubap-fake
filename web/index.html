@@ -1952,6 +1952,18 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .upgrader-live-card{animation:upgraderFeedIn .28s ease both}
 @keyframes upgraderFeedIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.upgrader-screen button,.upgrader-pointer,.upgrader-live-card{transition:none!important;animation:none!important}}
+
+/* Simplified, compact upgrader wheel; animate the pointer directly in JS. */
+.upgrader-roulette-wrap{width:min(220px,62vw)!important;padding:9px!important;margin:0 auto 12px!important;border-radius:50%!important;background:linear-gradient(145deg,#30394d,#151c2d)!important;box-shadow:0 0 0 1px #ffffff18,inset 0 1px 0 #ffffff12!important}
+.upgrader-roulette-wrap:before{inset:9px!important;background:linear-gradient(145deg,#263149,#151d30)!important;box-shadow:inset 0 0 0 1px #ffffff12!important}
+.upgrader-wheel{background:conic-gradient(from 180deg,#35d88d 0deg var(--chance-angle),#687184 var(--chance-angle) 360deg)!important;border:0!important;box-shadow:inset 0 0 0 1px #ffffff22!important;overflow:hidden!important}
+.upgrader-wheel:before{content:none!important;background:none!important;border:0!important}
+.upgrader-wheel:after{inset:5px!important;border:1px solid #ffffff16!important;background:none!important}
+.upgrader-wheel-center{width:76px!important;height:76px!important;border:1px solid #ffffff25!important;background:#202a40!important;box-shadow:0 2px 12px #0007!important}
+.upgrader-pointer{transition:none!important}
+.upgrader-pointer:before{top:auto!important;bottom:-1px!important;left:50%!important;transform:translateX(-50%)!important;border-left:7px solid transparent!important;border-right:7px solid transparent!important;border-bottom:12px solid #fff!important;border-top:0!important;filter:drop-shadow(0 1px 3px #000b)!important}
+.upgrader-pointer:after{content:none!important}
+@media(max-width:370px){.upgrader-roulette-wrap{width:min(200px,60vw)!important}}
 </style>
 </head>
 <body>
@@ -3346,27 +3358,26 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       playButton.setAttribute('aria-busy','true');
       try{if(audioContext&&audioContext.state==='suspended')audioContext.resume();}catch(e){}
       const chanceAngle=pickedChance*3.6;
-      const startRotation=Number(document.getElementById('upgraderPointer').dataset.rotation||0);
+      const pointer=document.getElementById('upgraderPointer');
+      const startRotation=Number(pointer.dataset.rotation||0);
       const normalizedStart=((startRotation%360)+360)%360;
       const finalAngle=Math.random()*360;
       const won=finalAngle<chanceAngle;
       const totalRotation=startRotation+(360*5)+((finalAngle-normalizedStart+360)%360);
-      const pointer=document.getElementById('upgraderPointer');
-      pointer.style.transition='none';pointer.style.transform='rotate('+startRotation+'deg)';
-      void pointer.offsetWidth;
-      pointer.style.transition='transform 3.25s cubic-bezier(.10,.72,.12,1)';
       const startTime=performance.now(),duration=3300;
+      pointer.style.transition='none';
+      pointer.style.transform='rotate('+startRotation+'deg)';
       function tickFrame(now){
         if(!locked)return;
         const p=Math.min(1,(now-startTime)/duration);
         const eased=1-Math.pow(1-p,3);
         const angle=startRotation+(totalRotation-startRotation)*eased;
+        pointer.style.transform='rotate('+angle+'deg)';
         const tick=Math.floor(angle/8);
         if(tick!==lastTick){playTick();lastTick=tick;}
-        if(p<1)spinFrame=requestAnimationFrame(tickFrame);else{spinFrame=null;stopTicks();}
+        if(p<1)spinFrame=requestAnimationFrame(tickFrame);else{spinFrame=null;pointer.style.transform='rotate('+totalRotation+'deg)';stopTicks();}
       }
       spinFrame=requestAnimationFrame(tickFrame);
-      requestAnimationFrame(function(){pointer.style.transform='rotate('+totalRotation+'deg)';});
       if(spinTimeout)clearTimeout(spinTimeout);
       spinTimeout=setTimeout(function(){
         pointer.dataset.rotation=String(totalRotation);stopTicks();locked=false;playButton.removeAttribute('aria-busy');
