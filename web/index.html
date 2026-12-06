@@ -1452,6 +1452,15 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   .gifts-live-label>.gifts-live-heading{padding:5px 0!important}
   .gifts-live-word{font-size:13px!important}
 }
+
+/* Real uploaded profile photos: preserve each nickname's fixed avatar. */
+.gift-live-userline{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important}
+.gift-live-avatar{
+  display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;
+  padding:0!important;object-fit:cover!important;border-radius:50%!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  background:rgba(255,255,255,.12)!important;box-shadow:0 1px 5px #0005!important;
+}
 </style>
 </head>
 <body>
@@ -2026,6 +2035,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     }
 
     const liveNames=["Алексей","Абдула","G@⁠RM","just do it","Quesq","Пер","Владимир","Dezix","Twice","бледныйпалач #WEB3SWAG","qllonyux","Ddd","trapx","𝐅𝐚𝐜𝟑𝐥","Launside","rodya","Black","Davl#Pravitel@⁠Brainrot_B","Богдан","𐌔𐌕","𝐴𝑟𝑠𝑒𝑛","Egor","Коля","креч","В ПАЛИЦИИ","A","🫡","Nikitаta","haritonn","︎","Максим","𝗦𝗻𝗼𝗼𝗽𝘆#𝗪𝗽𝗼𝘁𝗼𝗸𝗲","hydraruzxpnew4af.onion","AFKa","TT:Pedique💪","愛| IvanChan","Крепостной","qwnlzcx…","lxguna","𝙛𝙖𝙣𝙩𝙤𝙢","@⁠rurxc"];
+    const liveAvatarMap={"Алексей":"/static/images/IMG_20261206_035043_939.jpg","Абдула":"/static/images/IMG_20261206_035045_977.jpg","G@⁠RM":"/static/images/IMG_20261206_035048_804.jpg","just do it":"/static/images/IMG_20261206_035049_725.jpg","Quesq":"/static/images/IMG_20261206_035052_049.jpg","Пер":"/static/images/IMG_20261206_035057_841.jpg","Владимир":"/static/images/IMG_20261206_035101_239.jpg","Dezix":"/static/images/IMG_20261206_035105_486.jpg","Twice":"/static/images/IMG_20261206_035115_072.jpg","бледныйпалач #WEB3SWAG":"/static/images/IMG_20261206_035123_637.jpg","qllonyux":"/static/images/IMG_20261206_035137_248.jpg","Ddd":"/static/images/IMG_20261206_035148_092.jpg","trapx":"/static/images/IMG_20261206_035153_204.jpg","𝐅𝐚𝐜𝟑𝐥":"/static/images/IMG_20261206_035156_625.jpg","Launside":"/static/images/IMG_20261206_035201_657.jpg","rodya":"/static/images/IMG_20261206_035207_854.jpg","Black":"/static/images/IMG_20261206_035216_052.jpg","Davl#Pravitel@⁠Brainrot_B":"/static/images/IMG_20261206_035220_329.jpg","Богдан":"/static/images/IMG_20261206_035223_877.jpg","𐌔𐌕":"/static/images/IMG_20261206_035229_180.jpg","𝐴𝑟𝑠𝑒𝑛":"/static/images/IMG_20261206_035236_020.jpg","Egor":"/static/images/IMG_20261206_035239_877.jpg","Коля":"/static/images/IMG_20261206_035242_481.jpg","креч":"/static/images/IMG_20261206_035247_924.jpg","В ПАЛИЦИИ":"/static/images/IMG_20261206_035258_267.jpg"};
     const livePrices=['23,4','19,45','20,12','3,16','8,75','12,9','5,42','31,6','2,85','16,4'];
     function addLiveGift(shouldAnimate){
       const item=document.createElement('span');
@@ -2034,13 +2044,14 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
       item.dataset.tone=giftColor;
       const name=liveNames[Math.floor(Math.random()*liveNames.length)];
-      const price=livePrices[Math.floor(Math.random()*livePrices.length)];
+      const price=(1+Math.random()*6.899).toFixed(3).replace('.',',');
       const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
       const copy=document.createElement('span');copy.className='gift-live-copy';
       const userline=document.createElement('span');userline.className='gift-live-userline';
-      const avatar=document.createElement('span');avatar.className='gift-live-avatar';avatar.textContent=name.slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true');
+      const avatarSrc=liveAvatarMap[name];
+      if(avatarSrc){const avatar=document.createElement('img');avatar.className='gift-live-avatar';avatar.src=avatarSrc;avatar.alt='';avatar.loading='lazy';userline.append(avatar);}
       const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
-      userline.append(avatar,username);
+      userline.append(username);
       const amount=document.createElement('strong');amount.className='gift-live-price';
       amount.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.43 1.08 6.27L12 17.15l-5.63 2.95 1.08-6.27L2.9 9.4l6.3-.9L12 2.8Z"/></svg><span>'+price+'</span>';
       const strip=document.createElement('i');strip.className='gift-live-bottom-strip';strip.setAttribute('aria-hidden','true');
