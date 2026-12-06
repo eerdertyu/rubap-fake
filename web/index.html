@@ -787,8 +787,8 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 /* Home promo carousel and real uploaded artwork */
 .rubup-header{margin-bottom:0!important}
 .promo-carousel{height:174px!important;margin:-4px 0 18px!important;overflow:hidden!important;border-radius:22px;background:#17284b!important;touch-action:pan-y}
-.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:1;pointer-events:none;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,.75,.25,1);will-change:transform}
-.promo-slide.active{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
+.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:1;pointer-events:none;transform:translate3d(100%,0,0);transition:transform .56s cubic-bezier(.22,.75,.25,1);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.promo-slide.active{visibility:visible;opacity:1;pointer-events:auto;transform:translate3d(0,0,0);z-index:2}
 .promo-slide.promo-leaving{visibility:visible;opacity:1;z-index:1}
 .promo-slide.promo-leaving-left{transform:translateX(-100%)}
 .promo-slide.promo-leaving-right{transform:translateX(100%)}
@@ -2312,77 +2312,79 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 <script>
 (function(){
-  const slides=[...document.querySelectorAll('[data-promo-slide]')];
-  const dots=[...document.querySelectorAll('[data-promo-dot]')];
-  if(!slides.length)return;
+  const slides=Array.from(document.querySelectorAll('[data-promo-slide]'));
+  const dots=Array.from(document.querySelectorAll('[data-promo-dot]'));
   const carousel=document.querySelector('.promo-carousel');
+  if(!carousel||slides.length<2)return;
   const transient=['promo-leaving','promo-leaving-left','promo-leaving-right','promo-entering','promo-entering-from-left','promo-entering-from-right'];
-  let active=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
-  let timer=null,animating=false,pending=null,startX=null,startY=null,activeAnimations=[];
+  let active=Math.max(0,slides.findIndex(s=>s.classList.contains('active')));
+  let timer=null,settleTimer=null,animating=false,pending=null,startX=null,startY=null;
   const duration=560;
   const easing='cubic-bezier(.22,.75,.25,1)';
-  function paintDots(){dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});}
+  function paintDots(){dots.forEach((d,i)=>{if(i===active)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
   function normalize(){
-    slides.forEach((slide,i)=>{
-      slide.classList.remove(...transient);
-      slide.classList.toggle('active',i===active);
+    slides.forEach((s,i)=>{
+      s.classList.remove(...transient);
+      s.style.transition='none';
+      s.style.transform=i===active?'translate3d(0,0,0)':'translate3d(100%,0,0)';
+      s.classList.toggle('active',i===active);
     });
+    void carousel.offsetWidth;
+    slides.forEach(s=>{s.style.transition='';s.style.transform='';});
+    paintDots();
   }
   function finish(){
     if(!animating)return;
+    clearTimeout(settleTimer);settleTimer=null;
     animating=false;
     normalize();
-    activeAnimations.forEach(animation=>{try{animation.cancel();}catch(e){}});
-    activeAnimations=[];
-    if(pending){
-      const next=pending;pending=null;
-      show(next.index,next.direction);
-    }
+    if(pending!==null){const p=pending;pending=null;show(p.index,p.direction);}
   }
   function show(index,direction){
     const next=(index+slides.length)%slides.length;
-    if(next===active&&!animating)return;
     if(animating){pending={index,direction};return;}
     if(next===active)return;
-    const dir=direction||(next>active?1:-1);
-    const previous=slides[active],current=slides[next];
+    const dir=direction===undefined?(next>active?1:-1):direction;
+    const previous=slides[active],incoming=slides[next];
     animating=true;
-    slides.forEach(slide=>slide.classList.remove(...transient));
+    slides.forEach(s=>s.classList.remove(...transient));
     previous.classList.remove('active');
     previous.classList.add('promo-leaving',dir>0?'promo-leaving-left':'promo-leaving-right');
-    current.classList.remove('active');
-    current.classList.add('promo-entering',dir>0?'promo-entering-from-right':'promo-entering-from-left');
-    // Force both slides into their starting layout before starting matching animations.
-    void previous.offsetWidth;
-    void current.offsetWidth;
-    active=next;
-    paintDots();
-    const exitX=dir>0?'-100%':'100%';
-    const enterX=dir>0?'100%':'-100%';
-    try{
-      activeAnimations=[
-        previous.animate([{transform:'translateX(0)'},{transform:'translateX('+exitX+')'}],{duration,easing,fill:'forwards'}),
-        current.animate([{transform:'translateX('+enterX+')'},{transform:'translateX(0)'}],{duration,easing,fill:'forwards'})
-      ];
-      requestAnimationFrame(()=>current.classList.remove('promo-entering'));
-      Promise.all(activeAnimations.map(animation=>animation.finished)).then(finish).catch(()=>{});
-    }catch(e){
-      current.classList.remove('promo-entering');
-      requestAnimationFrame(()=>requestAnimationFrame(finish));
-    }
+    incoming.classList.remove('active');
+    incoming.classList.add('promo-entering',dir>0?'promo-entering-from-right':'promo-entering-from-left');
+    incoming.style.transition='none';
+    incoming.style.transform='translate3d('+(dir>0?'100%':'-100%')+',0,0)';
+    void carousel.offsetWidth;
+    incoming.style.transition='';
+    active=next;paintDots();
+    // Both layers move together; the incoming slide is visible before the gesture settles.
+    requestAnimationFrame(()=>{
+      previous.style.transform='translate3d('+(dir>0?'-100%':'100%')+',0,0)';
+      incoming.style.transform='translate3d(0,0,0)';
+    });
+    const onEnd=e=>{
+      if(e.target!==incoming||e.propertyName!=='transform')return;
+      incoming.removeEventListener('transitionend',onEnd);
+      finish();
+    };
+    incoming.addEventListener('transitionend',onEnd);
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(()=>{incoming.removeEventListener('transitionend',onEnd);finish();},duration+140);
   }
-  function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1,1),3000);}
-  carousel?.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;},{passive:true});
+  function restart(){clearInterval(timer);timer=setInterval(()=>{if(!animating)show(active+1,1);},3000);}
+  carousel.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    startX=e.clientX;startY=e.clientY;
+  },{passive:true});
   window.addEventListener('pointerup',e=>{
     if(startX===null)return;
     const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;startY=null;
     if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15){show(active+(dx<0?1:-1),dx<0?1:-1);restart();}
   },{passive:true});
   window.addEventListener('pointercancel',()=>{startX=null;startY=null;},{passive:true});
-  dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.promoDot));restart();}));
-  paintDots();
-  restart();
-})();;
+  dots.forEach(d=>d.addEventListener('click',()=>{show(Number(d.dataset.promoDot));restart();}));
+  normalize();restart();
+})();
 </script>
 
 
