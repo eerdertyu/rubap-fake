@@ -850,6 +850,72 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
  .rubup-header .rubup-avatar-trigger,.rubup-header .rubup-avatar-trigger .avatar{width:35px!important;height:35px!important;min-width:35px!important;max-width:35px!important;flex-basis:35px!important}
 }
 
+
+/* Bottom menu tuned to the supplied reference; snow is a soft, continuous cap */
+.bottom-nav{
+  width:calc(100% - 32px)!important;
+  max-width:680px!important;
+  min-height:90px!important;
+  padding:15px 7px 7px!important;
+  gap:4px!important;
+  border:2px solid rgba(151,169,216,.68)!important;
+  border-radius:46px!important;
+  background:linear-gradient(180deg,#303e69 0%,#263354 48%,#1d294b 100%)!important;
+  box-shadow:0 9px 0 #111a31,0 13px 26px rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.2)!important;
+}
+.bottom-nav:before{
+  content:""!important;position:absolute!important;z-index:2!important;
+  left:0!important;right:0!important;top:-9px!important;height:27px!important;
+  border-radius:48px 48px 9px 9px!important;pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 5% 75%,rgba(255,255,255,.98) 0 11px,transparent 12px),
+    radial-gradient(ellipse at 14% 63%,rgba(248,251,255,.99) 0 14px,transparent 15px),
+    radial-gradient(ellipse at 24% 72%,rgba(255,255,255,.98) 0 12px,transparent 13px),
+    radial-gradient(ellipse at 34% 61%,rgba(247,251,255,.99) 0 15px,transparent 16px),
+    radial-gradient(ellipse at 45% 72%,rgba(255,255,255,.99) 0 13px,transparent 14px),
+    radial-gradient(ellipse at 56% 62%,rgba(248,251,255,.99) 0 15px,transparent 16px),
+    radial-gradient(ellipse at 67% 72%,rgba(255,255,255,.99) 0 13px,transparent 14px),
+    radial-gradient(ellipse at 78% 61%,rgba(248,251,255,.99) 0 15px,transparent 16px),
+    radial-gradient(ellipse at 89% 72%,rgba(255,255,255,.99) 0 13px,transparent 14px),
+    radial-gradient(ellipse at 97% 66%,rgba(248,251,255,.98) 0 12px,transparent 13px),
+    linear-gradient(180deg,#fff 0%,#f2f7ff 55%,#cbd8f1 86%,rgba(191,208,240,.12) 100%)!important;
+  background-size:100% 100%!important;
+  clip-path:polygon(0 42%,3% 35%,6% 40%,9% 22%,13% 32%,17% 39%,21% 28%,25% 35%,29% 18%,33% 30%,37% 37%,41% 23%,45% 34%,49% 18%,53% 30%,57% 37%,61% 23%,65% 34%,69% 18%,73% 30%,77% 38%,81% 23%,85% 33%,89% 19%,93% 32%,97% 25%,100% 37%,100% 82%,97% 78%,94% 88%,90% 78%,86% 85%,82% 78%,78% 88%,74% 78%,70% 86%,66% 78%,62% 88%,58% 78%,54% 86%,50% 78%,46% 88%,42% 78%,38% 86%,34% 78%,30% 88%,26% 78%,22% 86%,18% 78%,14% 88%,10% 78%,6% 86%,3% 78%,0 84%)!important;
+  filter:drop-shadow(0 2px 2px rgba(255,255,255,.28))!important;
+}
+.bottom-nav:after{
+  content:""!important;position:absolute!important;z-index:3!important;
+  left:9px!important;right:9px!important;top:-4px!important;height:17px!important;
+  pointer-events:none!important;border-radius:50%!important;
+  background:
+    radial-gradient(ellipse at 12% 50%,rgba(255,255,255,.9) 0 2px,transparent 3px),
+    radial-gradient(ellipse at 31% 35%,rgba(255,255,255,.72) 0 1.5px,transparent 2.5px),
+    radial-gradient(ellipse at 53% 55%,rgba(255,255,255,.88) 0 2px,transparent 3px),
+    radial-gradient(ellipse at 74% 35%,rgba(255,255,255,.7) 0 1.5px,transparent 2.5px),
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 85%)!important;
+  filter:blur(1.2px)!important;
+}
+.nav-item{
+  min-height:64px!important;height:64px!important;
+  border-radius:36px!important;
+  color:#c3cce2!important;
+  font-size:clamp(13px,3.8vw,18px)!important;
+  font-weight:800!important;
+}
+.nav-item.active{
+  background:linear-gradient(145deg,#596b9e 0%,#485b91 100%)!important;
+  border-color:rgba(195,210,255,.62)!important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.2),0 2px 7px rgba(5,9,25,.24)!important;
+}
+@media(max-width:390px){
+ .bottom-nav{width:calc(100% - 28px)!important;min-height:84px!important;padding:14px 5px 6px!important;border-radius:43px!important}
+ .nav-item{height:60px!important;min-height:60px!important;font-size:clamp(12px,3.65vw,16px)!important}
+}
+@media(max-width:340px){
+ .bottom-nav{width:calc(100% - 20px)!important;gap:1px!important}
+ .nav-item{font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
