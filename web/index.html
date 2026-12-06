@@ -2154,22 +2154,30 @@ body:before{content:""!important;display:block!important;width:100%!important;he
 <section id="earnScreen" class="earn-screen" aria-label="Заработок" hidden>
   <h1 class="earn-heading">Заработок</h1>
   <div class="earn-task-list">
-    <article class="earn-task-card tiktok">
-      <span class="earn-icon-tile tiktok-mark" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><path d="M27 7v22.2a8.1 8.1 0 1 1-7-8" fill="none" stroke="#25f4ee" stroke-width="6" stroke-linecap="round"/><path d="M30 5c.8 6.1 4.3 9.6 10 10.4" fill="none" stroke="#fe2c55" stroke-width="6" stroke-linecap="round"/><path d="M25 5v22.2a8.1 8.1 0 1 1-7-8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M28 5c.8 6.1 4.3 9.6 10 10.4" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg></span>
-      <span class="earn-task-copy"><strong class="earn-task-name">TikTok</strong><small>Задания в TikTok</small></span><span class="earn-task-status">Скоро</span>
+    <article class="earn-task-card tiktok earn-task-featured">
+      <div class="earn-task-topline">
+        <span class="earn-icon-tile tiktok-mark" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><path d="M27 7v22.2a8.1 8.1 0 1 1-7-8" fill="none" stroke="#25f4ee" stroke-width="6" stroke-linecap="round"/><path d="M30 5c.8 6.1 4.3 9.6 10 10.4" fill="none" stroke="#fe2c55" stroke-width="6" stroke-linecap="round"/><path d="M25 5v22.2a8.1 8.1 0 1 1-7-8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M28 5c.8 6.1 4.3 9.6 10 10.4" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+        <span class="earn-task-copy"><strong class="earn-task-name">TikTok</strong><small>Выполняй задания и получай награды</small></span>
+      </div>
+      <div class="earn-task-description">Выполни условия задания в TikTok и вернись сюда, чтобы подтвердить результат.</div>
+      <ol class="earn-task-steps">
+        <li><span>1</span><div><strong>Открой TikTok</strong><small>Перейди к аккаунту или публикации, указанным в задании.</small></div></li>
+        <li><span>2</span><div><strong>Выполни условия</strong><small>Подпишись, посмотри видео или оставь комментарий — в зависимости от задания.</small></div></li>
+        <li><span>3</span><div><strong>Подтверди выполнение</strong><small>Вернись в RubUP и отправь подтверждение, если оно запрошено.</small></div></li>
+      </ol>
     </article>
     <article class="earn-task-card comments">
       <span class="earn-icon-tile" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21a5.5 5.5 0 0 1 5.5 5.5v16a5.5 5.5 0 0 1-5.5 5.5H22l-9.5 7v-7A5.5 5.5 0 0 1 8 26.5z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 16h16M16 23h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
-      <span class="earn-task-copy"><strong class="earn-task-name">Комментарии</strong><small>Активность в сообществе</small></span><span class="earn-task-status">Скоро</span>
+      <span class="earn-task-copy"><strong class="earn-task-name">Комментарии</strong><small>Активность в сообществе</small></span>
     </article>
     <article class="earn-task-card videos">
       <span class="earn-icon-tile" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="m20 17 12 7-12 7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></span>
-      <span class="earn-task-copy"><strong class="earn-task-name">Видео</strong><small>Просмотр и создание видео</small></span><span class="earn-task-status">Скоро</span>
+      <span class="earn-task-copy"><strong class="earn-task-name">Видео</strong><small>Просмотр и создание видео</small></span>
     </article>
   </div>
   <div class="earn-payout-row" aria-label="Выплачено">
-    <div class="earn-payout-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 3 6.1 6.7 1-4.9 4.8 1.2 6.8-6-3.2-6 3.2 1.2-6.8-4.9-4.8 6.7-1z" fill="currentColor"/></svg> Выплачено</div>
-    <div class="earn-payout-value"><span>0</span><small>⭐</small></div>
+    <div class="earn-payout-label"><span class="earn-payout-star"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="earnStarGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="earnStarFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="earnStarSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#earnStarSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#earnStarGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#earnStarFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg></span> Выплачено</div>
+    <div class="earn-payout-value"><span>0</span><span class="earn-payout-star"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="earnStarGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="earnStarFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="earnStarSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#earnStarSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#earnStarGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#earnStarFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg></span></div>
   </div>
 </section>
 
@@ -2181,7 +2189,7 @@ body:before{content:""!important;display:block!important;width:100%!important;he
       <h2>Розыгрыши и призы</h2>
       <span class="bonus-telegram-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.1L3 9.8 21 3Z"/><path d="m9.7 13.9 5.1-5.1"/></svg> Открыть канал</span>
     </div>
-    <div class="bonus-hero-art" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><linearGradient id="tgOrb" x1="20" y1="15" x2="140" y2="145"><stop stop-color="#55c8ff"/><stop offset="1" stop-color="#1474d4"/></linearGradient></defs><circle cx="80" cy="80" r="68" fill="url(#tgOrb)"/><circle cx="80" cy="80" r="58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><path d="m35 77 84-32c5-2 9 1 7 8l-14 66c-1 5-5 7-9 4L82 105 67 119c-3 3-6 2-7-2l3-23 45-41-56 34-18-6c-5-2-5-5 1-7Z" fill="#fff"/><path d="m63 94 45-41-33 49" fill="#c7eaff"/></svg></div>
+    <div class="bonus-hero-art" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="" loading="lazy" decoding="async"></div>
     <span class="bonus-hero-glow" aria-hidden="true"></span>
   </a>
   <button class="friends-card" id="friendsToggle" type="button" aria-expanded="false" aria-controls="friendsPanel">
@@ -3602,6 +3610,44 @@ body:before{content:""!important;display:block!important;width:100%!important;he
 .bonus-giveaway-card>svg{display:none}
 @media(max-width:370px){.bonus-hero-copy h2{font-size:21px}.bonus-hero-art{right:-5px;width:44%}.earn-task-card{min-height:75px}}
 @media(prefers-reduced-motion:reduce){.earn-screen,.bonuses-screen,.earn-task-card,.bonus-hero-card,.bonus-giveaway-card,.friends-card,.friends-panel{animation:none!important;transition:none!important}}
+
+
+/* Unified liquid-glass treatment for earning and bonuses */
+.earn-screen,.bonuses-screen{color:#f7faff}
+.earn-task-card,.earn-payout-row,.bonus-hero-card,.friends-card,.bonus-giveaway-card{
+ border:1px solid rgba(255,255,255,.2)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.065) 52%,rgba(255,255,255,.035))!important;
+ -webkit-backdrop-filter:blur(20px) saturate(1.45)!important;backdrop-filter:blur(20px) saturate(1.45)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.2)!important
+}
+.earn-task-card{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;position:relative;overflow:hidden}
+.earn-task-card.tiktok{background:linear-gradient(145deg,rgba(41,210,204,.16),rgba(255,255,255,.07) 48%,rgba(255,255,255,.035))!important}
+.earn-task-topline{display:flex;align-items:center;gap:12px;width:100%}
+.earn-task-featured{padding:15px!important}
+.earn-task-description{width:100%;margin:1px 0 0;padding:12px 13px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(5,12,25,.19);color:#d4e2f4;font-size:12px;line-height:1.5}
+.earn-task-steps{display:grid;gap:9px;width:100%;margin:0;padding:0;list-style:none}
+.earn-task-steps li{display:flex;align-items:flex-start;gap:10px}
+.earn-task-steps li>span{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border:1px solid rgba(139,195,255,.32);border-radius:8px;background:rgba(92,159,255,.15);color:#b9d9ff;font-size:11px;font-weight:900}
+.earn-task-steps li div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.earn-task-steps strong{font-size:12px;font-weight:850}
+.earn-task-steps small{color:#aabbd0;font-size:10px;line-height:1.4}
+.earn-task-card.comments,.earn-task-card.videos{min-height:75px}
+.earn-icon-tile{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.earn-payout-row{grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
+.earn-payout-label,.earn-payout-value{min-height:65px;padding:12px 14px;background:transparent!important;box-shadow:none!important;border:0!important}
+.earn-payout-star{display:inline-grid;place-items:center;width:24px;height:24px;flex:0 0 24px}
+.earn-payout-star svg{width:100%;height:100%;display:block}
+.earn-payout-value .earn-payout-star{width:27px;height:27px}
+.bonus-hero-card{border-radius:24px}
+.bonus-hero-art{right:1px;bottom:2px;width:44%;height:92%}
+.bonus-hero-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.2))}
+.bonus-hero-glow{background:rgba(66,163,255,.22)}
+.friends-card,.bonus-giveaway-card{border-radius:19px}
+.rubup-deposit{border:1px solid rgba(255,255,255,.36)!important;background:linear-gradient(145deg,rgba(155,145,255,.78),rgba(105,83,225,.56))!important;backdrop-filter:blur(18px) saturate(1.5)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 7px 22px rgba(93,78,225,.3)!important}
+.earn-task-card,.bonus-hero-card,.friends-card,.bonus-giveaway-card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.earn-task-card:active,.bonus-hero-card:active,.friends-card:active,.bonus-giveaway-card:active{transform:scale(.987)}
+@media(max-width:370px){.earn-task-featured{padding:12px!important}.earn-task-steps small{font-size:9.5px}.bonus-hero-art{right:-4px;width:46%}}
+@media(prefers-reduced-motion:reduce){.earn-task-card,.bonus-hero-card,.friends-card,.bonus-giveaway-card{transition:none!important}}
 
 </style>
 <script>
