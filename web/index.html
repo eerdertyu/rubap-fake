@@ -1586,7 +1586,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 }
 
 /* Full-screen first-entry splash */
-#rubup-entry-loader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#07111f;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+#rubup-entry-loader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:inherit;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
 #rubup-entry-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 #rubup-entry-loader img{display:block;width:min(210px,58vw);height:auto;max-height:34vh;object-fit:contain;filter:drop-shadow(0 8px 26px rgba(38,132,255,.2));animation:rubupLogoPop .9s cubic-bezier(.18,.88,.25,1.22) both}
 @keyframes rubupLogoPop{0%{opacity:0;transform:translateY(48px) scale(.58)}65%{opacity:1;transform:translateY(-8px) scale(1.045)}82%{transform:translateY(3px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
