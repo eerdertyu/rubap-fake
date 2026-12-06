@@ -1200,6 +1200,28 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   .bottom-nav:before,.bottom-nav:after{animation:none!important;transition:none!important}
 }
 
+
+/* Vertical LIVE marker with the same green online pulse, placed before the word. */
+.gifts-live-label{
+  flex:0 0 42px!important;width:42px!important;height:100%!important;
+  align-self:stretch!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;overflow:visible!important;
+}
+.gifts-live-label>.gifts-live-heading{
+  height:100%!important;width:100%!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;transform:none!important;
+}
+.gifts-live-online-svg{display:block!important;width:14px!important;height:14px!important;flex:0 0 14px!important;overflow:visible;color:#35e68b;filter:drop-shadow(0 0 4px rgba(53,230,139,.35))}
+.gifts-live-online-svg circle{fill:none;stroke:currentColor;stroke-width:1.8}
+.gifts-live-online-svg .live-pulse-ring{transform-origin:10px 10px;animation:liveSvgPulse 1.8s ease-out infinite}
+.gifts-live-online-svg .live-pulse-core{fill:currentColor;stroke:none}
+@keyframes liveSvgPulse{0%{opacity:.9;transform:scale(.55)}75%,100%{opacity:0;transform:scale(1.35)}}
+.gifts-live-word{display:block!important;font-size:11px!important;font-weight:950!important;letter-spacing:1px!important;line-height:1!important;transform:rotate(-90deg)!important;transform-origin:center!important}
+.gifts-live-dot{display:none!important}
+@media(max-width:370px){.gifts-live-label{flex-basis:38px!important;width:38px!important}.gifts-live-online-svg{width:13px!important;height:13px!important;flex-basis:13px!important}}
+@media(prefers-reduced-motion:reduce){.gifts-live-online-svg .live-pulse-ring{animation:none;opacity:.5}}
+
 </style>
 </head>
 <body>
@@ -1267,7 +1289,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     <div class="promo-controls"><div class="deposit-hero-dots" aria-label="Выбрать акцию"><button type="button" data-promo-dot="0" aria-label="Акция 1" aria-current="true"></button><button type="button" data-promo-dot="1" aria-label="Акция 2"></button><button type="button" data-promo-dot="2" aria-label="Акция 3"></button><button type="button" data-promo-dot="3" aria-label="Акция 4"></button></div></div>
   </section>
   <section class="gifts-live" aria-label="Недавно выбитые подарки">
-  <span class="gifts-live-label"><span class="gifts-live-heading"><span class="gifts-live-word">LIVE</span><i class="gifts-live-dot" aria-hidden="true"></i></span></span>
+  <span class="gifts-live-label"><span class="gifts-live-heading"><svg class="gifts-live-online-svg" viewBox="0 0 20 20" aria-hidden="true"><circle class="live-pulse-ring" cx="10" cy="10" r="7"></circle><circle class="live-pulse-core" cx="10" cy="10" r="3.2"></circle></svg><span class="gifts-live-word">LIVE</span></span></span>
   <div class="gifts-live-track" id="giftsLiveTrack" aria-live="off"></div>
 </section>
   <h2 class="home-section-title">Игры</h2>
