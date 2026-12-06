@@ -1584,9 +1584,17 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   top:auto!important;bottom:7px!important;left:50%!important;
   transform:translateX(-50%)!important;
 }
+
+/* Full-screen first-entry splash */
+#rubup-entry-loader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#07111f;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+#rubup-entry-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#rubup-entry-loader img{display:block;width:min(210px,58vw);height:auto;max-height:34vh;object-fit:contain;filter:drop-shadow(0 8px 26px rgba(38,132,255,.2));animation:rubupLogoPop .9s cubic-bezier(.18,.88,.25,1.22) both}
+@keyframes rubupLogoPop{0%{opacity:0;transform:translateY(48px) scale(.58)}65%{opacity:1;transform:translateY(-8px) scale(1.045)}82%{transform:translateY(3px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#rubup-entry-loader img{animation:none}#rubup-entry-loader{transition:none}}
 </style>
 </head>
 <body>
+<div id="rubup-entry-loader" role="status" aria-label="Загрузка RubUP"><img src="/static/images/logo.png" alt="RubUP"></div>
 
 
 <header class="top-header rubup-header" aria-label="Профиль и баланс">
@@ -2670,9 +2678,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
   // Online badge timer is initialized independently after the document is parsed.
 
-  // Show the loader on the initial home-screen load; the header and bottom navigation stay above it.
-  showPageLoader();
-  Promise.all([waitForSectionImages(gamesScreen),new Promise(function(resolve){setTimeout(resolve,700);})]).finally(hidePageLoader);
+  // The full-screen splash stays visible for three seconds while page images preload.
   // Public bridge for the separate upgrader script: share the same balance safely.
   window.RubUPGameBridge={getBalance:function(){return starsBalance;},setBalance:function(value){starsBalance=Math.round((Number(value)||0)*10)/10;updateStarsBalance();}};
 })();
@@ -2923,6 +2929,29 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   }else{
     startOnlineBadge();
   }
+})();
+</script>
+
+<script>
+(function(){
+  var splash=document.getElementById('rubup-entry-loader');
+  if(!splash)return;
+  var started=Date.now();
+  function preloadPageImages(){
+    var urls=Array.from(document.images).map(function(img){return img.currentSrc||img.src;}).filter(Boolean);
+    urls.forEach(function(url){
+      var image=new Image();
+      image.decoding='async';
+      image.src=url;
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preloadPageImages,{once:true});
+  else preloadPageImages();
+  var remaining=Math.max(0,3000-(Date.now()-started));
+  window.setTimeout(function(){
+    splash.classList.add('is-leaving');
+    window.setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},450);
+  },remaining);
 })();
 </script>
 </body>
