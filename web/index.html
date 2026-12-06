@@ -1696,6 +1696,48 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .gift-live-item[data-tone="pink"] .gift-live-bottom-strip{background:#ff42b4!important;color:#ff42b4!important}
 .open-case-cost svg{display:inline-block!important;width:17px!important;height:17px!important;flex:0 0 17px!important;vertical-align:middle!important}
 .open-case-cost .rubup-inline-art{fill:initial}
+
+/* Keep gift names clearly visible above their star prices in every case drop tile. */
+#casePrizesGrid .case-prize-card{
+  aspect-ratio:auto!important;
+  min-height:132px!important;
+  height:auto!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  padding:8px 4px 9px!important;
+}
+#casePrizesGrid .case-prize-art{
+  width:64%!important;
+  max-width:68px!important;
+  flex:0 0 auto!important;
+}
+#casePrizesGrid .case-prize-card .case-prize-name{
+  display:block!important;
+  width:100%!important;
+  min-height:23px!important;
+  max-height:26px!important;
+  color:#f4f7ff!important;
+  font-size:clamp(8px,2.5vw,10px)!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+}
+#casePrizesGrid .case-prize-card .case-prize-value{
+  display:flex!important;
+  width:100%!important;
+  min-height:15px!important;
+  margin-top:auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+}
+@media(max-width:370px){
+  #casePrizesGrid .case-prize-card{min-height:124px!important;padding:7px 3px!important}
+  #casePrizesGrid .case-prize-card .case-prize-name{font-size:8px!important}
+}
 </style>
 </head>
 <body>
@@ -2581,7 +2623,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     return prizes;
   }
   function choosePrize(prizes){const total=prizes.reduce(function(s,p){return s+p.weight;},0);let n=Math.random()*total;for(const p of prizes){n-=p.weight;if(n<=0)return p;}return prizes[prizes.length-1];}
-  function renderPrizeCard(p){const el=document.createElement('div');el.className='case-prize-card rarity-'+p.tier;const art=document.createElement('div');art.className='case-prize-art';art.innerHTML=giftArt(p.icon,p.name,p.kind);const name=document.createElement('div');name.className='case-prize-name';name.textContent=p.name;const value=document.createElement('div');value.className='case-prize-value';value.innerHTML=caseStarSvg()+' '+p.value;const rarity=document.createElement('div');rarity.className='case-prize-rarity';rarity.textContent=p.rarity;el.append(art,name,value,rarity);return el;}
+  function renderPrizeCard(p){const el=document.createElement('div');el.className='case-prize-card rarity-'+p.tier;const art=document.createElement('div');art.className='case-prize-art';art.innerHTML=giftArt(p.icon,p.name,p.kind);const name=document.createElement('div');name.className='case-prize-name';name.textContent=p.kind==='nft'?'NFT':p.name;const value=document.createElement('div');value.className='case-prize-value';value.innerHTML=caseStarSvg()+' '+p.value;const rarity=document.createElement('div');rarity.className='case-prize-rarity';rarity.textContent=p.rarity;el.append(art,name,value,rarity);return el;}
   function renderRoulette(prizes,selectedIndex){rouletteTrack.replaceChildren();const count=selectedIndex===undefined?14:38;for(let i=0;i<count;i++){const p=prizes[i%prizes.length];const item=document.createElement('div');item.className='roulette-item';item.innerHTML='<div class="roulette-gift-art">'+giftArt(p.icon,p.name,p.kind)+'</div><div class="roulette-item-name"></div>';item.querySelector('.roulette-item-name').textContent=p.name;rouletteTrack.append(item);}rouletteTrack.style.transition='none';rouletteTrack.style.transform='translateX(0)';}
   function renderCaseDetail(){const config=caseConfigs[activeCase.name]||caseConfigs['Заражение'];const prizes=prizeObjects(config);caseDetailTitle.textContent=activeCase.name;caseDetailSubtitle.textContent='';openCaseCost.innerHTML=config.cost===0?'БЕСПЛАТНО':caseStarSvg()+' '+config.cost;openCaseCost.hidden=false;openCaseButton.dataset.reroll='false';openCaseButton.querySelector('span').textContent='Открыть кейс';rouletteResult.textContent='';caseOpeningNote.textContent='';document.getElementById('caseResultActions').hidden=true;currentWinner=null;casePrizesGrid.replaceChildren();prizes.forEach(function(p){casePrizesGrid.append(renderPrizeCard(p));});casePrizeCount.textContent=prizes.length+' '+(prizes.length===1?'предмет':prizes.length<5?'предмета':'предметов');renderRoulette(prizes);openCaseButton.disabled=false;updateDailyGiftTimer();}
   function openCaseDetail(button){const name=button.querySelector('.case-card-name')?.textContent?.trim();if(!name)return;activeCase={name:name};caseListElements.forEach(function(el){el.hidden=true;});caseDetail.hidden=false;renderCaseDetail();window.scrollTo(0,0);try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){Telegram.WebApp.BackButton.show();}}catch(e){}try{history.pushState({rubupCaseDetail:true},'','#case-'+encodeURIComponent(name));}catch(e){}}
