@@ -1252,6 +1252,19 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .gift-live-item[data-tone="pink"] .gift-live-bottom-strip{background:#ff9bd0!important;color:#ff9bd0!important}
 @media(max-width:370px){.gift-live-item{flex-basis:132px!important;width:132px!important;height:56px!important;min-height:56px!important;padding:6px 8px 8px!important;gap:7px!important}.gift-live-avatar{width:33px!important;height:33px!important;flex-basis:33px!important}}
 
+
+/* Completely remove every snow decoration from the bottom navigation. */
+.bottom-nav:before,
+.bottom-nav:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+
 </style>
 </head>
 <body>
