@@ -2480,14 +2480,16 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   };
   const nftGiftImage={
     'Candy Cane':'https://brodabro.com/storage/1342/01K5TSZK3PMSESEWVP510Z7JSB.png',
-    'Bunny Muffin':'https://tiermaker.com/images/media/hero_images/2024/18538648/nft-18538648/185386481754056801.jpeg',
-    'Scared Cat':'https://brodabro.com/storage/1367/01K60KA31A1RX9DMPMNYW1V5HR.png',
-    'Plush Pepe':'https://api.tonscan.com/api/bt/nftImage?key=66a8f1cdde7456c90b2e919c2049ea08&url=https%3A%2F%2Fnft.fragment.com%2Fgift%2Fplushpepe-466.webp'
+    'Scared Cat':'https://brodabro.com/storage/1367/01K60KA31A1RX9DMPMNYW1V5HR.png'
   };
-  function giftArt(icon,name){
+  function giftArt(icon,name,kind){
     const collectionName=String(name||'').replace(/^NFT\s*[·:]\s*/,'');
+    if(kind==='nft'){
+      const nftSrc=nftGiftImage[collectionName];
+      return nftSrc?'<img class="case-gift-image" src="'+nftSrc+'" alt="" loading="lazy" decoding="async">':'';
+    }
     if(icon==='star'||icon==='stars')return caseStarSvg();
-    const src=nftGiftImage[collectionName]||giftImage[icon];
+    const src=giftImage[icon];
     return src?'<img class="case-gift-image" src="'+src+'" alt="" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(giftSvg[icon]||giftSvg.star)+'</svg>';
   }
   function readDailyLast(){try{return Number(localStorage.getItem(dailyKey)||0)||0;}catch(e){return 0;}}
@@ -2495,21 +2497,21 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   function updateDailyGiftTimer(){const el=document.getElementById('dailyGiftTimer');if(!el)return;const remain=Math.max(0,24000-(Date.now()-readDailyLast()));const seconds=Math.ceil(remain/1000);el.textContent='00:00:'+String(seconds).padStart(2,'0');const isDaily=!!(activeCase&&activeCase.name==='Ежедневный подарок');el.hidden=!(isDaily&&remain>0);if(isDaily&&remain>0&&!caseSpinning){openCaseButton.querySelector('span').textContent='Доступно через';openCaseCost.hidden=true;openCaseButton.disabled=true;}else if(isDaily&&remain<=0&&!caseSpinning){openCaseButton.disabled=false;openCaseButton.querySelector('span').textContent='Открыть кейс';openCaseCost.hidden=false;openCaseCost.textContent='БЕСПЛАТНО';openCaseButton.dataset.reroll='false';}}
   setInterval(updateDailyGiftTimer,250);
   const nftCatalog=[
-    ['Candy Cane',15,'common','cake'],['Lol Pop',15,'common','heart'],['Star Notepad',20,'rare','stars'],['Magic Potion',25,'rare','diamond'],
-    ['Cookie Heart',25,'common','heart'],['Bunny Muffin',30,'common','bear'],['Jelly Bunny',35,'rare','bear'],['Eternal Rose',45,'legendary','bouquet'],
-    ['Scared Cat',25,'common','bear'],['Crystal Ball',40,'epic','diamond'],['Flying Broom',45,'epic','rocket'],['Electric Skull',55,'legendary','star'],
-    ['Precious Peach',50,'epic','heart'],['Durov’s Cap',65,'legendary','star'],['Plush Pepe',90,'legendary','bear'],['Hex Pot',30,'rare','diamond'],
-    ['Vintage Cigar',35,'rare','star'],['Swiss Watch',55,'epic','stars'],['Signet Ring',60,'epic','diamond'],['Diamond Ring',75,'legendary','diamond'],
-    ['Loot Bag',70,'legendary','stars'],['Astral Shard',40,'rare','star']
+    ['Candy Cane',85,'common','cake'],['Lol Pop',110,'common','heart'],['Star Notepad',220,'rare','stars'],['Magic Potion',375,'rare','diamond'],
+    ['Cookie Heart',145,'common','heart'],['Bunny Muffin',190,'common','bear'],['Jelly Bunny',260,'rare','bear'],['Eternal Rose',520,'legendary','bouquet'],
+    ['Scared Cat',175,'common','bear'],['Crystal Ball',430,'epic','diamond'],['Flying Broom',490,'epic','rocket'],['Electric Skull',680,'legendary','star'],
+    ['Precious Peach',350,'epic','heart'],['Durov’s Cap',750,'legendary','star'],['Plush Pepe',1200,'legendary','bear'],['Hex Pot',285,'rare','diamond'],
+    ['Vintage Cigar',315,'rare','star'],['Swiss Watch',610,'epic','stars'],['Signet Ring',540,'epic','diamond'],['Diamond Ring',950,'legendary','diamond'],
+    ['Loot Bag',820,'legendary','stars'],['Astral Shard',395,'rare','star']
   ];
   function prizeObjects(config){
     const prizes=config.prizes.map(function(p){return {name:p[0],value:p[1],tier:p[2],icon:p[3],weight:p[4],rarity:p[2]==='legendary'?'Легендарный':p[2]==='epic'?'Эпический':p[2]==='rare'?'Редкий':'Обычный',kind:'gift'};});
     const caseNames=Object.keys(caseConfigs),idx=Math.max(0,caseNames.indexOf(activeCase&&activeCase.name)),count=6+(idx%8),offset=(idx*3)%nftCatalog.length;
-    for(let i=0;i<count;i++){const n=nftCatalog[(offset+i)%nftCatalog.length];prizes.push({name:'NFT · '+n[0],value:n[1],tier:n[2],icon:n[3],weight:1.4,rarity:'NFT · '+(n[2]==='legendary'?'Легендарный':n[2]==='epic'?'Эпический':n[2]==='rare'?'Редкий':'Обычный'),kind:'nft'});}
+    for(let i=0;i<count;i++){const n=nftCatalog[(offset+i)%nftCatalog.length];prizes.push({name:n[0],value:n[1],tier:n[2],icon:n[3],weight:1.4,rarity:n[2]==='legendary'?'Легендарный':n[2]==='epic'?'Эпический':n[2]==='rare'?'Редкий':'Обычный',kind:'nft'});}
     return prizes;
   }
   function choosePrize(prizes){const total=prizes.reduce(function(s,p){return s+p.weight;},0);let n=Math.random()*total;for(const p of prizes){n-=p.weight;if(n<=0)return p;}return prizes[prizes.length-1];}
-  function renderPrizeCard(p){const el=document.createElement('div');el.className='case-prize-card rarity-'+p.tier;const art=document.createElement('div');art.className='case-prize-art';art.innerHTML=giftArt(p.icon,p.name);const name=document.createElement('div');name.className='case-prize-name';name.textContent=p.name;const value=document.createElement('div');value.className='case-prize-value';value.innerHTML=caseStarSvg()+' '+p.value;const rarity=document.createElement('div');rarity.className='case-prize-rarity';rarity.textContent=p.rarity;el.append(art,name,value,rarity);return el;}
+  function renderPrizeCard(p){const el=document.createElement('div');el.className='case-prize-card rarity-'+p.tier;const art=document.createElement('div');art.className='case-prize-art';art.innerHTML=giftArt(p.icon,p.name,p.kind);const name=document.createElement('div');name.className='case-prize-name';name.textContent=p.name;const value=document.createElement('div');value.className='case-prize-value';value.innerHTML=caseStarSvg()+' '+p.value;const rarity=document.createElement('div');rarity.className='case-prize-rarity';rarity.textContent=p.rarity;el.append(art,name,value,rarity);return el;}
   function renderRoulette(prizes,selectedIndex){rouletteTrack.replaceChildren();const count=selectedIndex===undefined?14:38;for(let i=0;i<count;i++){const p=prizes[i%prizes.length];const item=document.createElement('div');item.className='roulette-item';item.innerHTML='<div class="roulette-gift-art">'+giftArt(p.icon,p.name)+'</div><div class="roulette-item-name"></div>';item.querySelector('.roulette-item-name').textContent=p.name;rouletteTrack.append(item);}rouletteTrack.style.transition='none';rouletteTrack.style.transform='translateX(0)';}
   function renderCaseDetail(){const config=caseConfigs[activeCase.name]||caseConfigs['Заражение'];const prizes=prizeObjects(config);caseDetailTitle.textContent=activeCase.name;caseDetailSubtitle.textContent='';openCaseCost.innerHTML=config.cost===0?'БЕСПЛАТНО':caseStarSvg()+' '+config.cost;openCaseCost.hidden=false;openCaseButton.dataset.reroll='false';openCaseButton.querySelector('span').textContent='Открыть кейс';rouletteResult.textContent='';caseOpeningNote.textContent='';document.getElementById('caseResultActions').hidden=true;currentWinner=null;casePrizesGrid.replaceChildren();prizes.forEach(function(p){casePrizesGrid.append(renderPrizeCard(p));});casePrizeCount.textContent=prizes.length+' '+(prizes.length===1?'предмет':prizes.length<5?'предмета':'предметов');renderRoulette(prizes);openCaseButton.disabled=false;updateDailyGiftTimer();}
   function openCaseDetail(button){const name=button.querySelector('.case-card-name')?.textContent?.trim();if(!name)return;activeCase={name:name};caseListElements.forEach(function(el){el.hidden=true;});caseDetail.hidden=false;renderCaseDetail();window.scrollTo(0,0);try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){Telegram.WebApp.BackButton.show();}}catch(e){}try{history.pushState({rubupCaseDetail:true},'','#case-'+encodeURIComponent(name));}catch(e){}}
@@ -2533,7 +2535,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const prizes=prizeObjects(config),winner=choosePrize(prizes);
     caseSpinning=true;caseSkipping=false;document.getElementById('caseResultActions').hidden=true;caseDetail.classList.add('is-spinning');openCaseButton.disabled=false;openCaseButton.querySelector('span').textContent='Скипнуть';openCaseCost.hidden=true;rouletteResult.textContent='';caseOpeningNote.textContent='';playCaseSound('spin');stopRouletteSound();lastSoundCardIndex=-1;rouletteSoundFrame=requestAnimationFrame(trackRouletteCardSounds);
     const items=Array.from({length:38},function(_,i){return i===34?winner:prizes[Math.floor(Math.random()*prizes.length)];});
-    rouletteTrack.replaceChildren();items.forEach(function(p){const item=document.createElement('div');item.className='roulette-item';item.innerHTML='<div class="roulette-gift-art">'+giftArt(p.icon)+'</div><div class="roulette-item-name"></div>';item.querySelector('.roulette-item-name').textContent=p.name;rouletteTrack.append(item);});
+    rouletteTrack.replaceChildren();items.forEach(function(p){const item=document.createElement('div');item.className='roulette-item';item.innerHTML='<div class="roulette-gift-art">'+giftArt(p.icon,p.name,p.kind)+'</div><div class="roulette-item-name"></div>';item.querySelector('.roulette-item-name').textContent=p.name;rouletteTrack.append(item);});
     rouletteTrack.style.transition='none';rouletteTrack.style.transform='translateX(0)';
     requestAnimationFrame(function(){const chosen=rouletteTrack.children[34];if(!chosen)return;const target=chosen.offsetLeft+chosen.offsetWidth/2-rouletteWindow.clientWidth/2;rouletteTrack.style.transition='transform 15s cubic-bezier(.08,.72,.08,1)';rouletteTrack.style.transform='translateX(-'+Math.max(0,target)+'px)';});
     function finishSpin(skipped){if(!caseSpinning||caseSkipping)return;if(spinTimeout){clearTimeout(spinTimeout);spinTimeout=null;}if(skipped){caseSkipping=true;openCaseButton.disabled=true;openCaseButton.querySelector('span').textContent='Пропускаем…';const chosen=rouletteTrack.children[34];if(chosen){const target=chosen.offsetLeft+chosen.offsetWidth/2-rouletteWindow.clientWidth/2;rouletteTrack.style.transition='transform 5s cubic-bezier(.12,.68,.12,1)';rouletteTrack.style.transform='translateX(-'+Math.max(0,target)+'px)';}skipTimeout=setTimeout(function(){skipTimeout=null;finalizeSpin();},5000);return;}finalizeSpin();function finalizeSpin(){if(!caseSpinning)return;caseSkipping=false;finishCurrentSpin=null;stopRouletteSound();caseSpinning=false;caseDetail.classList.remove('is-spinning');openCaseButton.disabled=false;openCaseButton.dataset.reroll='true';openCaseButton.querySelector('span').textContent=config.freeDaily&&!dailyAvailable()?'Доступно через':'Крутить ещё раз';openCaseCost.hidden=!!(config.freeDaily&&!dailyAvailable());openCaseCost.textContent=config.freeDaily?'БЕСПЛАТНО':config.cost+' ⭐';starsBalance+=winner.value;updateStarsBalance();currentWinner=winner;rouletteResult.textContent='';document.getElementById('caseResultActions').hidden=false;playCaseSound('win');const result=document.createElement('div');result.className='case-last-result';result.textContent='Последний выигрыш: '+winner.name;const old=caseDetail.querySelector('.case-last-result');if(old)old.remove();casePrizesGrid.before(result);updateDailyGiftTimer();}}finishCurrentSpin=function(){finishSpin(true);};spinTimeout=setTimeout(function(){spinTimeout=null;finishSpin(false);},15000);
