@@ -1601,6 +1601,125 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 #rubup-entry-loader img{display:block;width:min(210px,58vw);height:auto;max-height:34vh;object-fit:contain;filter:drop-shadow(0 8px 26px rgba(38,132,255,.2));animation:rubupLogoPop .9s cubic-bezier(.18,.88,.25,1.22) both}
 @keyframes rubupLogoPop{0%{opacity:0;transform:translateY(48px) scale(.58)}65%{opacity:1;transform:translateY(-8px) scale(1.045)}82%{transform:translateY(3px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#rubup-entry-loader img{animation:none}#rubup-entry-loader{transition:none}}
+
+/* Transparent liquid-glass case tiles and real Telegram gift artwork */
+.case-card,
+.case-prize-card{
+  position:relative;
+  isolation:isolate;
+  border:1px solid rgba(220,237,255,.24)!important;
+  background:rgba(255,255,255,.012)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(22px) saturate(155%);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);
+}
+.case-card:before,
+.case-prize-card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.065),transparent 38%,rgba(124,178,255,.025));
+}
+.case-card:active{
+  background:rgba(255,255,255,.035)!important;
+  border-color:rgba(164,211,255,.55)!important;
+}
+.case-card-footer{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:5px!important;
+  min-height:0!important;
+  padding:2px 3px 4px!important;
+}
+.case-card-name,.case-card-title{
+  width:100%;
+  color:#f4f7ff;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1.25;
+}
+.case-price{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  height:auto!important;
+  min-height:17px;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#e7f1ff!important;
+  font-size:12px!important;
+  font-weight:850!important;
+}
+.case-price-free{color:#b9e8d2!important}
+.case-price>svg.rubup-inline-art{
+  width:15px!important;height:15px!important;flex:0 0 15px!important;
+}
+.case-prize-card{
+  align-items:center;
+  gap:5px!important;
+  padding:10px 7px 11px!important;
+  border-radius:17px!important;
+  text-align:center;
+}
+.case-prize-art{
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:1/1;
+  border:0!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  overflow:hidden;
+}
+.case-prize-art img.case-gift-image{
+  display:block;
+  width:84%;
+  height:84%;
+  object-fit:contain;
+  filter:drop-shadow(0 7px 12px rgba(0,0,0,.24));
+}
+.roulette-gift-art img.case-gift-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.case-prize-card .case-prize-name{
+  min-height:0!important;
+  width:100%;
+  color:#f4f7ff!important;
+  font-size:11px!important;
+  font-weight:850!important;
+  line-height:1.25!important;
+}
+.case-prize-card .case-prize-value{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  margin-top:1px;
+  color:#e7f1ff!important;
+  font-size:12px!important;
+  font-weight:900!important;
+}
+.case-prize-card .case-prize-value svg.rubup-inline-art{
+  width:15px!important;
+  height:15px!important;
+  flex:0 0 15px!important;
+}
+.case-prize-card .case-prize-rarity{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .case-card,.case-prize-card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+}
+
 </style>
 </head>
 <body>
@@ -2407,7 +2526,20 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     diamond:'<path d="M3 8 7 3h10l4 5-9 13L3 8Z"/><path d="M3 8h18M7 3l5 18 5-18M7 3l-4 5m14-5 4 5"/>',
     bouquet:'<path d="M12 12v9m-4 0h8"/><circle cx="7" cy="6" r="3"/><circle cx="16" cy="5" r="3"/><circle cx="12" cy="10" r="3"/><path d="m12 21-4-8m4 8 5-9"/>'
   };
-  function giftArt(icon){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(giftSvg[icon]||giftSvg.star)+'</svg>';}
+  const giftImage={
+    bear:'https://giftclub.app/assets/teddy-P7L5OrDb.webp',
+    heart:'https://giftclub.app/assets/heart-Ctwp_dgm.webp',
+    cake:'https://giftclub.app/assets/cake-CDyE7Zg1.webp',
+    rocket:'https://giftclub.app/assets/rocket-Bscr0ZRS.webp',
+    diamond:'https://giftclub.app/assets/diamond-CPsrfxm4.webp',
+    bouquet:'https://giftclub.app/assets/flowers-B9LjJSGo.webp',
+    present:'https://giftclub.app/assets/present-DU3mLWq7.webp',
+    rose:'https://giftclub.app/assets/rose-DzaGCbdt.webp'
+  };
+  function giftArt(icon){
+    const src=giftImage[icon];
+    return src?'<img class="case-gift-image" src="'+src+'" alt="" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(giftSvg[icon]||giftSvg.star)+'</svg>';
+  }
   function readDailyLast(){try{return Number(localStorage.getItem(dailyKey)||0)||0;}catch(e){return 0;}}
   function dailyAvailable(){return Date.now()-readDailyLast()>=24000;}
   function updateDailyGiftTimer(){const el=document.getElementById('dailyGiftTimer');if(!el)return;const remain=Math.max(0,24000-(Date.now()-readDailyLast()));const seconds=Math.ceil(remain/1000);el.textContent='00:00:'+String(seconds).padStart(2,'0');const isDaily=!!(activeCase&&activeCase.name==='Ежедневный подарок');el.hidden=!(isDaily&&remain>0);if(isDaily&&remain>0&&!caseSpinning){openCaseButton.querySelector('span').textContent='Доступно через';openCaseCost.hidden=true;openCaseButton.disabled=true;}else if(isDaily&&remain<=0&&!caseSpinning){openCaseButton.disabled=false;openCaseButton.querySelector('span').textContent='Открыть кейс';openCaseCost.hidden=false;openCaseCost.textContent='БЕСПЛАТНО';openCaseButton.dataset.reroll='false';}}
