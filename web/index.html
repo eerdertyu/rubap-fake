@@ -1143,6 +1143,63 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   .bottom-nav .nav-item{z-index:4!important}
 }
 
+
+/* Final snow rebuild: organic piled drifts, matching the supplied RubUP dock reference */
+@media(max-width:600px){
+  .bottom-nav{
+    position:fixed!important;
+    overflow:hidden!important;
+    clip-path:inset(0 round 32px)!important;
+    border-radius:32px!important;
+    isolation:isolate!important;
+    background:linear-gradient(180deg,#34416b 0%,#293657 52%,#202b4d 100%)!important;
+  }
+  /* A single scalable snow silhouette: uneven piled peaks, not evenly spaced dots. */
+  .bottom-nav:before{
+    content:""!important;
+    position:absolute!important;
+    z-index:2!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    border:0!important;
+    border-radius:inherit!important;
+    pointer-events:none!important;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='snow' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.48' stop-color='%23f5f8ff'/%3E%3Cstop offset='1' stop-color='%23d7e3f8'/%3E%3C/linearGradient%3E%3ClinearGradient id='undersnow' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23dce7fa'/%3E%3Cstop offset='1' stop-color='%23f8fbff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H700V10 C687 10 682 7 673 9 C660 12 653 5 641 6 C625 7 622 14 608 13 C595 12 588 5 575 7 C560 9 557 16 543 15 C529 14 525 8 511 9 C496 10 491 4 478 6 C463 8 459 17 445 16 C429 15 426 8 411 9 C397 10 391 18 376 17 C361 16 357 8 343 9 C329 10 324 5 310 7 C295 9 292 17 277 16 C262 15 258 9 244 10 C229 11 225 4 211 6 C197 8 193 16 178 15 C163 14 159 7 145 8 C131 9 126 15 112 14 C97 13 93 6 79 7 C65 8 60 13 47 12 C32 11 27 5 14 7 L0 8Z' fill='url(%23snow)'/%3E%3Cpath d='M0 8 C18 7 25 13 42 13 C58 13 63 8 78 8 C95 8 99 16 116 16 C133 16 138 10 153 10 C170 10 174 17 191 17 C207 17 212 11 228 11 C245 11 249 18 266 18 C283 18 287 11 304 11 C321 11 325 18 342 18 C359 18 364 12 380 12 C397 12 401 18 418 18 C435 18 440 11 456 11 C473 11 477 17 494 17 C511 17 516 11 532 11 C549 11 553 17 570 17 C587 17 592 10 608 10 C625 10 630 15 647 15 C665 15 679 9 700 10' fill='none' stroke='%23fff' stroke-opacity='.9' stroke-width='2'/%3E%3Cpath d='M0 91 C16 89 22 94 38 93 C55 92 61 85 77 86 C94 87 98 94 115 94 C132 94 138 88 154 88 C171 88 176 95 193 95 C210 95 215 89 231 89 C248 89 253 96 270 96 C287 96 292 90 308 90 C325 90 330 96 347 96 C364 96 370 90 386 90 C403 90 408 96 425 96 C442 96 447 89 463 89 C480 89 485 95 502 95 C519 95 524 89 540 89 C557 89 562 95 579 95 C596 95 602 88 618 88 C635 88 641 93 658 93 C674 93 684 89 700 90 V100H0Z' fill='url(%23undersnow)'/%3E%3Cpath d='M0 91 C16 89 22 94 38 93 C55 92 61 85 77 86 C94 87 98 94 115 94 C132 94 138 88 154 88 C171 88 176 95 193 95 C210 95 215 89 231 89 C248 89 253 96 270 96 C287 96 292 90 308 90 C325 90 330 96 347 96 C364 96 370 90 386 90 C403 90 408 96 425 96 C442 96 447 89 463 89 C480 89 485 95 502 95 C519 95 524 89 540 89 C557 89 562 95 579 95 C596 95 602 88 618 88 C635 88 641 93 658 93 C674 93 684 89 700 90' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='2'/%3E%3C/svg%3E")!important;
+    background-repeat:no-repeat!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    filter:drop-shadow(0 1px 1px rgba(8,15,34,.16))!important;
+  }
+  .bottom-nav:after{
+    content:""!important;
+    position:absolute!important;
+    z-index:3!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    border:0!important;
+    border-radius:inherit!important;
+    pointer-events:none!important;
+    background:
+      radial-gradient(ellipse 20px 4px at 8% 7%,rgba(255,255,255,.82),transparent 72%),
+      radial-gradient(ellipse 27px 5px at 29% 6%,rgba(255,255,255,.7),transparent 72%),
+      radial-gradient(ellipse 22px 4px at 51% 7%,rgba(255,255,255,.8),transparent 72%),
+      radial-gradient(ellipse 28px 5px at 75% 6%,rgba(255,255,255,.7),transparent 72%),
+      radial-gradient(ellipse 19px 4px at 93% 7%,rgba(255,255,255,.78),transparent 72%),
+      radial-gradient(ellipse 17px 3px at 17% 94%,rgba(255,255,255,.3),transparent 75%),
+      radial-gradient(ellipse 24px 4px at 47% 95%,rgba(255,255,255,.25),transparent 75%),
+      radial-gradient(ellipse 18px 3px at 82% 94%,rgba(255,255,255,.3),transparent 75%)!important;
+    filter:blur(.5px)!important;
+  }
+  .bottom-nav .nav-item{position:relative!important;z-index:4!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bottom-nav:before,.bottom-nav:after{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
