@@ -1015,6 +1015,47 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   backface-visibility:hidden!important;
   -webkit-backface-visibility:hidden!important;
 }
+
+/* Snow sits on top of the dock, outside its surface, while respecting rounded ends */
+@media(max-width:600px){
+  .bottom-nav{
+    overflow:visible!important;
+    clip-path:none!important;
+    isolation:isolate!important;
+  }
+  .bottom-nav:before{
+    left:0!important;right:0!important;top:-10px!important;
+    height:21px!important;
+    border-radius:32px 32px 0 0!important;
+    overflow:hidden!important;
+    clip-path:none!important;
+    background:
+      radial-gradient(ellipse at 4% 86%,#fff 0 7px,rgba(248,251,255,.98) 8px,transparent 10px),
+      radial-gradient(ellipse at 13% 69%,#fff 0 9px,rgba(243,248,255,.98) 10px,transparent 12px),
+      radial-gradient(ellipse at 25% 83%,#fff 0 7px,rgba(242,247,255,.98) 8px,transparent 10px),
+      radial-gradient(ellipse at 37% 66%,#fff 0 10px,rgba(245,249,255,.98) 11px,transparent 13px),
+      radial-gradient(ellipse at 50% 82%,#fff 0 8px,rgba(241,247,255,.98) 9px,transparent 11px),
+      radial-gradient(ellipse at 63% 67%,#fff 0 10px,rgba(245,249,255,.98) 11px,transparent 13px),
+      radial-gradient(ellipse at 76% 82%,#fff 0 8px,rgba(241,247,255,.98) 9px,transparent 11px),
+      radial-gradient(ellipse at 88% 68%,#fff 0 9px,rgba(245,249,255,.98) 10px,transparent 12px),
+      radial-gradient(ellipse at 97% 84%,#fff 0 7px,rgba(241,247,255,.98) 8px,transparent 10px),
+      linear-gradient(180deg,#fff 0%,#f3f7ff 48%,#dce7fa 82%,rgba(190,207,239,.12) 100%)!important;
+    filter:drop-shadow(0 2px 2px rgba(10,18,40,.16))!important;
+  }
+  .bottom-nav:after{
+    left:5px!important;right:5px!important;top:-8px!important;height:15px!important;
+    border-radius:50%!important;
+    background:
+      radial-gradient(circle at 8% 52%,rgba(255,255,255,.98) 0 1px,transparent 1.8px),
+      radial-gradient(circle at 21% 32%,rgba(255,255,255,.9) 0 .8px,transparent 1.6px),
+      radial-gradient(circle at 36% 65%,rgba(255,255,255,.9) 0 1px,transparent 1.8px),
+      radial-gradient(circle at 51% 30%,rgba(255,255,255,.92) 0 .8px,transparent 1.6px),
+      radial-gradient(circle at 67% 58%,rgba(255,255,255,.96) 0 1px,transparent 1.8px),
+      radial-gradient(circle at 82% 30%,rgba(255,255,255,.88) 0 .8px,transparent 1.6px),
+      radial-gradient(circle at 94% 58%,rgba(255,255,255,.95) 0 1px,transparent 1.8px)!important;
+    filter:blur(.3px)!important;
+  }
+}
 </style>
 </head>
 <body>
