@@ -582,14 +582,14 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .rubup-header .rubup-avatar-trigger .avatar{position:relative;overflow:hidden!important}
 .rubup-header .rubup-avatar-trigger .avatar:after{display:none!important;content:none!important}
 .rubup-header .rubup-avatar-trigger:after{display:none!important;content:none!important}
-.rubup-online-status{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;display:block;z-index:6;pointer-events:none}
-.rubup-online-status svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.rubup-online-gray{opacity:1;transform:scale(1)}
-.rubup-online-green{opacity:0;transform:scale(.72);transform-origin:center}
-.rubup-avatar-trigger.online-ready .rubup-online-gray{opacity:0;transform:scale(.78)}
-.rubup-avatar-trigger.online-ready .rubup-online-green{opacity:1;transform:scale(1);animation:rubupOnlinePulse 2.4s ease-in-out infinite}
-@keyframes rubupOnlinePulse{0%,100%{filter:drop-shadow(0 0 1px rgba(104,174,119,.18));transform:scale(1)}50%{filter:drop-shadow(0 0 5px rgba(104,174,119,.42));transform:scale(1.09)}}
-@media(prefers-reduced-motion:reduce){.rubup-online-status svg{transition:none}.rubup-avatar-trigger.online-ready .rubup-online-green{animation:none}}
+.rubup-online-status{position:absolute!important;right:-4px!important;bottom:-4px!important;width:19.8px!important;height:19.8px!important;display:block!important;z-index:8!important;pointer-events:none!important;overflow:visible!important}
+.rubup-online-status svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;overflow:visible!important;opacity:0!important;transform:scale(.82)!important;transform-origin:center!important;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)!important;will-change:opacity,transform}
+.rubup-online-status .rubup-online-gray{opacity:1!important;transform:scale(1)!important}
+.rubup-online-status .rubup-online-green{opacity:0!important;transform:scale(.72)!important}
+.rubup-avatar-trigger.online-ready .rubup-online-status .rubup-online-gray{opacity:0!important;transform:scale(.72)!important}
+.rubup-avatar-trigger.online-ready .rubup-online-status .rubup-online-green{opacity:1!important;transform:scale(1)!important;animation:rubupOnlinePulse 2.4s ease-in-out 1s infinite!important}
+@keyframes rubupOnlinePulse{0%,100%{filter:drop-shadow(0 0 1px rgba(104,174,119,.18));transform:scale(1)}50%{filter:drop-shadow(0 0 4px rgba(104,174,119,.48));transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.rubup-online-status svg{transition:none!important}.rubup-avatar-trigger.online-ready .rubup-online-status .rubup-online-green{animation:none!important}}
 @media(max-width:390px){
  .rubup-header{justify-content:flex-start!important;gap:1px!important}
  .rubup-header .brand-slot{flex:0 0 66px;width:66px;min-width:0;max-width:66px}
@@ -1984,11 +1984,17 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   }
   rocketUpdateBalance();rocketSetActionState();rocketRenderBets();rocketRenderHistory();
 
-  // Keep the profile status gray for the first five seconds, then smoothly switch to online green.
+  // Start gray, then cross-fade to the green online indicator after five seconds.
   (function(){
     const trigger=document.getElementById('profileTrigger');
     if(!trigger)return;
-    window.setTimeout(function(){trigger.classList.add('online-ready');},5000);
+    window.setTimeout(function(){
+      trigger.classList.remove('online-ready');
+      void trigger.offsetWidth;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){trigger.classList.add('online-ready');});
+      });
+    },5000);
   })();
 
   // Show the loader on the initial home-screen load; the header and bottom navigation stay above it.
