@@ -2056,7 +2056,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
       userline.append(username);
       const amount=document.createElement('strong');amount.className='gift-live-price';
-      amount.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.43 1.08 6.27L12 17.15l-5.63 2.95 1.08-6.27L2.9 9.4l6.3-.9L12 2.8Z"/></svg><span>'+price+'</span>';
+      amount.innerHTML='<svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="starGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="starFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="starSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#starFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg><span>'+price+'</span>';
       const strip=document.createElement('i');strip.className='gift-live-bottom-strip';strip.setAttribute('aria-hidden','true');
       copy.append(userline,amount);item.append(art,copy,strip);giftsTrack.prepend(item);giftSequence++;
       if(shouldAnimate){item.animate([{opacity:0,transform:'translateX(-12px) scale(.94)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});}
@@ -2899,3 +2899,12 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 @media(max-width:370px){
   .gifts-live-label{flex-basis:30px!important;width:30px!important;min-width:30px!important;height:56px!important}
 }
+
+
+/* Use the exact gold Telegram Stars SVG from the header in LIVE prices. */
+.gift-live-price .rubup-inline-art{
+  display:block!important;width:15px!important;height:15px!important;
+  flex:0 0 15px!important;object-fit:contain!important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))!important;
+}
+.gift-live-price{display:flex!important;align-items:center!important;gap:4px!important}
