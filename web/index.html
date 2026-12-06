@@ -787,9 +787,9 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 /* Home promo carousel and real uploaded artwork */
 .rubup-header{margin-bottom:0!important}
 .promo-carousel{height:174px!important;margin:-4px 0 18px!important;overflow:hidden!important;border-radius:22px;background:#17284b!important;touch-action:pan-y}
-.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(100%);transition:transform .48s cubic-bezier(.22,.75,.25,1),opacity .38s ease}
+.promo-slide{position:absolute;inset:0;display:flex;align-items:center;padding:17px 18px;isolation:isolate;visibility:hidden;opacity:1;pointer-events:none;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,.75,.25,1);will-change:transform}
 .promo-slide.active{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
-.promo-slide.promo-leaving{visibility:visible;opacity:0;z-index:1}
+.promo-slide.promo-leaving{visibility:visible;opacity:1;z-index:1}
 .promo-slide.promo-leaving-left{transform:translateX(-100%)}
 .promo-slide.promo-leaving-right{transform:translateX(100%)}
 .promo-slide.promo-entering{visibility:visible;opacity:0;z-index:2}
@@ -2234,53 +2234,66 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   const slides=[...document.querySelectorAll('[data-promo-slide]')];
   const dots=[...document.querySelectorAll('[data-promo-dot]')];
   if(!slides.length)return;
-  let active=0,timer=null,startX=null,startY=null,leaveTimer=null;
   const carousel=document.querySelector('.promo-carousel');
   const transient=['promo-leaving','promo-leaving-left','promo-leaving-right','promo-entering','promo-entering-from-left','promo-entering-from-right'];
+  let active=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
+  let timer=null,leaveTimer=null,animating=false,pending=null,startX=null,startY=null;
+  const duration=500;
+  function paintDots(){dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});}
+  function normalize(){
+    slides.forEach((slide,i)=>{
+      slide.classList.remove(...transient);
+      slide.classList.toggle('active',i===active);
+    });
+  }
+  function finish(){
+    if(!animating)return;
+    animating=false;
+    if(leaveTimer){clearTimeout(leaveTimer);leaveTimer=null;}
+    normalize();
+    if(pending){
+      const next=pending;pending=null;
+      show(next.index,next.direction);
+    }
+  }
   function show(index,direction){
     const next=(index+slides.length)%slides.length;
+    if(next===active&&!animating)return;
+    if(animating){pending={index,direction};return;}
     if(next===active)return;
-    const dir=direction||(next>active?1:-1),previous=slides[active],current=slides[next];
-    if(leaveTimer)clearTimeout(leaveTimer);
-    slides.forEach(slide=>slide.classList.remove(...transient,'active'));
-    const leaveClass=dir>0?'promo-leaving-left':'promo-leaving-right';
-    const enterClass=dir>0?'promo-entering-from-right':'promo-entering-from-left';
-    previous.classList.add('promo-leaving',leaveClass);
-    current.classList.add('promo-entering',enterClass);
+    const dir=direction||(next>active?1:-1);
+    const previous=slides[active],current=slides[next];
+    animating=true;
+    slides.forEach(slide=>slide.classList.remove(...transient));
+    previous.classList.remove('active');
+    previous.classList.add('promo-leaving',dir>0?'promo-leaving-left':'promo-leaving-right');
+    current.classList.remove('active');
+    current.classList.add('promo-entering',dir>0?'promo-entering-from-right':'promo-entering-from-left');
     void current.offsetWidth;
     requestAnimationFrame(()=>{
       current.classList.remove('promo-entering','promo-entering-from-left','promo-entering-from-right');
       current.classList.add('active');
     });
-    leaveTimer=window.setTimeout(()=>previous.classList.remove('promo-leaving','promo-leaving-left','promo-leaving-right'),520);
     active=next;
-    dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});
+    paintDots();
+    if(leaveTimer)clearTimeout(leaveTimer);
+    leaveTimer=window.setTimeout(finish,duration+80);
   }
   function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1,1),3000);}
   carousel?.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;},{passive:true});
-  carousel?.addEventListener('pointerup',e=>{
+  window.addEventListener('pointerup',e=>{
     if(startX===null)return;
     const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;startY=null;
     if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15){show(active+(dx<0?1:-1),dx<0?1:-1);restart();}
   },{passive:true});
-  carousel?.addEventListener('pointercancel',()=>{startX=null;startY=null;},{passive:true});
+  window.addEventListener('pointercancel',()=>{startX=null;startY=null;},{passive:true});
   dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.promoDot));restart();}));
-  document.querySelectorAll('[data-promo-action]').forEach(button=>button.addEventListener('click',()=>{
-    const action=button.dataset.promoAction;
-    if(action==='topup')return;
-    if(action==='friends'){document.querySelector('[data-tab="earn"]')?.click();return;}
-    if(action==='cases'){document.querySelector('[data-tab="cases"]')?.click();return;}
-    if(action==='cashback'){document.querySelector('[data-tab="bonuses"]')?.click();return;}
-    if(action==='raffle'){document.querySelector('[data-tab="bonuses"]')?.click();return;}
-    const topup=document.querySelector('.deposit-hero-button:not([data-promo-action])');if(topup)topup.click();
-  }));
-  document.querySelectorAll('[data-coming-game]').forEach(button=>button.addEventListener('click',()=>{
-    const name=button.dataset.comingGame;
-    const toast=document.getElementById('toast');
-    if(toast){toast.textContent='«'+name+'»: интерфейс игры добавлен, игровая логика ещё подключается.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600);}
-  }));
+  carousel?.addEventListener('transitionend',e=>{
+    if(e.target===slides[active]&&e.propertyName==='transform')finish();
+  });
+  paintDots();
   restart();
-})();
+})();;
 </script>
 
 </body>
