@@ -989,6 +989,23 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   }
 }
 
+
+
+/* Keep the snow cap clipped to the dock's exact rounded silhouette */
+.bottom-nav{
+  overflow:hidden!important;
+  border-radius:32px!important;
+  clip-path:inset(0 round 32px);
+}
+.bottom-nav:before{
+  left:0!important;right:0!important;top:0!important;height:13px!important;
+  border-radius:inherit!important;
+}
+.bottom-nav:after{
+  left:0!important;right:0!important;top:0!important;height:12px!important;
+  border-radius:inherit!important;
+}
+@media(max-width:390px){.bottom-nav{border-radius:32px!important;clip-path:inset(0 round 32px)}}
 </style>
 </head>
 <body>
