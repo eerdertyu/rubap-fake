@@ -2384,6 +2384,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       }
       const item=document.createElement('span');
       item.className='gift-live-item';
+      item.dataset.prizeName=prize.name;item.dataset.prizeValue=String(prize.value);item.dataset.prizeIcon=prize.icon;
       const giftColor=savedData&&giftColors.includes(savedData.tone)?savedData.tone:giftColors[giftSequence%giftColors.length];
       item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
       item.dataset.tone=giftColor;
@@ -2416,9 +2417,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
           const price=card.querySelector('.gift-live-price span');
           const giftName=card.querySelector('.gift-live-giftname');
           const username=card.querySelector('.gift-live-username');
-          const icon=card.querySelector('.gift-live-art');
-          const matched=livePrizePool.find(function(p){return p.name===giftName?.textContent&&p.value===Number(price?.textContent);});
-          return {username:username?.textContent||'',tone:card.dataset.tone||'violet',prize:matched?{name:matched.name,value:matched.value,icon:matched.icon}:null};
+          return {username:username?.textContent||'',tone:card.dataset.tone||'violet',prize:{name:card.dataset.prizeName||giftName?.textContent||'',value:Number(card.dataset.prizeValue||price?.textContent||0),icon:card.dataset.prizeIcon||''}};
         }).filter(function(entry){return entry.prize;});
         localStorage.setItem(liveHistoryKey,JSON.stringify(history));
       }catch(error){}
