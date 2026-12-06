@@ -1081,6 +1081,68 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   #profileTrigger .rubup-online-status svg{transition:none!important}
   #profileTrigger.online-ready .rubup-online-status .rubup-online-green{animation:none!important}
 }
+
+/* Sculpted snow drifts: separate mounds on both edges, clipped to the dock */
+@media(max-width:600px){
+  .bottom-nav{
+    overflow:hidden!important;
+    clip-path:inset(0 round 32px)!important;
+    isolation:isolate!important;
+    border-radius:32px!important;
+  }
+  .bottom-nav:before{
+    content:""!important;
+    position:absolute!important;
+    z-index:2!important;
+    inset:0!important;
+    left:0!important;right:0!important;top:0!important;bottom:0!important;
+    height:auto!important;
+    border-radius:inherit!important;
+    pointer-events:none!important;
+    clip-path:inset(0 round 32px)!important;
+    background:
+      radial-gradient(ellipse 25px 15px at 3% 1%,#fff 0 54%,rgba(246,250,255,.98) 72%,transparent 100%),
+      radial-gradient(ellipse 17px 10px at 10% 0%,#f8fbff 0 55%,rgba(239,246,255,.96) 76%,transparent 100%),
+      radial-gradient(ellipse 34px 19px at 21% 1%,#fff 0 55%,rgba(245,249,255,.98) 74%,transparent 100%),
+      radial-gradient(ellipse 20px 12px at 32% 0%,#f7faff 0 56%,rgba(235,243,255,.96) 76%,transparent 100%),
+      radial-gradient(ellipse 29px 17px at 43% 1%,#fff 0 55%,rgba(244,249,255,.98) 74%,transparent 100%),
+      radial-gradient(ellipse 18px 11px at 53% 0%,#f7faff 0 56%,rgba(236,244,255,.96) 76%,transparent 100%),
+      radial-gradient(ellipse 37px 20px at 65% 1%,#fff 0 55%,rgba(244,249,255,.98) 74%,transparent 100%),
+      radial-gradient(ellipse 19px 12px at 77% 0%,#f7faff 0 56%,rgba(236,244,255,.96) 76%,transparent 100%),
+      radial-gradient(ellipse 31px 18px at 88% 1%,#fff 0 55%,rgba(244,249,255,.98) 74%,transparent 100%),
+      radial-gradient(ellipse 22px 14px at 99% 0%,#f7faff 0 55%,rgba(236,244,255,.96) 76%,transparent 100%),
+      radial-gradient(ellipse 20px 10px at 6% 100%,#f4f8ff 0 52%,transparent 100%),
+      radial-gradient(ellipse 31px 13px at 19% 100%,#e8f0ff 0 50%,rgba(225,235,252,.85) 70%,transparent 100%),
+      radial-gradient(ellipse 17px 9px at 34% 100%,#f7faff 0 55%,transparent 100%),
+      radial-gradient(ellipse 36px 14px at 49% 100%,#e9f1ff 0 52%,rgba(221,233,252,.82) 72%,transparent 100%),
+      radial-gradient(ellipse 21px 10px at 65% 100%,#f7faff 0 54%,transparent 100%),
+      radial-gradient(ellipse 32px 13px at 80% 100%,#e8f0ff 0 50%,rgba(223,234,252,.86) 72%,transparent 100%),
+      radial-gradient(ellipse 19px 9px at 95% 100%,#f7faff 0 55%,transparent 100%)!important;
+    filter:drop-shadow(0 1px 1px rgba(255,255,255,.28))!important;
+  }
+  .bottom-nav:after{
+    content:""!important;
+    position:absolute!important;
+    z-index:3!important;
+    inset:0!important;
+    height:auto!important;
+    border-radius:inherit!important;
+    pointer-events:none!important;
+    background:
+      radial-gradient(ellipse 13px 4px at 8% 7%,rgba(255,255,255,.98) 0 58%,transparent 100%),
+      radial-gradient(ellipse 10px 3px at 24% 5%,rgba(255,255,255,.88) 0 58%,transparent 100%),
+      radial-gradient(ellipse 16px 4px at 44% 7%,rgba(255,255,255,.96) 0 58%,transparent 100%),
+      radial-gradient(ellipse 9px 3px at 59% 5%,rgba(255,255,255,.86) 0 58%,transparent 100%),
+      radial-gradient(ellipse 15px 4px at 79% 7%,rgba(255,255,255,.94) 0 58%,transparent 100%),
+      radial-gradient(ellipse 9px 3px at 94% 5%,rgba(255,255,255,.88) 0 58%,transparent 100%),
+      radial-gradient(ellipse 17px 4px at 13% 96%,rgba(205,220,246,.58) 0 55%,transparent 100%),
+      radial-gradient(ellipse 22px 5px at 54% 97%,rgba(205,220,246,.52) 0 55%,transparent 100%),
+      radial-gradient(ellipse 18px 4px at 88% 96%,rgba(205,220,246,.58) 0 55%,transparent 100%)!important;
+    filter:blur(.35px)!important;
+  }
+  .bottom-nav .nav-item{z-index:4!important}
+}
+
 </style>
 </head>
 <body>
