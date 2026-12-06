@@ -1684,9 +1684,9 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 /* Consistent Live card footer: anchor the colored strip to the full card width. */
 .gift-live-item{position:relative!important;overflow:hidden!important;padding-bottom:10px!important}
 .gift-live-bottom-strip{
-  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
-  display:block!important;width:100%!important;height:5px!important;min-height:5px!important;
-  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  position:absolute!important;left:-1px!important;right:-1px!important;bottom:-1px!important;
+  display:block!important;width:calc(100% + 2px)!important;height:7px!important;min-height:7px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0 0 12px 12px!important;
   opacity:1!important;transform:none!important;box-sizing:border-box!important;
   box-shadow:0 0 8px currentColor!important;z-index:3!important;pointer-events:none!important;
 }
@@ -1697,29 +1697,33 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .open-case-cost svg{display:inline-block!important;width:17px!important;height:17px!important;flex:0 0 17px!important;vertical-align:middle!important}
 .open-case-cost .rubup-inline-art{fill:initial}
 
-/* Keep gift names clearly visible above their star prices in every case drop tile. */
+/* Square, compact case-drop tiles: artwork, name and star price fit inside the tile. */
 #casePrizesGrid .case-prize-card{
-  aspect-ratio:auto!important;
-  min-height:132px!important;
+  aspect-ratio:1/1!important;
+  width:100%!important;
   height:auto!important;
-  justify-content:flex-start!important;
-  gap:5px!important;
-  padding:8px 4px 9px!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  justify-content:space-between!important;
+  gap:2px!important;
+  padding:5px 3px!important;
+  overflow:hidden!important;
 }
 #casePrizesGrid .case-prize-art{
-  width:64%!important;
-  max-width:68px!important;
-  flex:0 0 auto!important;
+  width:48%!important;
+  max-width:54px!important;
+  min-height:0!important;
+  flex:0 1 48%!important;
 }
 #casePrizesGrid .case-prize-card .case-prize-name{
   display:block!important;
   width:100%!important;
-  min-height:23px!important;
-  max-height:26px!important;
+  min-height:0!important;
+  max-height:2.3em!important;
   color:#f4f7ff!important;
-  font-size:clamp(8px,2.5vw,10px)!important;
+  font-size:clamp(7px,2.25vw,9px)!important;
   font-weight:850!important;
-  line-height:1.2!important;
+  line-height:1.12!important;
   text-align:center!important;
   white-space:normal!important;
   overflow:hidden!important;
@@ -1728,15 +1732,18 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 #casePrizesGrid .case-prize-card .case-prize-value{
   display:flex!important;
   width:100%!important;
-  min-height:15px!important;
-  margin-top:auto!important;
+  min-height:12px!important;
+  margin-top:0!important;
+  flex:0 0 auto!important;
   align-items:center!important;
   justify-content:center!important;
-  gap:3px!important;
+  gap:2px!important;
+  font-size:clamp(8px,2.2vw,9px)!important;
 }
+#casePrizesGrid .case-prize-card .case-prize-value svg{width:11px!important;height:11px!important;flex:0 0 11px!important}
 @media(max-width:370px){
-  #casePrizesGrid .case-prize-card{min-height:124px!important;padding:7px 3px!important}
-  #casePrizesGrid .case-prize-card .case-prize-name{font-size:8px!important}
+  #casePrizesGrid .case-prize-card{padding:4px 2px!important;gap:2px!important}
+  #casePrizesGrid .case-prize-card .case-prize-name{font-size:7px!important}
 }
 </style>
 </head>
@@ -2339,7 +2346,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const liveNames=["Алексей","Абдула","G@⁠RM","just do it","Quesq","Пер","Владимир","Dezix","Twice","бледныйпалач #WEB3SWAG","qllonyux","Ddd","trapx","𝐅𝐚𝐜𝟑𝐥","Launside","rodya","Black","Davl#Pravitel@⁠Brainrot_B","Богдан","𐌔𐌕","𝐴𝑟𝑠𝑒𝑛","Egor","Коля","креч","В ПАЛИЦИИ","A","🫡","Nikitаta","haritonn","︎","Максим","𝗦𝗻𝗼𝗼𝗽𝘆#𝗪𝗽𝗼𝘁𝗼𝗸𝗲","hydraruzxpnew4af.onion","AFKa","TT:Pedique💪","愛| IvanChan","Крепостной","qwnlzcx…","lxguna","𝙛𝙖𝙣𝙩𝙤𝙢","@⁠rurxc"];
     const liveAvatarMap={"Алексей":"/static/images/IMG_20261206_035043_939.jpg","Абдула":"/static/images/IMG_20261206_035045_977.jpg","G@⁠RM":"/static/images/IMG_20261206_035048_804.jpg","just do it":"/static/images/IMG_20261206_035049_725.jpg","Quesq":"/static/images/IMG_20261206_035052_049.jpg","Пер":"/static/images/IMG_20261206_035057_841.jpg","Владимир":"/static/images/IMG_20261206_035101_239.jpg","Dezix":"/static/images/IMG_20261206_035105_486.jpg","Twice":"/static/images/IMG_20261206_035115_072.jpg","бледныйпалач #WEB3SWAG":"/static/images/IMG_20261206_035123_637.jpg","qllonyux":"/static/images/IMG_20261206_035137_248.jpg","Ddd":"/static/images/IMG_20261206_035148_092.jpg","trapx":"/static/images/IMG_20261206_035153_204.jpg","𝐅𝐚𝐜𝟑𝐥":"/static/images/IMG_20261206_035156_625.jpg","Launside":"/static/images/IMG_20261206_035201_657.jpg","rodya":"/static/images/IMG_20261206_035207_854.jpg","Black":"/static/images/IMG_20261206_035216_052.jpg","Davl#Pravitel@⁠Brainrot_B":"/static/images/IMG_20261206_035220_329.jpg","Богдан":"/static/images/IMG_20261206_035223_877.jpg","𐌔𐌕":"/static/images/IMG_20261206_035229_180.jpg","𝐴𝑟𝑠𝑒𝑛":"/static/images/IMG_20261206_035236_020.jpg","Egor":"/static/images/IMG_20261206_035239_877.jpg","Коля":"/static/images/IMG_20261206_035242_481.jpg","креч":"/static/images/IMG_20261206_035247_924.jpg","В ПАЛИЦИИ":"/static/images/IMG_20261206_035258_267.jpg","A":"/static/images/IMG_20261206_035300_765.jpg","🫡":"/static/images/IMG_20261206_035302_240.jpg","Nikitаta":"/static/images/IMG_20261206_035304_622.jpg","haritonn":"/static/images/IMG_20261206_035305_552.jpg","︎":"/static/images/IMG_20261206_035309_749.jpg","Максим":"/static/images/IMG_20261206_035320_686.jpg","𝗦𝗻𝗼𝗼𝗽𝘆#𝗪𝗽𝗼𝘁𝗼𝗸𝗲":"/static/images/IMG_20261206_035322_263.jpg","hydraruzxpnew4af.onion":"/static/images/IMG_20261206_035324_990.jpg","AFKa":"/static/images/IMG_20261206_035333_327.jpg"};
     const livePrices=['23,4','19,45','20,12','3,16','8,75','12,9','5,42','31,6','2,85','16,4'];
-    function addLiveGift(shouldAnimate){
+    function addLiveGift(shouldAnimate,savedData){
       const livePrizePool=[
         {name:'3 звезды',value:3,icon:'star',weight:18},
         {name:'5 звёзд',value:5,icon:'stars',weight:16},
@@ -2371,12 +2378,16 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       let roll=Math.random()*totalWeight;
       let prize=livePrizePool[livePrizePool.length-1];
       for(const candidate of livePrizePool){roll-=candidate.weight;if(roll<=0){prize=candidate;break;}}
+      if(savedData&&savedData.prize&&typeof savedData.prize.name==='string'){
+        const restored=livePrizePool.find(function(p){return p.name===savedData.prize.name&&p.value===Number(savedData.prize.value)&&p.icon===savedData.prize.icon;});
+        if(restored)prize=restored;
+      }
       const item=document.createElement('span');
       item.className='gift-live-item';
-      const giftColor=giftColors[giftSequence%giftColors.length];
+      const giftColor=savedData&&giftColors.includes(savedData.tone)?savedData.tone:giftColors[giftSequence%giftColors.length];
       item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
       item.dataset.tone=giftColor;
-      const name=liveNames[Math.floor(Math.random()*liveNames.length)];
+      const name=savedData&&typeof savedData.username==='string'?savedData.username:liveNames[Math.floor(Math.random()*liveNames.length)];
       const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
       if(prize.icon==='star'||prize.icon==='stars'){art.innerHTML=caseStarSvg();}
       else if(liveImages[prize.icon]){const image=document.createElement('img');image.src=liveImages[prize.icon];image.alt='';image.loading='lazy';image.decoding='async';art.append(image);}
@@ -2395,11 +2406,35 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       copy.append(userline,giftline);item.append(art,copy,strip);giftsTrack.prepend(item);giftSequence++;
       if(shouldAnimate){item.animate([{opacity:0,transform:'translateX(-12px) scale(.94)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});}
       trimLiveGifts();
+      persistLiveGifts();
     }
 
-    // Restore the gift videos. Existing gifts stay on a captured still frame;
-    // only the newest gift's animated WebP is allowed to play.
-    for(let i=0;i<4;i++) addLiveGift(false);
+    const liveHistoryKey='rubup_live_gifts_v1';
+    function persistLiveGifts(){
+      try{
+        const history=Array.from(giftsTrack.querySelectorAll('.gift-live-item')).slice(0,12).map(function(card){
+          const price=card.querySelector('.gift-live-price span');
+          const giftName=card.querySelector('.gift-live-giftname');
+          const username=card.querySelector('.gift-live-username');
+          const icon=card.querySelector('.gift-live-art');
+          const matched=livePrizePool.find(function(p){return p.name===giftName?.textContent&&p.value===Number(price?.textContent);});
+          return {username:username?.textContent||'',tone:card.dataset.tone||'violet',prize:matched?{name:matched.name,value:matched.value,icon:matched.icon}:null};
+        }).filter(function(entry){return entry.prize;});
+        localStorage.setItem(liveHistoryKey,JSON.stringify(history));
+      }catch(error){}
+    }
+
+    // Restore the latest Live cards after reload; generate the starter cards only on first visit.
+    let restoredLiveHistory=[];
+    try{
+      const stored=JSON.parse(localStorage.getItem(liveHistoryKey)||'[]');
+      if(Array.isArray(stored))restoredLiveHistory=stored.filter(function(entry){return entry&&entry.prize&&typeof entry.username==='string';}).slice(0,12);
+    }catch(error){}
+    if(restoredLiveHistory.length){
+      restoredLiveHistory.slice().reverse().forEach(function(entry){addLiveGift(false,entry);});
+    }else{
+      for(let i=0;i<4;i++) addLiveGift(false);
+    }
     if(window.ResizeObserver){
       new ResizeObserver(trimLiveGifts).observe(giftsTrack);
     }else{
