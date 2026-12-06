@@ -2436,7 +2436,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     'Plush Pepe':'https://api.tonscan.com/api/bt/nftImage?key=66a8f1cdde7456c90b2e919c2049ea08&url=https%3A%2F%2Fnft.fragment.com%2Fgift%2Fplushpepe-466.webp'
   };
   function giftArt(icon,name){
-    const collectionName=String(name||'').replace(/^NFT\\s*[·:]\\s*/,'');
+    const collectionName=String(name||'').replace(/^NFT\s*[·:]\s*/,'');
     const src=nftGiftImage[collectionName]||giftImage[icon];
     return src?'<img class="case-gift-image" src="'+src+'" alt="" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(giftSvg[icon]||giftSvg.star)+'</svg>';
   }
