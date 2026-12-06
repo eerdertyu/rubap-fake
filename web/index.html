@@ -1056,6 +1056,32 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     filter:blur(.3px)!important;
   }
 }
+
+/* Reliable online badge swap: gray for 5s, then fade to pulsing green */
+#profileTrigger .rubup-online-status svg{
+  transition:opacity 1.15s ease,transform 1.15s cubic-bezier(.2,.8,.2,1)!important;
+}
+#profileTrigger .rubup-online-status .rubup-online-gray{
+  opacity:1!important;transform:scale(1)!important;
+}
+#profileTrigger .rubup-online-status .rubup-online-green{
+  opacity:0!important;transform:scale(.72)!important;animation:none!important;
+}
+#profileTrigger.online-ready .rubup-online-status .rubup-online-gray{
+  opacity:0!important;transform:scale(.72)!important;
+}
+#profileTrigger.online-ready .rubup-online-status .rubup-online-green{
+  opacity:1!important;transform:scale(1)!important;
+  animation:rubupOnlinePulseSmooth 2.8s ease-in-out 1.15s infinite!important;
+}
+@keyframes rubupOnlinePulseSmooth{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 1px rgba(104,174,119,.16))}
+  50%{transform:scale(1.09);filter:drop-shadow(0 0 5px rgba(104,174,119,.5))}
+}
+@media(prefers-reduced-motion:reduce){
+  #profileTrigger .rubup-online-status svg{transition:none!important}
+  #profileTrigger.online-ready .rubup-online-status .rubup-online-green{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -2124,18 +2150,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   }
   rocketUpdateBalance();rocketSetActionState();rocketRenderBets();rocketRenderHistory();
 
-  // Start gray, then cross-fade to the green online indicator after five seconds.
-  (function(){
-    const trigger=document.getElementById('profileTrigger');
-    if(!trigger)return;
-    window.setTimeout(function(){
-      trigger.classList.remove('online-ready');
-      void trigger.offsetWidth;
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){trigger.classList.add('online-ready');});
-      });
-    },5000);
-  })();
+  // Online badge timer is initialized independently after the document is parsed.
 
   // Show the loader on the initial home-screen load; the header and bottom navigation stay above it.
   showPageLoader();
@@ -2364,5 +2379,24 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 })();;
 </script>
 
+
+<script>
+/* Start the five-second online-status timer independently of app/game scripts. */
+(function(){
+  function startOnlineBadge(){
+    var trigger=document.getElementById('profileTrigger');
+    if(!trigger)return;
+    trigger.classList.remove('online-ready');
+    window.setTimeout(function(){
+      trigger.classList.add('online-ready');
+    },5000);
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',startOnlineBadge,{once:true});
+  }else{
+    startOnlineBadge();
+  }
+})();
+</script>
 </body>
 </html>
