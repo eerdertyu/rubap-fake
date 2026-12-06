@@ -1294,6 +1294,56 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   .gifts-live-word{font-size:9px!important;letter-spacing:.4px!important}
 }
 
+
+/* Final LIVE card layout: empty image slot, inline user avatar, flush thick footer line. */
+.gift-live-item{
+  box-sizing:border-box!important;
+  padding:6px 8px 9px!important;
+  overflow:hidden!important;
+}
+.gift-live-art{
+  display:block!important;
+  width:35px!important;height:38px!important;flex:0 0 35px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+.gift-live-copy{
+  min-width:0!important;flex:1 1 auto!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;
+  gap:6px!important;padding:0!important;margin:0!important;
+}
+.gift-live-userline{
+  width:100%!important;min-width:0!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:5px!important;
+}
+.gift-live-avatar{
+  display:grid!important;place-items:center!important;
+  width:19px!important;height:19px!important;flex:0 0 19px!important;
+  border-radius:50%!important;font-size:10px!important;line-height:1!important;
+  color:#fff!important;background:linear-gradient(145deg,#ffffff70,#ffffff18)!important;
+  border:1px solid #ffffff75!important;
+  box-shadow:0 1px 5px #0004!important;
+}
+.gift-live-username{
+  display:block!important;min-width:0!important;flex:1 1 auto!important;
+  max-width:100%!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+.gift-live-bottom-strip{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+  width:100%!important;height:6px!important;min-height:6px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+@media(max-width:370px){
+  .gift-live-item{padding:5px 7px 9px!important}
+  .gift-live-art{width:30px!important;flex-basis:30px!important;height:36px!important}
+  .gift-live-avatar{width:18px!important;height:18px!important;flex-basis:18px!important}
+  .gift-live-bottom-strip{height:6px!important;min-height:6px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1877,13 +1927,16 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       item.dataset.tone=giftColor;
       const name=liveNames[Math.floor(Math.random()*liveNames.length)];
       const price=livePrices[Math.floor(Math.random()*livePrices.length)];
-      const avatar=document.createElement('span');avatar.className='gift-live-avatar';avatar.textContent=name.slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true');
+      const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
       const copy=document.createElement('span');copy.className='gift-live-copy';
+      const userline=document.createElement('span');userline.className='gift-live-userline';
+      const avatar=document.createElement('span');avatar.className='gift-live-avatar';avatar.textContent=name.slice(0,1).toUpperCase();avatar.setAttribute('aria-hidden','true');
       const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
+      userline.append(avatar,username);
       const amount=document.createElement('strong');amount.className='gift-live-price';
       amount.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.43 1.08 6.27L12 17.15l-5.63 2.95 1.08-6.27L2.9 9.4l6.3-.9L12 2.8Z"/></svg><span>'+price+'</span>';
       const strip=document.createElement('i');strip.className='gift-live-bottom-strip';strip.setAttribute('aria-hidden','true');
-      copy.append(username,amount);item.append(avatar,copy,strip);giftsTrack.prepend(item);giftSequence++;
+      copy.append(userline,amount);item.append(art,copy,strip);giftsTrack.prepend(item);giftSequence++;
       if(shouldAnimate){item.animate([{opacity:0,transform:'translateX(-12px) scale(.94)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});}
       trimLiveGifts();
     }
