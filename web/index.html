@@ -1006,6 +1006,15 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   border-radius:inherit!important;
 }
 @media(max-width:390px){.bottom-nav{border-radius:32px!important;clip-path:inset(0 round 32px)}}
+
+/* Stable bidirectional promo-slide motion; avoid a one-frame position snap */
+.promo-carousel{position:relative!important;overflow:hidden!important;isolation:isolate!important}
+.promo-slide{
+  transition:transform .5s cubic-bezier(.22,.75,.25,1)!important;
+  will-change:transform!important;
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+}
 </style>
 </head>
 <body>
@@ -2286,15 +2295,16 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     previous.classList.add('promo-leaving',dir>0?'promo-leaving-left':'promo-leaving-right');
     current.classList.remove('active');
     current.classList.add('promo-entering',dir>0?'promo-entering-from-right':'promo-entering-from-left');
-    void current.offsetWidth;
-    requestAnimationFrame(()=>{
-      current.classList.remove('promo-entering','promo-entering-from-left','promo-entering-from-right');
-      current.classList.add('active');
-    });
+    // Commit the off-screen start position before animating either direction.
+    current.getBoundingClientRect();
     active=next;
     paintDots();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      current.classList.remove('promo-entering','promo-entering-from-left','promo-entering-from-right');
+      current.classList.add('active');
+    }));
     if(leaveTimer)clearTimeout(leaveTimer);
-    leaveTimer=window.setTimeout(finish,duration+80);
+    leaveTimer=window.setTimeout(finish,duration+180);
   }
   function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1,1),3000);}
   carousel?.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;},{passive:true});
