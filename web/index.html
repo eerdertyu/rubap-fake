@@ -2319,8 +2319,9 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   const carousel=document.querySelector('.promo-carousel');
   const transient=['promo-leaving','promo-leaving-left','promo-leaving-right','promo-entering','promo-entering-from-left','promo-entering-from-right'];
   let active=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
-  let timer=null,leaveTimer=null,animating=false,pending=null,startX=null,startY=null;
-  const duration=500;
+  let timer=null,animating=false,pending=null,startX=null,startY=null,activeAnimations=[];
+  const duration=560;
+  const easing='cubic-bezier(.22,.75,.25,1)';
   function paintDots(){dots.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});}
   function normalize(){
     slides.forEach((slide,i)=>{
@@ -2331,8 +2332,9 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   function finish(){
     if(!animating)return;
     animating=false;
-    if(leaveTimer){clearTimeout(leaveTimer);leaveTimer=null;}
     normalize();
+    activeAnimations.forEach(animation=>{try{animation.cancel();}catch(e){}});
+    activeAnimations=[];
     if(pending){
       const next=pending;pending=null;
       show(next.index,next.direction);
@@ -2351,16 +2353,24 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     previous.classList.add('promo-leaving',dir>0?'promo-leaving-left':'promo-leaving-right');
     current.classList.remove('active');
     current.classList.add('promo-entering',dir>0?'promo-entering-from-right':'promo-entering-from-left');
-    // Commit the off-screen start position before animating either direction.
-    current.getBoundingClientRect();
+    // Force both slides into their starting layout before starting matching animations.
+    void previous.offsetWidth;
+    void current.offsetWidth;
     active=next;
     paintDots();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      current.classList.remove('promo-entering','promo-entering-from-left','promo-entering-from-right');
-      current.classList.add('active');
-    }));
-    if(leaveTimer)clearTimeout(leaveTimer);
-    leaveTimer=window.setTimeout(finish,duration+180);
+    const exitX=dir>0?'-100%':'100%';
+    const enterX=dir>0?'100%':'-100%';
+    try{
+      activeAnimations=[
+        previous.animate([{transform:'translateX(0)'},{transform:'translateX('+exitX+')'}],{duration,easing,fill:'forwards'}),
+        current.animate([{transform:'translateX('+enterX+')'},{transform:'translateX(0)'}],{duration,easing,fill:'forwards'})
+      ];
+      requestAnimationFrame(()=>current.classList.remove('promo-entering'));
+      Promise.all(activeAnimations.map(animation=>animation.finished)).then(finish).catch(()=>{});
+    }catch(e){
+      current.classList.remove('promo-entering');
+      requestAnimationFrame(()=>requestAnimationFrame(finish));
+    }
   }
   function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1,1),3000);}
   carousel?.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;},{passive:true});
@@ -2371,9 +2381,6 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   },{passive:true});
   window.addEventListener('pointercancel',()=>{startX=null;startY=null;},{passive:true});
   dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.promoDot));restart();}));
-  carousel?.addEventListener('transitionend',e=>{
-    if(e.target===slides[active]&&e.propertyName==='transform')finish();
-  });
   paintDots();
   restart();
 })();;
