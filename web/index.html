@@ -1892,6 +1892,25 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 /* Slim, muted chevrons on the home promo carousel buttons. */
 .deposit-hero-button .promo-arrow-icon{display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;fill:none;stroke:#aeb5c5;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .deposit-hero-button{display:inline-flex;align-items:center;justify-content:center;gap:0}
+
+/* Fixed probability sectors; only the radial pointer rotates. */
+.upgrader-wheel{transform:none!important;transition:none!important;background:conic-gradient(from -90deg,#35d88d 0deg var(--chance-angle),#687184 var(--chance-angle) 360deg)!important;overflow:visible!important}
+.upgrader-wheel:before{pointer-events:none}
+.upgrader-wheel:after{pointer-events:none}
+.upgrader-pointer{position:absolute!important;z-index:5!important;left:calc(50% - 2px)!important;top:0!important;bottom:50%!important;width:4px!important;height:50%!important;transform-origin:50% 100%!important;transform:rotate(0deg);border:0!important;border-radius:4px 4px 0 0!important;background:linear-gradient(to top,#ffd96a,#fff4bd)!important;box-shadow:0 0 7px #ffdb70aa!important;filter:none!important;will-change:transform}
+.upgrader-pointer:before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:15px solid #ffe38b;filter:drop-shadow(0 1px 2px #0008)}
+.upgrader-wheel-center{position:absolute!important;z-index:4!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important}
+.upgrader-livebar{min-width:0!important;overflow:hidden!important}
+.upgrader-live-track{display:flex;align-items:center;gap:7px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none}
+.upgrader-live-track::-webkit-scrollbar{display:none}
+.upgrader-live-empty{font-size:11px;color:#aeb8d0;white-space:nowrap}
+.upgrader-live-card{height:54px;min-width:150px;max-width:185px;flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(145deg,#46536d,#252f48);box-shadow:inset 0 1px 2px #ffffff25}
+.upgrader-live-avatar{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#ffffff12;font-size:16px}
+.upgrader-live-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.upgrader-live-name{overflow:hidden;color:#f5f6ff;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.upgrader-live-detail{color:#bac5d9;font-size:9px;white-space:nowrap}
+.upgrader-live-status{color:#8ef0b5;font-size:10px;white-space:nowrap}
+.upgrader-live-card.loss .upgrader-live-status{color:#ffabb2}
 </style>
 </head>
 <body>
@@ -2011,12 +2030,11 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 
 <section id="upgraderScreen" class="upgrader-screen" aria-label="Апгрейдер" hidden>
   <div class="upgrader-reference-layout">
-    <div class="upgrader-livebar"><span class="upgrader-live-dot"></span><b>LIVE</b><span class="upgrader-live-chip"><i>🔫</i><strong>908 000 ⭐</strong><small>×1,7</small></span><span class="upgrader-live-chip"><i>🎁</i><strong>33 ⭐</strong><small>×1,2</small></span><span class="upgrader-live-chip"><i>💎</i><strong>4 ⭐</strong><small>×2</small></span></div>
+    <div class="upgrader-livebar"><span class="upgrader-live-dot"></span><b>LIVE</b><div class="upgrader-live-track" id="upgraderLiveTrack"><span class="upgrader-live-empty">Ожидаем первые апгрейды</span></div></div>
     <div class="upgrader-tools"><span>ϟ</span><span>⚔</span><span class="tools-spacer"></span><span>ⓘ</span><span>♧</span></div>
     <div class="upgrader-arena">
       <div class="upgrader-roulette-wrap" aria-label="Рулетка апгрейдера">
-        <div class="upgrader-pointer" aria-hidden="true"></div>
-        <div class="upgrader-wheel" id="upgraderWheel" style="--chance-angle:180deg">
+        <div class="upgrader-wheel" id="upgraderWheel" style="--chance-angle:180deg"><div class="upgrader-pointer" id="upgraderPointer" aria-hidden="true"></div>
           <span class="upgrader-wheel-label upgrader-wheel-win">УСПЕХ</span><span class="upgrader-wheel-label upgrader-wheel-lose">МИМО</span>
           <div class="upgrader-wheel-center"><span id="upgraderOrbIcon">＋</span><strong id="upgraderMultiplier">x1.90</strong><small>Выберите цель</small></div>
         </div>
@@ -2048,7 +2066,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     <button type="button" class="upgrader-play" id="upgraderPlay"><span>⌃</span> УЛУЧШИТЬ <small>выберите скин</small></button>
     <p class="upgrader-result" id="upgraderResult" aria-live="polite">Добавьте сумму с баланса, чтобы начать</p>
   </div>
-  <section class="upgrader-feed" aria-label="Последние апгрейды"><div class="upgrader-feed-head"><h2>Последние апгрейды</h2><span class="upgrader-feed-live">LIVE</span></div><div class="upgrader-feed-list" id="upgraderFeed"></div></section></section>
+  </section>
 </section>
 
 <section id="rocketGameScreen" class="rocket-game-screen" aria-label="Игра Ракетка" hidden>
@@ -3174,7 +3192,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const chanceLabel=document.getElementById('upgraderChanceLabel');
     const playButton=document.getElementById('upgraderPlay');
     const resultLabel=document.getElementById('upgraderResult');
-    const feed=document.getElementById('upgraderFeed');
+    const feed=document.getElementById('upgraderLiveTrack');
     const halfButton=document.getElementById('upgraderHalf');
     const doubleButton=document.getElementById('upgraderDouble');
     const maxButton=document.getElementById('upgraderMax');
@@ -3235,19 +3253,22 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton)Telegram.WebApp.BackButton.hide();}catch(e){}
     }
     function addFeed(name,emoji,stake,win,chanceValue,mult){
-      const row=document.createElement('div');row.className='upgrader-feed-item '+(win?'win':'loss');
-      const avatar=document.createElement('span');avatar.className='upgrader-feed-avatar';avatar.textContent=emoji;
-      const copy=document.createElement('div');copy.className='upgrader-feed-copy';
-      const title=document.createElement('div');title.className='upgrader-feed-name';title.textContent=name+' '+(win?'попал в сектор':'не попал в сектор');
-      const detail=document.createElement('div');detail.className='upgrader-feed-detail';detail.textContent=money(stake)+' ⭐ · шанс '+chanceValue+'% · x'+mult.toFixed(2);
-      const status=document.createElement('span');status.className='upgrader-feed-status';status.textContent=win?'+'+money(stake*mult)+' ⭐':'−'+money(stake)+' ⭐';
+      const empty=feed.querySelector('.upgrader-live-empty');if(empty)empty.remove();
+      const row=document.createElement('article');row.className='upgrader-live-card '+(win?'win':'loss');
+      const avatar=document.createElement('span');avatar.className='upgrader-live-avatar';avatar.textContent=emoji;
+      const copy=document.createElement('span');copy.className='upgrader-live-copy';
+      const title=document.createElement('strong');title.className='upgrader-live-name';title.textContent=name;
+      const detail=document.createElement('small');detail.className='upgrader-live-detail';detail.textContent=(win?'Выигрыш ':'Проигрыш ')+money(win?stake*mult:stake)+' ⭐';
+      const status=document.createElement('b');status.className='upgrader-live-status';status.textContent=win?'×'+mult.toFixed(2):'−'+money(stake)+' ⭐';
       copy.append(title,detail);row.append(avatar,copy,status);feed.prepend(row);
-      while(feed.children.length>12)feed.lastElementChild.remove();
+      while(feed.children.length>10)feed.lastElementChild.remove();
     }
-    function seedFeed(){
-      if(feed.dataset.seeded)return;feed.dataset.seeded='true';
-      for(let i=0;i<6;i++){const ch=[1,5,10,25,50,75][Math.floor(Math.random()*6)],st=[5,10,15,25,40,75][Math.floor(Math.random()*6)],m=.95/(ch/100),won=Math.random()<ch/100;addFeed(names[Math.floor(Math.random()*names.length)],emojis[Math.floor(Math.random()*emojis.length)],st,won,ch,m);}
+    function currentNickname(){
+      const user=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe&&window.Telegram.WebApp.initDataUnsafe.user;
+      if(user){if(user.username)return '@'+user.username;const full=[user.first_name,user.last_name].filter(Boolean).join(' ').trim();if(full)return full;}
+      const header=document.getElementById('headerName');return header&&header.textContent.trim()?header.textContent.trim():'Вы';
     }
+    function seedFeed(){}
     function chooseChance(value){
       if(locked)return;
       const n=Number(value);
@@ -3278,20 +3299,21 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       const stake=currentStake();
       if(stake<1||stake>bridge.getBalance()){resultLabel.className='upgrader-result loss';resultLabel.textContent=stake>bridge.getBalance()?'Недостаточно звёзд на балансе':'Минимальная ставка — 1 ⭐';refresh();return;}
       locked=true;
-      const pickedChance=chance,mult=multiplier(),won=Math.random()<pickedChance/100;
+      const pickedChance=chance,mult=multiplier();
       bridge.setBalance(bridge.getBalance()-stake);refresh();
       resultLabel.className='upgrader-result';resultLabel.textContent='Рулетка вращается…';
       playButton.setAttribute('aria-busy','true');
       try{if(audioContext&&audioContext.state==='suspended')audioContext.resume();}catch(e){}
       const chanceAngle=pickedChance*3.6;
-      const targetAngle=won?chanceAngle/2:chanceAngle+(360-chanceAngle)/2;
-      const finalAngle=((360-targetAngle)%360+360)%360;
-      const startRotation=Number(wheel.dataset.rotation||0);
+      const startRotation=Number(document.getElementById('upgraderPointer').dataset.rotation||0);
       const normalizedStart=((startRotation%360)+360)%360;
+      const finalAngle=Math.random()*360;
+      const won=finalAngle<chanceAngle;
       const totalRotation=startRotation+(360*5)+((finalAngle-normalizedStart+360)%360);
-      wheel.style.transition='none';wheel.style.transform='rotate('+startRotation+'deg)';
-      void wheel.offsetWidth;
-      wheel.style.transition='transform 3.25s cubic-bezier(.10,.72,.12,1)';
+      const pointer=document.getElementById('upgraderPointer');
+      pointer.style.transition='none';pointer.style.transform='rotate('+startRotation+'deg)';
+      void pointer.offsetWidth;
+      pointer.style.transition='transform 3.25s cubic-bezier(.10,.72,.12,1)';
       const startTime=performance.now(),duration=3300;
       function tickFrame(now){
         if(!locked)return;
@@ -3303,19 +3325,19 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
         if(p<1)spinFrame=requestAnimationFrame(tickFrame);else{spinFrame=null;stopTicks();}
       }
       spinFrame=requestAnimationFrame(tickFrame);
-      requestAnimationFrame(function(){wheel.style.transform='rotate('+totalRotation+'deg)';});
+      requestAnimationFrame(function(){pointer.style.transform='rotate('+totalRotation+'deg)';});
       if(spinTimeout)clearTimeout(spinTimeout);
       spinTimeout=setTimeout(function(){
-        wheel.dataset.rotation=String(totalRotation);stopTicks();locked=false;playButton.removeAttribute('aria-busy');
+        pointer.dataset.rotation=String(totalRotation);stopTicks();locked=false;playButton.removeAttribute('aria-busy');
         if(won){
           const payout=Math.round(stake*mult*10)/10;bridge.setBalance(bridge.getBalance()+payout);
           resultLabel.className='upgrader-result win';resultLabel.textContent='Попадание! Начислено '+money(payout)+' ⭐';
         }else{resultLabel.className='upgrader-result loss';resultLabel.textContent='Не попало — ставка сгорела ('+money(stake)+' ⭐)';}
-        addFeed('Вы','⭐',stake,won,pickedChance,mult);refresh();
+        addFeed(currentNickname(),'⭐',stake,won,pickedChance,mult);refresh();
       },duration+40);
     });
     seedFeed();refresh();
-    setInterval(function(){if(screen.hidden||locked)return;const ch=[1,5,10,25,50,75][Math.floor(Math.random()*6)],st=[5,10,15,20,35,60,100][Math.floor(Math.random()*7)],m=.95/(ch/100),won=Math.random()<ch/100;addFeed(names[Math.floor(Math.random()*names.length)],emojis[Math.floor(Math.random()*emojis.length)],st,won,ch,m);},4200);
+
   })();
 
 </script>
