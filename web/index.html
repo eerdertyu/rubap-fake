@@ -3333,5 +3333,37 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   },remaining);
 })();
 </script>
+
+<style>
+  /* Keep decorative layers from intercepting the bottom navigation. */
+  .bottom-nav{z-index:1000!important;pointer-events:auto!important}
+  .bottom-nav::before,.bottom-nav::after{pointer-events:none!important}
+  .bottom-nav .nav-item{position:relative;z-index:1;pointer-events:auto!important}
+</style>
+<script>
+/* Independent navigation safety net: keeps the bottom tabs usable even if a game module fails. */
+(function(){
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('.bottom-nav .nav-item'):null;
+    if(!button)return;
+    var tab=button.getAttribute('data-tab');
+    if(!tab)return;
+    var ids=['gamesScreen','casesScreen','earnScreen','bonusesScreen','rocketGameScreen','upgraderScreen','caseDetailScreen','caseDropPopup'];
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
+    var target=document.getElementById(tab==='cases'?'casesScreen':tab==='earn'?'earnScreen':tab==='bonuses'?'bonusesScreen':'gamesScreen');
+    if(target)target.hidden=false;
+    document.querySelectorAll('.bottom-nav .nav-item').forEach(function(item){
+      var active=item===button;
+      item.classList.toggle('active',active);
+      if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
+    });
+    if(tab==='cases'){
+      var screen=document.getElementById('casesScreen');
+      if(screen)screen.querySelectorAll('.case-group').forEach(function(group){group.hidden=false;});
+    }
+    window.scrollTo(0,0);
+  },true);
+})();
+</script>
 </body>
 </html>
