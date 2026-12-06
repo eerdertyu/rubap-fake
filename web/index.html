@@ -1429,6 +1429,29 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   .gifts-live-online-svg{width:13px!important;height:13px!important;flex-basis:13px!important}
 }
 
+
+/* LIVE tile: neutral grey glass and balanced breathing room around the vertical label. */
+.gifts-live-label{
+  flex:0 0 42px!important;width:42px!important;
+  padding:7px 5px!important;margin:0!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,rgba(105,112,124,.62),rgba(57,64,76,.72))!important;
+  border:1px solid rgba(220,228,240,.24)!important;
+  color:#f1f4f8!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(16px) saturate(115%)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(115%)!important;
+}
+.gifts-live-label>.gifts-live-heading{
+  box-sizing:border-box!important;padding:5px 0!important;
+  gap:6px!important;
+}
+.gifts-live-word{font-size:14px!important;letter-spacing:.7px!important}
+@media(max-width:370px){
+  .gifts-live-label{flex-basis:40px!important;width:40px!important;padding:6px 4px!important}
+  .gifts-live-label>.gifts-live-heading{padding:5px 0!important}
+  .gifts-live-word{font-size:13px!important}
+}
 </style>
 </head>
 <body>
