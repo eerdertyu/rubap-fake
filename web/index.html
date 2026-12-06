@@ -1662,6 +1662,24 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   line-height:1.1;
 }
 #casePrizesGrid .case-prize-card .case-prize-rarity{display:none!important}
+
+/* Live gift cards: show the actual drop artwork, its name and matching star value. */
+.gifts-live{height:58px!important}
+.gifts-live-track{gap:6px!important}
+.gift-live-item{display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 116px!important;width:116px!important;height:52px!important;min-height:52px!important;box-sizing:border-box!important;padding:5px 7px 8px!important;border-radius:12px!important;overflow:hidden!important}
+.gift-live-art{display:grid!important;place-items:center!important;width:34px!important;height:38px!important;flex:0 0 34px!important;border-radius:8px!important;background:transparent!important;overflow:hidden!important}
+.gift-live-art img{display:block!important;width:100%!important;height:100%!important;padding:0!important;object-fit:contain!important;filter:drop-shadow(0 1px 3px #0005)!important}
+.gift-live-art svg{display:block!important;width:31px!important;height:31px!important;flex:0 0 auto!important}
+.gift-live-copy{display:flex!important;flex:1 1 auto!important;min-width:0!important;gap:5px!important;overflow:hidden!important}
+.gift-live-userline{display:flex!important;align-items:center!important;gap:4px!important;min-width:0!important;width:100%!important}
+.gift-live-avatar{width:15px!important;height:15px!important;flex:0 0 15px!important}
+.gift-live-username{font-size:9px!important;min-width:0!important}
+.gift-live-giftline{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:3px!important;min-width:0!important;width:100%!important}
+.gift-live-giftname{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#fff!important;font-size:10px!important;font-weight:850!important;line-height:1.1!important}
+.gift-live-price{display:inline-flex!important;align-items:center!important;gap:2px!important;flex:0 0 auto!important;font-size:10px!important}
+.gift-live-price svg{width:12px!important;height:12px!important;flex:0 0 12px!important}
+@media(max-width:430px){.gifts-live{height:62px!important}.gift-live-item{flex-basis:116px!important;width:116px!important;height:54px!important;min-height:54px!important}}
+@media(max-width:370px){.gift-live-item{flex-basis:108px!important;width:108px!important;height:52px!important;min-height:52px!important}.gift-live-art{width:30px!important;flex-basis:30px!important}}
 </style>
 </head>
 <body>
@@ -2264,27 +2282,59 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const liveAvatarMap={"Алексей":"/static/images/IMG_20261206_035043_939.jpg","Абдула":"/static/images/IMG_20261206_035045_977.jpg","G@⁠RM":"/static/images/IMG_20261206_035048_804.jpg","just do it":"/static/images/IMG_20261206_035049_725.jpg","Quesq":"/static/images/IMG_20261206_035052_049.jpg","Пер":"/static/images/IMG_20261206_035057_841.jpg","Владимир":"/static/images/IMG_20261206_035101_239.jpg","Dezix":"/static/images/IMG_20261206_035105_486.jpg","Twice":"/static/images/IMG_20261206_035115_072.jpg","бледныйпалач #WEB3SWAG":"/static/images/IMG_20261206_035123_637.jpg","qllonyux":"/static/images/IMG_20261206_035137_248.jpg","Ddd":"/static/images/IMG_20261206_035148_092.jpg","trapx":"/static/images/IMG_20261206_035153_204.jpg","𝐅𝐚𝐜𝟑𝐥":"/static/images/IMG_20261206_035156_625.jpg","Launside":"/static/images/IMG_20261206_035201_657.jpg","rodya":"/static/images/IMG_20261206_035207_854.jpg","Black":"/static/images/IMG_20261206_035216_052.jpg","Davl#Pravitel@⁠Brainrot_B":"/static/images/IMG_20261206_035220_329.jpg","Богдан":"/static/images/IMG_20261206_035223_877.jpg","𐌔𐌕":"/static/images/IMG_20261206_035229_180.jpg","𝐴𝑟𝑠𝑒𝑛":"/static/images/IMG_20261206_035236_020.jpg","Egor":"/static/images/IMG_20261206_035239_877.jpg","Коля":"/static/images/IMG_20261206_035242_481.jpg","креч":"/static/images/IMG_20261206_035247_924.jpg","В ПАЛИЦИИ":"/static/images/IMG_20261206_035258_267.jpg","A":"/static/images/IMG_20261206_035300_765.jpg","🫡":"/static/images/IMG_20261206_035302_240.jpg","Nikitаta":"/static/images/IMG_20261206_035304_622.jpg","haritonn":"/static/images/IMG_20261206_035305_552.jpg","︎":"/static/images/IMG_20261206_035309_749.jpg","Максим":"/static/images/IMG_20261206_035320_686.jpg","𝗦𝗻𝗼𝗼𝗽𝘆#𝗪𝗽𝗼𝘁𝗼𝗸𝗲":"/static/images/IMG_20261206_035322_263.jpg","hydraruzxpnew4af.onion":"/static/images/IMG_20261206_035324_990.jpg","AFKa":"/static/images/IMG_20261206_035333_327.jpg"};
     const livePrices=['23,4','19,45','20,12','3,16','8,75','12,9','5,42','31,6','2,85','16,4'];
     function addLiveGift(shouldAnimate){
+      const livePrizePool=[
+        {name:'3 звезды',value:3,icon:'star',weight:18},
+        {name:'5 звёзд',value:5,icon:'stars',weight:16},
+        {name:'10 звёзд',value:10,icon:'star',weight:13},
+        {name:'15 звёзд',value:15,icon:'star',weight:10},
+        {name:'Мишка',value:15,icon:'bear',weight:18},
+        {name:'Сердечко',value:15,icon:'heart',weight:17},
+        {name:'Тортик',value:25,icon:'cake',weight:13},
+        {name:'Ракета',value:35,icon:'rocket',weight:9},
+        {name:'Алмаз',value:45,icon:'diamond',weight:8},
+        {name:'Букет',value:55,icon:'bouquet',weight:6},
+        {name:'Золотое сердечко',value:65,icon:'heart',weight:4},
+        {name:'Космическая ракета',value:85,icon:'rocket',weight:3},
+        {name:'Коллекционный букет',value:110,icon:'bouquet',weight:2},
+        {name:'Candy Cane',value:85,icon:'nft-candy',weight:2},
+        {name:'Scared Cat',value:175,icon:'nft-cat',weight:2}
+      ];
+      const liveImages={
+        bear:'https://giftclub.app/assets/teddy-P7L5OrDb.webp',
+        heart:'https://giftclub.app/assets/heart-Ctwp_dgm.webp',
+        cake:'https://giftclub.app/assets/cake-CDyE7Zg1.webp',
+        rocket:'https://giftclub.app/assets/rocket-Bscr0ZRS.webp',
+        diamond:'https://giftclub.app/assets/diamond-CPsrfxm4.webp',
+        bouquet:'https://giftclub.app/assets/flowers-B9LjJSGo.webp',
+        'nft-candy':'https://brodabro.com/storage/1342/01K5TSZK3PMSESEWVP510Z7JSB.png',
+        'nft-cat':'https://brodabro.com/storage/1367/01K60KA31A1RX9DMPMNYW1V5HR.png'
+      };
+      const totalWeight=livePrizePool.reduce((sum,p)=>sum+p.weight,0);
+      let roll=Math.random()*totalWeight;
+      let prize=livePrizePool[livePrizePool.length-1];
+      for(const candidate of livePrizePool){roll-=candidate.weight;if(roll<=0){prize=candidate;break;}}
       const item=document.createElement('span');
       item.className='gift-live-item';
       const giftColor=giftColors[giftSequence%giftColors.length];
       item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
       item.dataset.tone=giftColor;
       const name=liveNames[Math.floor(Math.random()*liveNames.length)];
-      const nameSeed=Array.from(name).reduce((sum,ch)=>((sum*31)+ch.codePointAt(0))>>>0,7);
-      const personalLimit=20+(nameSeed%281);
-      const price=Math.max(1,Math.round(personalLimit*(0.18+Math.random()*0.82))).toLocaleString('ru-RU');
       const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
+      if(prize.icon==='star'||prize.icon==='stars'){art.innerHTML=caseStarSvg();}
+      else if(liveImages[prize.icon]){const image=document.createElement('img');image.src=liveImages[prize.icon];image.alt='';image.loading='lazy';image.decoding='async';art.append(image);}
       const copy=document.createElement('span');copy.className='gift-live-copy';
       const userline=document.createElement('span');userline.className='gift-live-userline';
       const avatarSrc=liveAvatarMap[name];
       if(avatarSrc){const avatar=document.createElement('img');avatar.className='gift-live-avatar';avatar.src=avatarSrc;avatar.alt='';avatar.loading='lazy';userline.append(avatar);}
       else{const avatar=document.createElement('span');avatar.className='gift-live-avatar gift-live-avatar-fallback';avatar.setAttribute('aria-hidden','true');avatar.dataset.initial=Array.from(name.trim())[0]?.toLocaleUpperCase('ru-RU')||'';userline.append(avatar);}
-      const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
-      userline.append(username);
+      const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;userline.append(username);
+      const giftline=document.createElement('span');giftline.className='gift-live-giftline';
+      const giftName=document.createElement('span');giftName.className='gift-live-giftname';giftName.textContent=prize.name;
       const amount=document.createElement('strong');amount.className='gift-live-price';
-      amount.innerHTML='<svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="starGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="starFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="starSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#starFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg><span>'+price+'</span>';
+      amount.innerHTML=caseStarSvg()+'<span>'+prize.value+'</span>';
+      giftline.append(giftName,amount);
       const strip=document.createElement('i');strip.className='gift-live-bottom-strip';strip.setAttribute('aria-hidden','true');
-      copy.append(userline,amount);item.append(art,copy,strip);giftsTrack.prepend(item);giftSequence++;
+      copy.append(userline,giftline);item.append(art,copy,strip);giftsTrack.prepend(item);giftSequence++;
       if(shouldAnimate){item.animate([{opacity:0,transform:'translateX(-12px) scale(.94)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});}
       trimLiveGifts();
     }
@@ -2414,6 +2464,8 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   const prizeCatalog=[
     {name:'3 звезды',value:3,rarity:'Обычный',tier:'common',icon:'star'},
     {name:'5 звёзд',value:5,rarity:'Обычный',tier:'common',icon:'stars'},
+    {name:'10 звёзд',value:10,rarity:'Обычный',tier:'common',icon:'star'},
+    {name:'15 звёзд',value:15,rarity:'Обычный',tier:'common',icon:'star'},
     {name:'Мишка',value:15,rarity:'Обычный',tier:'common',icon:'bear'},
     {name:'Сердечко',value:15,rarity:'Обычный',tier:'common',icon:'heart'},
     {name:'Тортик',value:25,rarity:'Обычный',tier:'common',icon:'cake'},
@@ -2506,6 +2558,8 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   ];
   function prizeObjects(config){
     const prizes=config.prizes.map(function(p){return {name:p[0],value:p[1],tier:p[2],icon:p[3],weight:p[4],rarity:p[2]==='legendary'?'Легендарный':p[2]==='epic'?'Эпический':p[2]==='rare'?'Редкий':'Обычный',kind:'gift'};});
+    const extraStarPrizes=[['10 звёзд',10,'common','star',14],['15 звёзд',15,'common','star',10]];
+    extraStarPrizes.forEach(function(extra){if(!prizes.some(function(p){return p.name===extra[0];})){prizes.push({name:extra[0],value:extra[1],tier:extra[2],icon:extra[3],weight:extra[4],rarity:'Обычный',kind:'gift'});}});
     const caseNames=Object.keys(caseConfigs),idx=Math.max(0,caseNames.indexOf(activeCase&&activeCase.name)),count=6+(idx%8),offset=(idx*3)%nftCatalog.length;
     for(let i=0;i<count;i++){const n=nftCatalog[(offset+i)%nftCatalog.length];prizes.push({name:n[0],value:n[1],tier:n[2],icon:n[3],weight:1.4,rarity:n[2]==='legendary'?'Легендарный':n[2]==='epic'?'Эпический':n[2]==='rare'?'Редкий':'Обычный',kind:'nft'});}
     return prizes;
