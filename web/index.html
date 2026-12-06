@@ -2317,10 +2317,11 @@ window.rubupTgsMarkup = function(file){
         if(!node.isConnected)return;
         node.replaceChildren();
         node.dataset.tgsState='ready';
-        window.lottie.loadAnimation({
-          container:node,renderer:'svg',loop:true,autoplay:true,
+        var giftAnimation=window.lottie.loadAnimation({
+          container:node,renderer:'svg',loop:false,autoplay:false,
           animationData:JSON.parse(JSON.stringify(data))
         });
+        giftAnimation.goToAndStop(0,true);
       })().catch(function(){
         node.dataset.tgsState='error';
       });
