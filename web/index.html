@@ -1911,6 +1911,21 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .upgrader-live-detail{color:#bac5d9;font-size:9px;white-space:nowrap}
 .upgrader-live-status{color:#8ef0b5;font-size:10px;white-space:nowrap}
 .upgrader-live-card.loss .upgrader-live-status{color:#ffabb2}
+
+/* Compact the upgrader wheel so the selection controls stay higher on screen. */
+.upgrader-roulette-wrap{width:min(350px,64vw)!important;margin-bottom:8px!important;padding:13px!important}
+.upgrader-roulette-wrap:before{inset:13px!important}
+.upgrader-chance-summary{margin:0 0 15px!important}
+.upgrader-tools{gap:25px!important}
+.upgrader-tool-icon{display:grid;place-items:center;width:25px;height:25px;color:#e1e6f4}
+.upgrader-tool-icon svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.upgrader-tool-icon:first-child svg{fill:none;stroke-width:2}
+.upgrader-kind-picks button svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.upgrader-all svg{width:19px;height:19px;margin-left:4px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.upgrader-transfer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.upgrader-range-star{display:grid;place-items:center;width:22px;height:22px;color:#ffcf47}
+.upgrader-range-star svg{width:21px;height:21px;fill:currentColor;stroke:#e6ad36;stroke-width:.7;stroke-linejoin:round}
+@media(max-width:430px){.upgrader-roulette-wrap{width:min(320px,68vw)!important;padding:11px!important}.upgrader-roulette-wrap:before{inset:11px!important}.upgrader-chance-summary{margin-bottom:13px!important}}
 </style>
 </head>
 <body>
@@ -2031,7 +2046,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 <section id="upgraderScreen" class="upgrader-screen" aria-label="Апгрейдер" hidden>
   <div class="upgrader-reference-layout">
     <div class="upgrader-livebar"><span class="upgrader-live-dot"></span><b>LIVE</b><div class="upgrader-live-track" id="upgraderLiveTrack"><span class="upgrader-live-empty">Ожидаем первые апгрейды</span></div></div>
-    <div class="upgrader-tools"><span>ϟ</span><span>⚔</span><span class="tools-spacer"></span><span>ⓘ</span><span>♧</span></div>
+    <div class="upgrader-tools"><span class="upgrader-tool-icon" aria-label="Быстрый режим"><svg viewBox="0 0 24 24"><path d="M13.5 2.8 5.8 13h5.1l-.5 8.2L18.3 10h-5.2z"/></svg></span><span class="upgrader-tool-icon" aria-label="Режим дуэли"><svg viewBox="0 0 24 24"><path d="m4 4 16 16M7 3l14 14M3 7l4-4M17 21l4-4M4 20 20 4M3 16l5 5M16 3l5 5"/></svg></span><span class="tools-spacer"></span><span class="upgrader-tool-icon" aria-label="Информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg></span><span class="upgrader-tool-icon" aria-label="Безопасность"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.6c0 5-3.4 8.4-8 10.1-4.6-1.7-8-5.1-8-10.1V6zM8.5 12l2.2 2.2 4.8-5"/></svg></span></div>
     <div class="upgrader-arena">
       <div class="upgrader-roulette-wrap" aria-label="Рулетка апгрейдера">
         <div class="upgrader-wheel" id="upgraderWheel" style="--chance-angle:180deg"><div class="upgrader-pointer" id="upgraderPointer" aria-hidden="true"></div>
@@ -2043,7 +2058,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
     </div>
     <div class="upgrader-select-row">
       <button class="upgrader-select-card" type="button" id="upgraderSourceSelect"><span>Ваш скин</span><strong><i>＋</i><b>Выбрать<small>скины или ⭐</small></b></strong></button>
-      <span class="upgrader-transfer">→</span>
+      <span class="upgrader-transfer"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
       <button class="upgrader-select-card" type="button" id="upgraderTargetSelect"><span>Хочу получить</span><strong><i>＋</i><b>Выбрать<small>из всех скинов</small></b></strong></button>
     </div>
     <div class="upgrader-action-row">
@@ -2053,10 +2068,10 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
         <button type="button" class="upgrader-multiplier-pick" data-ui-chance="24">×4</button>
         <button type="button" class="upgrader-multiplier-pick" data-ui-chance="12">×8</button>
       </div>
-      <div class="upgrader-kind-picks"><button type="button" class="active" data-kind="gifts">♧</button><button type="button" data-kind="skins">🔫</button></div>
-      <button type="button" class="upgrader-all">Все <span>➜</span></button>
+      <div class="upgrader-kind-picks"><button type="button" class="active" data-kind="gifts" aria-label="Подарки"><svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15M12 6H7.5a2.5 2.5 0 1 1 2.2-3.7C11 4 12 6 12 6Zm0 0h4.5a2.5 2.5 0 1 0-2.2-3.7C13 4 12 6 12 6Z"/></svg></button><button type="button" data-kind="skins" aria-label="Скины"><svg viewBox="0 0 24 24"><path d="m3 8 8-4 3 2 7 1-1 4-5 1-2 7H9l-1-6-5-2zM8 14l-3 5M15 7l2-3"/></svg></button></div>
+      <button type="button" class="upgrader-all">Все <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
     </div>
-    <div class="upgrader-range-row"><button type="button" class="upgrader-star-toggle active" id="upgraderStarToggle">× Множитель</button><span>⭐</span><input id="upgraderChanceSlider" type="range" min="1" max="100" value="50" aria-label="Шанс улучшения"></div>
+    <div class="upgrader-range-row"><button type="button" class="upgrader-star-toggle active" id="upgraderStarToggle">× Множитель</button><span class="upgrader-range-star"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1z"/></svg></span><input id="upgraderChanceSlider" type="range" min="1" max="100" value="50" aria-label="Шанс улучшения"></div>
     <div class="upgrader-stake-card"><label for="upgraderStake">Добавьте скин или сумму с баланса</label><div class="upgrader-stake-entry"><input id="upgraderStake" type="number" min="1" step="1" value="10" inputmode="numeric"><span>⭐</span><button type="button" id="upgraderHalf" aria-label="Половина">½</button><button type="button" id="upgraderDouble" aria-label="Удвоить">×2</button><button type="button" id="upgraderMax">MAX</button></div></div>
     <div class="upgrader-hidden-logic" aria-hidden="true">
       <div id="upgraderChances"><button class="upgrader-chance" type="button" data-chance="1">1%</button><button class="upgrader-chance" type="button" data-chance="5">5%</button><button class="upgrader-chance" type="button" data-chance="10">10%</button><button class="upgrader-chance" type="button" data-chance="25">25%</button><button class="upgrader-chance active" type="button" data-chance="50">50%</button><button class="upgrader-chance" type="button" data-chance="75">75%</button></div>
