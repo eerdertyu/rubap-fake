@@ -2629,7 +2629,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   document.addEventListener('click',function(event){const button=event.target&&event.target.closest?event.target.closest('button'):null;if(button&&!button.closest('#rocketRapidClickModal'))rocketPlayTone('click');});
   function getRouletteCardIndexAtMarker(){if(!rouletteTrack.children.length)return -1;const markerX=rouletteWindow.getBoundingClientRect().left+rouletteWindow.clientWidth/2;let crossed=-1;for(let i=0;i<rouletteTrack.children.length;i++){const r=rouletteTrack.children[i].getBoundingClientRect();if(r.left+r.width/2<=markerX)crossed=i;else break;}return crossed;}
   function trackRouletteCardSounds(){if(!caseSpinning)return;const current=getRouletteCardIndexAtMarker();if(lastSoundCardIndex<0)lastSoundCardIndex=current;else if(current>lastSoundCardIndex){for(let i=lastSoundCardIndex+1;i<=current;i++)playCaseSound('spin');lastSoundCardIndex=current;}rouletteSoundFrame=requestAnimationFrame(trackRouletteCardSounds);}
-  const balanceKey='rubup_test_stars_v2.'+telegramAccountId,dailyKey='rubup_daily_case_v1';
+  const balanceKey='rubup_test_stars_v2.'+telegramAccountId,dailyKey='rubup_daily_case_test_v2.'+telegramAccountId;
   try{const saved=localStorage.getItem(balanceKey);if(saved!==null&&Number.isFinite(Number(saved))&&Number(saved)>=0)starsBalance=Math.round(Number(saved)*10)/10;else{starsBalance=0;localStorage.setItem(balanceKey,'0');}}catch(e){starsBalance=0;}
   function updateStarsBalance(){starsBalance=Math.round((Number(starsBalance)||0)*10)/10;starsBalanceValue.textContent=starsBalance.toFixed(1);if(balanceArea)balanceArea.setAttribute('aria-label','Ваш баланс: '+starsBalance.toFixed(1)+' звёзд');try{localStorage.setItem(balanceKey,String(starsBalance));}catch(e){}}
   updateStarsBalance();
@@ -2726,9 +2726,19 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const src=giftImage[icon];
     return src?'<img class="case-gift-image" src="'+src+'" alt="" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(giftSvg[icon]||giftSvg.star)+'</svg>';
   }
-  function readDailyLast(){try{return Number(localStorage.getItem(dailyKey)||0)||0;}catch(e){return 0;}}
+  function readDailyLast(){try{return Math.max(0,Number(localStorage.getItem(dailyKey)||0)||0);}catch(e){return 0;}}
   function dailyAvailable(){return Date.now()-readDailyLast()>=15000;}
-  function updateDailyGiftTimer(){const el=document.getElementById('dailyGiftTimer');if(!el)return;const remain=Math.max(0,15000-(Date.now()-readDailyLast()));const total=Math.ceil(remain/1000),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;el.textContent=String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');const isDaily=!!(activeCase&&activeCase.name==='Ежедневный подарок');el.hidden=!(isDaily&&remain>0);if(isDaily&&remain>0&&!caseSpinning){openCaseButton.querySelector('span').textContent='Бесплатный подарок через';openCaseCost.hidden=true;openCaseButton.disabled=true;openCaseButton.classList.remove('is-opening');}else if(isDaily&&remain<=0&&!caseSpinning){openCaseButton.disabled=false;openCaseButton.querySelector('span').textContent='Открыть';openCaseCost.hidden=false;openCaseCost.textContent='БЕСПЛАТНО';openCaseButton.dataset.reroll='false';}}
+  function updateDailyGiftTimer(){
+    const el=document.getElementById('dailyGiftTimer');if(!el||!openCaseButton||!activeCase)return;
+    const isDaily=activeCase.name==='Ежедневный подарок';if(!isDaily){el.hidden=true;return;}
+    const remain=Math.max(0,15000-(Date.now()-readDailyLast()));
+    const total=Math.ceil(remain/1000),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
+    el.textContent=String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0');
+    el.hidden=remain<=0;
+    if(caseSpinning)return;
+    if(remain>0){openCaseButton.disabled=true;openCaseButton.querySelector('span').textContent='Бесплатный подарок через';openCaseCost.hidden=true;openCaseButton.classList.remove('is-opening');}
+    else{openCaseButton.disabled=false;openCaseButton.querySelector('span').textContent='Открыть';openCaseCost.hidden=false;openCaseCost.textContent='БЕСПЛАТНО';openCaseButton.dataset.reroll='false';}
+  }
   setInterval(updateDailyGiftTimer,250);
   const nftCatalog=[
     ['Candy Cane',85,'common','cake'],['Lol Pop',110,'common','heart'],['Star Notepad',220,'rare','stars'],['Magic Potion',375,'rare','diamond'],
