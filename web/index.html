@@ -1245,7 +1245,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .gift-live-username{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#fff!important;font-size:11px!important;font-weight:850!important;line-height:1!important}
 .gift-live-price{display:flex!important;align-items:center!important;gap:4px!important;color:#fff!important;font-size:12px!important;font-weight:950!important;line-height:1!important;white-space:nowrap!important}
 .gift-live-price svg{display:block!important;width:13px!important;height:13px!important;flex:0 0 13px!important;fill:#ffe58a!important;stroke:#fff1b5!important;stroke-width:.7!important;filter:drop-shadow(0 0 3px #ffd65a88)}
-.gift-live-bottom-strip{position:absolute!important;left:9px!important;right:9px!important;bottom:4px!important;height:3px!important;border-radius:99px!important;background:rgba(255,255,255,.72)!important;box-shadow:0 0 7px currentColor!important}
+.gift-live-bottom-strip{position:absolute!important;left:9px!important;right:9px!important;bottom:2px!important;height:3px!important;border-radius:99px!important;background:rgba(255,255,255,.72)!important;box-shadow:0 0 7px currentColor!important}
 .gift-live-item[data-tone="blue"] .gift-live-bottom-strip{background:#62d8ff!important;color:#62d8ff!important}
 .gift-live-item[data-tone="red"] .gift-live-bottom-strip{background:#ff7894!important;color:#ff7894!important}
 .gift-live-item[data-tone="violet"] .gift-live-bottom-strip{background:#c59aff!important;color:#c59aff!important}
@@ -2044,12 +2044,15 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
       item.dataset.tone=giftColor;
       const name=liveNames[Math.floor(Math.random()*liveNames.length)];
-      const price=(1+Math.random()*6.899).toFixed(3).replace('.',',');
+      const nameSeed=Array.from(name).reduce((sum,ch)=>((sum*31)+ch.codePointAt(0))>>>0,7);
+      const personalLimit=20+(nameSeed%281);
+      const price=Math.max(1,Math.round(personalLimit*(0.18+Math.random()*0.82))).toLocaleString('ru-RU');
       const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
       const copy=document.createElement('span');copy.className='gift-live-copy';
       const userline=document.createElement('span');userline.className='gift-live-userline';
       const avatarSrc=liveAvatarMap[name];
       if(avatarSrc){const avatar=document.createElement('img');avatar.className='gift-live-avatar';avatar.src=avatarSrc;avatar.alt='';avatar.loading='lazy';userline.append(avatar);}
+      else{const avatar=document.createElement('span');avatar.className='gift-live-avatar';avatar.textContent=Array.from(name.trim())[0]?.toLocaleUpperCase('ru-RU')||'?';userline.append(avatar);}
       const username=document.createElement('span');username.className='gift-live-username';username.textContent=name;
       userline.append(username);
       const amount=document.createElement('strong');amount.className='gift-live-price';
@@ -2074,7 +2077,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
       window.setTimeout(function(){
         addLiveGift(true);
         scheduleNextGift();
-      },2000+Math.random()*5000);
+      },3000+Math.random()*9000);
     }
     scheduleNextGift();
   }
