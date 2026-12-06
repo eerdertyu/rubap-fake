@@ -2154,73 +2154,51 @@ body:before{content:""!important;display:block!important;width:100%!important;he
 <section id="earnScreen" class="earn-screen" aria-label="Заработок" hidden>
   <h1 class="earn-heading">Заработок</h1>
   <div class="earn-task-list">
-    <article class="earn-task-card tiktok"><svg class="earn-task-icon rubup-inline-art" width="39" height="39" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="12" width="80" height="76" rx="17" fill="#9b7aff" stroke="#e5d9ff" stroke-width="4"/><path d="m27 50 14 14 33-34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="earn-task-name">TikTok</span><svg class="earn-task-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></article>
-    <article class="earn-task-card"><svg class="earn-task-icon rubup-inline-art" width="39" height="39" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="12" width="80" height="76" rx="17" fill="#9b7aff" stroke="#e5d9ff" stroke-width="4"/><path d="m27 50 14 14 33-34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="earn-task-name">Комментарии</span></article>
-    <article class="earn-task-card"><svg class="earn-task-icon rubup-inline-art" width="39" height="39" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="12" width="80" height="76" rx="17" fill="#9b7aff" stroke="#e5d9ff" stroke-width="4"/><path d="m27 50 14 14 33-34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="earn-task-name">Видео</span></article>
+    <article class="earn-task-card tiktok">
+      <span class="earn-icon-tile tiktok-mark" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><path d="M27 7v22.2a8.1 8.1 0 1 1-7-8" fill="none" stroke="#25f4ee" stroke-width="6" stroke-linecap="round"/><path d="M30 5c.8 6.1 4.3 9.6 10 10.4" fill="none" stroke="#fe2c55" stroke-width="6" stroke-linecap="round"/><path d="M25 5v22.2a8.1 8.1 0 1 1-7-8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M28 5c.8 6.1 4.3 9.6 10 10.4" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+      <span class="earn-task-copy"><strong class="earn-task-name">TikTok</strong><small>Задания в TikTok</small></span><span class="earn-task-status">Скоро</span>
+    </article>
+    <article class="earn-task-card comments">
+      <span class="earn-icon-tile" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><path d="M8 10.5A5.5 5.5 0 0 1 13.5 5h21a5.5 5.5 0 0 1 5.5 5.5v16a5.5 5.5 0 0 1-5.5 5.5H22l-9.5 7v-7A5.5 5.5 0 0 1 8 26.5z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 16h16M16 23h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+      <span class="earn-task-copy"><strong class="earn-task-name">Комментарии</strong><small>Активность в сообществе</small></span><span class="earn-task-status">Скоро</span>
+    </article>
+    <article class="earn-task-card videos">
+      <span class="earn-icon-tile" aria-hidden="true"><svg class="earn-task-icon" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="m20 17 12 7-12 7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg></span>
+      <span class="earn-task-copy"><strong class="earn-task-name">Видео</strong><small>Просмотр и создание видео</small></span><span class="earn-task-status">Скоро</span>
+    </article>
   </div>
   <div class="earn-payout-row" aria-label="Выплачено">
-    <div class="earn-payout-label">Выплачено</div>
-    <div class="earn-payout-value"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="ru15-s" x2="1" y2="1"><stop stop-color="#fff5a8"/><stop offset="1" stop-color="#ffad35"/></linearGradient></defs><path d="m50 4 13 30 33 3-25 22 8 33-29-18-29 18 8-33L4 37l33-3z" fill="url(#ru15-s)" stroke="#fff1bc" stroke-width="4"/><path d="m50 20 7 20 21 2-16 13 5 21-17-12-17 12 5-21-16-13 21-2z" fill="#fff8d8" opacity=".4"/></svg><span>0</span></div>
+    <div class="earn-payout-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 3 6.1 6.7 1-4.9 4.8 1.2 6.8-6-3.2-6 3.2 1.2-6.8-4.9-4.8 6.7-1z" fill="currentColor"/></svg> Выплачено</div>
+    <div class="earn-payout-value"><span>0</span><small>⭐</small></div>
   </div>
-  <section class="earn-faq" aria-labelledby="earnFaqHeading">
-    <h2 id="earnFaqHeading" class="earn-faq-heading">Частые вопросы</h2>
-    <div class="earn-faq-list">
-      <article class="earn-faq-item">
-        <button class="earn-faq-question" type="button" aria-expanded="false" aria-controls="earnFaqAnswer1"><span>Как проходить этапы</span><svg class="earn-faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        <div class="earn-faq-answer" id="earnFaqAnswer1" hidden>1 и 2 этап открыты сразу, 3, 4 и 5 — по очереди.<br>Нажмите «Выполнить», выполните условие в ВЕТВООМ и нажмите «Я выполнил».<br>Сумма пополнения во 2 и 3 этапе у каждого своя: у вас — от 481 ₽ и от 334 ₽. В 4 и 5 этапе — от 500 ₽.</div>
-      </article>
-      <article class="earn-faq-item">
-        <button class="earn-faq-question" type="button" aria-expanded="false" aria-controls="earnFaqAnswer2"><span>Зачем скриншот</span><svg class="earn-faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        <div class="earn-faq-answer" id="earnFaqAnswer2" hidden>Со 2 этапа пришлите скриншот ставок на сумму из этапа — любые, на любые события. Проверим при выплате.</div>
-      </article>
-      <article class="earn-faq-item">
-        <button class="earn-faq-question" type="button" aria-expanded="false" aria-controls="earnFaqAnswer3"><span>Колесо удачи</span><svg class="earn-faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        <div class="earn-faq-answer" id="earnFaqAnswer3" hidden>4 этап — случайный приз до 4 545 ⭐, 5 этап — до 9 091 ⭐. Доступность вывода — в кошельке.</div>
-      </article>
-      <article class="earn-faq-item">
-        <button class="earn-faq-question" type="button" aria-expanded="false" aria-controls="earnFaqAnswer4"><span>Куда приходит награда</span><svg class="earn-faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-        <div class="earn-faq-answer" id="earnFaqAnswer4" hidden>Награды и призы колёс поступают на баланс после подтверждения. Доступность вывода — в кошельке.</div>
-      </article>
-    </div>
-  </section>
 </section>
 
-<section id="bonusesScreen" class="bonuses-screen" aria-label="Бонусы и розыгрыши" hidden>
+<section id="bonusesScreen" class="bonuses-screen" aria-label="Бонусы" hidden>
   <h1 class="bonuses-heading">Бонусы</h1>
-  <a class="bonus-hero-card" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer" aria-label="Перейти в Telegram-канал RubUP к большому розыгрышу">
+  <a class="bonus-hero-card" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал RubUP">
     <div class="bonus-hero-copy">
-      <span class="bonus-eyebrow"><span class="bonus-live-dot"></span> БОЛЬШОЙ РОЗЫГРЫШ</span>
-      <h2>Залетай в наш Telegram!</h2>
-      <p>Сейчас в канале проходит огромный розыгрыш. Переходи, чтобы не пропустить шанс забрать призы.</p>
-      <span class="bonus-telegram-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.1L3 9.8 21 3Z"/><path d="m9.7 13.9 5.1-5.1"/></svg> Перейти в канал <span aria-hidden="true">↗</span></span>
+      <span class="bonus-eyebrow"><span class="bonus-live-dot"></span> RUBUP В TELEGRAM</span>
+      <h2>Розыгрыши и призы</h2>
+      <span class="bonus-telegram-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.1L3 9.8 21 3Z"/><path d="m9.7 13.9 5.1-5.1"/></svg> Открыть канал</span>
     </div>
-    <div class="bonus-hero-art"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="ru21-g" x2="1" y2="1"><stop stop-color="#29275e"/><stop offset="1" stop-color="#8054c4"/></linearGradient></defs><rect width="240" height="180" rx="22" fill="url(#ru21-g)"/><circle cx="190" cy="35" r="70" fill="#fff" opacity=".08"/><path d="M120 28c34 22 44 58 34 92l-34 34-34-34c-10-34 0-70 34-92z" fill="#e8f4ff" stroke="#91c8ff" stroke-width="7"/><circle cx="120" cy="86" r="15" fill="#6476ad"/><path d="m87 112-25 30 34-8m58-22 25 30-34-8" fill="#ffb05f"/><path d="m108 151 12 20 12-20" fill="#ff7c54"/></svg></div>
+    <div class="bonus-hero-art" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><linearGradient id="tgOrb" x1="20" y1="15" x2="140" y2="145"><stop stop-color="#55c8ff"/><stop offset="1" stop-color="#1474d4"/></linearGradient></defs><circle cx="80" cy="80" r="68" fill="url(#tgOrb)"/><circle cx="80" cy="80" r="58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/><path d="m35 77 84-32c5-2 9 1 7 8l-14 66c-1 5-5 7-9 4L82 105 67 119c-3 3-6 2-7-2l3-23 45-41-56 34-18-6c-5-2-5-5 1-7Z" fill="#fff"/><path d="m63 94 45-41-33 49" fill="#c7eaff"/></svg></div>
     <span class="bonus-hero-glow" aria-hidden="true"></span>
   </a>
   <button class="friends-card" id="friendsToggle" type="button" aria-expanded="false" aria-controls="friendsPanel">
     <span class="friends-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-    <span class="friends-copy"><strong>Приглашённые друзья</strong><small>Приглашай друзей и следи за списком</small></span>
+    <span class="friends-copy"><strong>Приглашённые друзья</strong><small>Ваш список приглашений</small></span>
     <svg class="friends-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
   </button>
   <div class="friends-panel" id="friendsPanel" hidden>
     <div class="friends-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M17 8h5m-2.5-2.5v5"/></svg></div>
     <strong>Пока нет приглашённых друзей</strong>
-    <p>Вы пока ещё не пригласили ни одного друга. Поделись приложением с друзьями — и они появятся здесь.</p>
     <button class="friends-close" id="friendsClose" type="button">Закрыть</button>
   </div>
-  <div class="bonus-section-heading"><h2>Другие розыгрыши</h2><span>RubUP</span></div>
-  <div class="bonus-giveaway-list">
-    <a class="bonus-giveaway-card giveaway-money" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer">
-      <span class="giveaway-art"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="ru25-g" x2="1" y2="1"><stop stop-color="#29275e"/><stop offset="1" stop-color="#8054c4"/></linearGradient></defs><rect width="240" height="180" rx="22" fill="url(#ru25-g)"/><circle cx="190" cy="35" r="70" fill="#fff" opacity=".08"/><path d="M120 28c34 22 44 58 34 92l-34 34-34-34c-10-34 0-70 34-92z" fill="#e8f4ff" stroke="#91c8ff" stroke-width="7"/><circle cx="120" cy="86" r="15" fill="#6476ad"/><path d="m87 112-25 30 34-8m58-22 25 30-34-8" fill="#ffb05f"/><path d="m108 151 12 20 12-20" fill="#ff7c54"/></svg></span><span class="giveaway-copy"><strong>Розыгрыши призов</strong><small>Все подробности — в нашем канале</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    </a>
-    <a class="bonus-giveaway-card giveaway-love" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer">
-      <span class="giveaway-art"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="ru27-g" x2="1" y2="1"><stop stop-color="#29275e"/><stop offset="1" stop-color="#8054c4"/></linearGradient></defs><rect width="240" height="180" rx="22" fill="url(#ru27-g)"/><circle cx="190" cy="35" r="70" fill="#fff" opacity=".08"/><path d="M120 28c34 22 44 58 34 92l-34 34-34-34c-10-34 0-70 34-92z" fill="#e8f4ff" stroke="#91c8ff" stroke-width="7"/><circle cx="120" cy="86" r="15" fill="#6476ad"/><path d="m87 112-25 30 34-8m58-22 25 30-34-8" fill="#ffb05f"/><path d="m108 151 12 20 12-20" fill="#ff7c54"/></svg></span><span class="giveaway-copy"><strong>Подарки подписчикам</strong><small>Следи за новостями и условиями</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    </a>
-    <a class="bonus-giveaway-card giveaway-dog" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer">
-      <span class="giveaway-art"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><defs><linearGradient id="ru29-g" x2="1" y2="1"><stop stop-color="#29275e"/><stop offset="1" stop-color="#8054c4"/></linearGradient></defs><rect width="240" height="180" rx="22" fill="url(#ru29-g)"/><circle cx="190" cy="35" r="70" fill="#fff" opacity=".08"/><path d="M120 28c34 22 44 58 34 92l-34 34-34-34c-10-34 0-70 34-92z" fill="#e8f4ff" stroke="#91c8ff" stroke-width="7"/><circle cx="120" cy="86" r="15" fill="#6476ad"/><path d="m87 112-25 30 34-8m58-22 25 30-34-8" fill="#ffb05f"/><path d="m108 151 12 20 12-20" fill="#ff7c54"/></svg></span><span c
-lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не пропускай свежие анонсы</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    </a>
-  </div>
+  <div class="bonus-section-heading"><h2>Все розыгрыши</h2></div>
+  <a class="bonus-giveaway-card" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer">
+    <span class="giveaway-art giveaway-gift" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M9 25h46v31H9z" fill="#ffc65d"/><path d="M6 17h52v12H6z" fill="#ffdf91"/><path d="M29 17h7v39h-7z" fill="#fff2c6"/><path d="M32 17C12 18 13 3 22 5c6 1 10 7 10 12Zm0 0c20 1 19-14 10-12-6 1-10 7-10 12Z" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round"/></svg></span>
+    <span class="giveaway-copy"><strong>Розыгрыши RubUP</strong><small>Анонсы и условия участия — в Telegram</small></span>
+  </a>
 </section>
 <section id="casesScreen" class="cases-screen" aria-label="Коллекция кейсов" hidden><header class="cases-header"><div class="cases-heading-copy"><h1>Кейсы</h1></div></header><section class="case-group free-cases" aria-label="Бесплатные 24ч"><div class="case-section-heading"><div><h2>Бесплатные 24ч</h2></div><span class="case-section-count">2 кейса</span></div><div class="cases-grid"><button class="case-card" type="button" aria-label="Кейс Ежедневный подарок"><span class="case-art art-free"><img src="/static/images/casefree.png" alt="Ежедневный подарок" loading="lazy"></span><span class="case-card-footer"><span class="case-card-name">Ежедневный подарок</span><span class="case-price" aria-label="Бесплатно"><span class="case-price-free">Бесплатно</span></span></span></button><button class="case-card" type="button" aria-label="Кейс NFT подарок — 15 звёзд"><span class="case-art art-daily"><img src="/static/images/casefreenft.png" alt="NFT подарок" loading="lazy"></span><span class="case-card-footer"><span class="case-card-name">NFT подарок</span><span class="case-price" aria-label="15 звёзд"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="starGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="starFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="starSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#starFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg><span>15</span></span></span></button></div></section><section class="case-group case-group-santa" aria-label="Подарки Санты">
   <div class="case-section-heading"><div><h2><svg class="santa-gift-icon" viewBox="0 0 32 32" role="img" aria-label="Подарок Санты"><defs><linearGradient id="santaGiftBlue" x1="4" y1="3" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#e4f8ff"/><stop offset=".48" stop-color="#75caff"/><stop offset="1" stop-color="#2684ed"/></linearGradient><linearGradient id="santaGiftRibbon" x1="10" y1="7" x2="23" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8eaff"/></linearGradient></defs><path d="M5 13h22v15H5z" fill="url(#santaGiftBlue)" stroke="#d8f4ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.5 10h25v6h-25z" fill="url(#santaGiftRibbon)" stroke="#e9faff" stroke-width="1.2"/><path d="M16 10v18M16 10C7 10 7 3.5 11 3.5c3 0 5 4 5 6.5Zm0 0c9 0 9-6.5 5-6.5-3 0-5 4-5 6.5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 19h3m10 0h3" stroke="#eafaff" stroke-width="1.3" stroke-linecap="round"/></svg> Подарки Санты</h2></div><span class="case-section-count">7 кейсов</span></div>
@@ -3576,6 +3554,55 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
 .roulette-pointer-top{top:0!important;z-index:8!important}
 .roulette-pointer-bottom{top:auto!important;bottom:0!important;z-index:8!important}
 @media(max-width:430px){.roulette-shell{gap:3px!important;padding:27px 0!important}.roulette-shell>.roulette-window,.roulette-shell>.roulette-extra-window{flex-basis:108px!important;height:108px!important;min-height:108px!important}}
+
+/* Earn and bonuses refresh */
+.earn-screen,.bonuses-screen{animation:tabContentIn .32s cubic-bezier(.2,.75,.25,1) both}
+@keyframes tabContentIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.earn-task-list{gap:12px}
+.earn-task-card{min-height:82px;padding:13px 15px;gap:12px;border-radius:19px;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.earn-task-card:active{transform:scale(.985)}
+.earn-task-card.tiktok{background:linear-gradient(110deg,#142c36,#172337 58%,#302033);border-color:#45d8d044}
+.earn-task-card.comments{background:linear-gradient(110deg,#192c49,#172337 65%,#263052);border-color:#65aaff35}
+.earn-task-card.videos{background:linear-gradient(110deg,#302443,#1b2038 65%,#39263c);border-color:#c18aff35}
+.earn-icon-tile{display:grid;place-items:center;width:49px;height:49px;flex:0 0 49px;border:1px solid #ffffff20;border-radius:15px;background:#ffffff0b;color:#9dcaff}
+.tiktok-mark{background:#05070c;border-color:#ffffff20}
+.earn-task-icon{width:30px;height:30px;flex:0 0 30px;margin:0;filter:none}
+.earn-task-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.earn-task-name{font-size:15px;line-height:1.15}
+.earn-task-copy small{color:#91a7c2;font-size:10px;font-weight:600}
+.earn-task-status{padding:6px 9px;border:1px solid #ffffff16;border-radius:999px;background:#ffffff0a;color:#aabbd0;font-size:9px;font-weight:800;letter-spacing:.25px}
+.earn-payout-row{gap:0;overflow:hidden;border:1px solid #ffffff1b;border-radius:17px;background:linear-gradient(110deg,#ffffff10,#ffffff05)}
+.earn-payout-label,.earn-payout-value{min-height:62px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.earn-payout-label{justify-content:flex-start;padding-left:16px;color:#c5d5e9;font-size:13px}
+.earn-payout-label svg{width:17px;height:17px;color:#ffd66b}
+.earn-payout-value{justify-content:flex-end;padding-right:17px;font-size:22px}
+.earn-payout-value small{font-size:13px}
+.bonuses-screen{padding-top:8px}
+.bonuses-heading{margin-bottom:14px}
+.bonus-hero-card{min-height:190px;padding:18px 17px;border-radius:23px;background:radial-gradient(ellipse at 86% 30%,#238bdb40,transparent 48%),linear-gradient(135deg,#102d4b,#10213b 56%,#18264c);transition:transform .22s ease,border-color .22s ease}
+.bonus-hero-card:active,.bonus-giveaway-card:active{transform:scale(.985)}
+.bonus-hero-copy{max-width:68%;gap:13px}
+.bonus-hero-copy h2{font-size:24px;max-width:190px}
+.bonus-telegram-cta{margin-top:5px}
+.bonus-telegram-cta>span{display:none}
+.bonus-hero-art{right:1px;bottom:2px;width:43%;height:96%}
+.bonus-hero-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 20px #0005)}
+.friends-card{margin-top:12px;transition:transform .2s ease,border-color .2s ease}
+.friends-card:active{transform:scale(.99)}
+.friends-copy small{font-size:10px}
+.friends-chevron{transition:transform .2s ease}
+.friends-card[aria-expanded="true"] .friends-chevron{transform:rotate(90deg)}
+.friends-panel{animation:friendsPanelIn .22s ease-out}
+.friends-panel p{display:none}
+.bonus-section-heading{margin-top:21px}
+.bonus-section-heading>span{display:none}
+.bonus-giveaway-card{min-height:82px;padding:10px 12px;border-radius:17px}
+.giveaway-gift{background:radial-gradient(circle at 30% 20%,#ffc85c55,transparent 65%),linear-gradient(145deg,#49351f,#20233c)}
+.giveaway-gift svg{width:48px;height:48px;filter:drop-shadow(0 4px 8px #0005)}
+.bonus-giveaway-card>svg{display:none}
+@media(max-width:370px){.bonus-hero-copy h2{font-size:21px}.bonus-hero-art{right:-5px;width:44%}.earn-task-card{min-height:75px}}
+@media(prefers-reduced-motion:reduce){.earn-screen,.bonuses-screen,.earn-task-card,.bonus-hero-card,.bonus-giveaway-card,.friends-card,.friends-panel{animation:none!important;transition:none!important}}
+
 </style>
 <script>
 /* Independent navigation safety net: keeps the bottom tabs usable even if a game module fails. */
