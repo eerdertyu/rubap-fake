@@ -1828,6 +1828,10 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .case-primary-actions,.case-controls-row{position:relative!important;z-index:2!important}
 @media(max-width:430px){.roulette-shell{min-height:108px!important}.roulette-shell>.roulette-window,.roulette-shell>.roulette-extra-window{flex-basis:108px!important}}
 
+
+/* Compact Live cards in case detail and eagerly load visible gift art. */
+.case-live-in-detail .gift-live-item{height:65px!important;min-height:65px!important;max-height:65px!important}
+.case-live-in-detail .gifts-live-track{height:69px!important}
 </style>
 </head>
 <body>
@@ -2435,7 +2439,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const liveNames=["Алексей","Абдула","G@⁠RM","just do it","Quesq","Пер","Владимир","Dezix","Twice","бледныйпалач #WEB3SWAG","qllonyux","Ddd","trapx","𝐅𝐚𝐜𝟑𝐥","Launside","rodya","Black","Davl#Pravitel@⁠Brainrot_B","Богдан","𐌔𐌕","𝐴𝑟𝑠𝑒𝑛","Egor","Коля","креч","В ПАЛИЦИИ","A","🫡","Nikitаta","haritonn","︎","Максим","𝗦𝗻𝗼𝗼𝗽𝘆#𝗪𝗽𝗼𝘁𝗼𝗸𝗲","hydraruzxpnew4af.onion","AFKa","TT:Pedique💪","愛| IvanChan","Крепостной","qwnlzcx…","lxguna","𝙛𝙖𝙣𝙩𝙤𝙢","@⁠rurxc"];
     const liveAvatarMap={"Алексей":"/static/images/IMG_20261206_035043_939.jpg","Абдула":"/static/images/IMG_20261206_035045_977.jpg","G@⁠RM":"/static/images/IMG_20261206_035048_804.jpg","just do it":"/static/images/IMG_20261206_035049_725.jpg","Quesq":"/static/images/IMG_20261206_035052_049.jpg","Пер":"/static/images/IMG_20261206_035057_841.jpg","Владимир":"/static/images/IMG_20261206_035101_239.jpg","Dezix":"/static/images/IMG_20261206_035105_486.jpg","Twice":"/static/images/IMG_20261206_035115_072.jpg","бледныйпалач #WEB3SWAG":"/static/images/IMG_20261206_035123_637.jpg","qllonyux":"/static/images/IMG_20261206_035137_248.jpg","Ddd":"/static/images/IMG_20261206_035148_092.jpg","trapx":"/static/images/IMG_20261206_035153_204.jpg","𝐅𝐚𝐜𝟑𝐥":"/static/images/IMG_20261206_035156_625.jpg","Launside":"/static/images/IMG_20261206_035201_657.jpg","rodya":"/static/images/IMG_20261206_035207_854.jpg","Black":"/static/images/IMG_20261206_035216_052.jpg","Davl#Pravitel@⁠Brainrot_B":"/static/images/IMG_20261206_035220_329.jpg","Богдан":"/static/images/IMG_20261206_035223_877.jpg","𐌔𐌕":"/static/images/IMG_20261206_035229_180.jpg","𝐴𝑟𝑠𝑒𝑛":"/static/images/IMG_20261206_035236_020.jpg","Egor":"/static/images/IMG_20261206_035239_877.jpg","Коля":"/static/images/IMG_20261206_035242_481.jpg","креч":"/static/images/IMG_20261206_035247_924.jpg","В ПАЛИЦИИ":"/static/images/IMG_20261206_035258_267.jpg","A":"/static/images/IMG_20261206_035300_765.jpg","🫡":"/static/images/IMG_20261206_035302_240.jpg","Nikitаta":"/static/images/IMG_20261206_035304_622.jpg","haritonn":"/static/images/IMG_20261206_035305_552.jpg","︎":"/static/images/IMG_20261206_035309_749.jpg","Максим":"/static/images/IMG_20261206_035320_686.jpg","𝗦𝗻𝗼𝗼𝗽𝘆#𝗪𝗽𝗼𝘁𝗼𝗸𝗲":"/static/images/IMG_20261206_035322_263.jpg","hydraruzxpnew4af.onion":"/static/images/IMG_20261206_035324_990.jpg","AFKa":"/static/images/IMG_20261206_035333_327.jpg"};
     const livePrices=['23,4','19,45','20,12','3,16','8,75','12,9','5,42','31,6','2,85','16,4'];
-    function addLiveGift(shouldAnimate,savedData){
+    function addLiveGift(shouldAnimate,savedData,prizeOverride){
       const livePrizePool=[
         {name:'3 звезды',value:3,icon:'star',weight:18},
         {name:'5 звёзд',value:5,icon:'stars',weight:16},
@@ -2467,20 +2471,22 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       let roll=Math.random()*totalWeight;
       let prize=livePrizePool[livePrizePool.length-1];
       for(const candidate of livePrizePool){roll-=candidate.weight;if(roll<=0){prize=candidate;break;}}
-      if(savedData&&savedData.prize&&typeof savedData.prize.name==='string'){
+      if(prizeOverride&&typeof prizeOverride.name==='string'){prize={name:prizeOverride.name,value:Number(prizeOverride.value)||0,icon:prizeOverride.icon||'',kind:prizeOverride.kind||'gift'};}
+      else if(savedData&&savedData.prize&&typeof savedData.prize.name==='string'){
         const restored=livePrizePool.find(function(p){return p.name===savedData.prize.name&&p.value===Number(savedData.prize.value)&&p.icon===savedData.prize.icon;});
-        if(restored)prize=restored;
+        prize=restored||{name:savedData.prize.name,value:Number(savedData.prize.value)||0,icon:savedData.prize.icon||'',kind:savedData.prize.kind||'gift'};
       }
       const item=document.createElement('span');
       item.className='gift-live-item';
-      item.dataset.prizeName=prize.name;item.dataset.prizeValue=String(prize.value);item.dataset.prizeIcon=prize.icon;
+      item.dataset.prizeName=prize.name;item.dataset.prizeValue=String(prize.value);item.dataset.prizeIcon=prize.icon;item.dataset.prizeKind=prize.kind||'gift';
       const giftColor=savedData&&giftColors.includes(savedData.tone)?savedData.tone:giftColors[giftSequence%giftColors.length];
       item.style.background=giftBackgrounds[giftColor]||giftBackgrounds.violet;
       item.dataset.tone=giftColor;
-      const name=savedData&&typeof savedData.username==='string'?savedData.username:liveNames[Math.floor(Math.random()*liveNames.length)];
+      const name=prizeOverride&&typeof prizeOverride.username==='string'?prizeOverride.username:(savedData&&typeof savedData.username==='string'?savedData.username:liveNames[Math.floor(Math.random()*liveNames.length)]);
       const art=document.createElement('span');art.className='gift-live-art';art.setAttribute('aria-hidden','true');
       if(prize.icon==='star'||prize.icon==='stars'){art.innerHTML=caseStarSvg();}
-      else if(liveImages[prize.icon]){const image=document.createElement('img');image.src=liveImages[prize.icon];image.alt='';image.loading='lazy';image.decoding='async';art.append(image);}
+      else if(liveImages[prize.icon]){const image=document.createElement('img');image.src=liveImages[prize.icon];image.alt='';image.loading='eager';image.decoding='async';image.fetchPriority='high';art.append(image);}
+      else if(prize.icon){art.innerHTML=giftArt(prize.icon,prize.name,prize.kind||'gift');const image=art.querySelector('img');if(image){image.loading='eager';image.decoding='async';image.fetchPriority='high';}}
       const copy=document.createElement('span');copy.className='gift-live-copy';
       const userline=document.createElement('span');userline.className='gift-live-userline';
       const avatarSrc=liveAvatarMap[name];
@@ -2506,7 +2512,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
           const price=card.querySelector('.gift-live-price span');
           const giftName=card.querySelector('.gift-live-giftname');
           const username=card.querySelector('.gift-live-username');
-          return {username:username?.textContent||'',tone:card.dataset.tone||'violet',prize:{name:card.dataset.prizeName||giftName?.textContent||'',value:Number(card.dataset.prizeValue||price?.textContent||0),icon:card.dataset.prizeIcon||''}};
+          return {username:username?.textContent||'',tone:card.dataset.tone||'violet',prize:{name:card.dataset.prizeName||giftName?.textContent||'',value:Number(card.dataset.prizeValue||price?.textContent||0),icon:card.dataset.prizeIcon||'',kind:card.dataset.prizeKind||'gift'}};
         }).filter(function(entry){return entry.prize;});
         localStorage.setItem(liveHistoryKey,JSON.stringify(history));
       }catch(error){}
@@ -2804,7 +2810,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
     const prizes=prizeObjects(config),winners=Array.from({length:quantity},function(){return choosePrize(prizes);}),winner=winners[0];
     batchWinners=winners;caseSpinning=true;caseSkipping=false;caseDetail.classList.add('is-spinning');openCaseButton.disabled=true;openCaseButton.classList.add('is-opening');openCaseButton.querySelector('span').textContent='Скипнуть';openCaseCost.hidden=true;rouletteResult.textContent='';caseOpeningNote.textContent='';playCaseSound('spin');stopRouletteSound();lastSoundCardIndex=-1;rouletteSoundFrame=requestAnimationFrame(trackRouletteCardSounds);
     if(rouletteHasRun||rouletteTracks.length!==quantity)renderRoulette(prizes);rouletteTracks.forEach(function(track,lane){const laneWinner=winners[lane],replacement=makeRouletteItem(laneWinner),chosen=track.children[34];if(chosen)track.replaceChild(replacement,chosen);if(lane===0)rouletteSequence[34]=laneWinner;track.style.transition='none';track._rouletteTranslateX=0;track.style.transform='translate3d(0,0,0)';centerRouletteItem(7,0,track,rouletteWindows[lane]);});rouletteHasRun=true;requestAnimationFrame(function(){rouletteTracks.forEach(function(track,lane){centerRouletteItem(34,caseFastOpen?3200:15000,track,rouletteWindows[lane]);});});
-    function finishSpin(skipped){if(!caseSpinning||caseSkipping)return;if(spinTimeout){clearTimeout(spinTimeout);spinTimeout=null;}if(skipped){caseSkipping=true;openCaseButton.disabled=true;openCaseButton.querySelector('span').textContent='Открываем…';rouletteTracks.forEach(function(track,lane){centerRouletteItem(34,1100,track,rouletteWindows[lane]);});skipTimeout=setTimeout(function(){skipTimeout=null;finalizeSpin();},1100);return;}finalizeSpin();function finalizeSpin(){if(!caseSpinning)return;caseSkipping=false;finishCurrentSpin=null;stopRouletteSound();caseSpinning=false;caseDetail.classList.remove('is-spinning');openCaseButton.classList.remove('is-opening');openCaseButton.disabled=false;const totalWin=winners.reduce(function(sum,p){return sum+p.value;},0);starsBalance+=totalWin;updateStarsBalance();currentWinner=winner;playCaseSound('win');if(config.freeDaily){openCaseButton.disabled=true;openCaseButton.querySelector('span').textContent='Следующий подарок через';openCaseCost.hidden=true;updateDailyGiftTimer();}else{openCaseButton.dataset.reroll='true';openCaseButton.querySelector('span').textContent='Открыть ещё';openCaseCost.hidden=false;openCaseCost.innerHTML=caseStarSvg()+' '+config.cost*quantity;}updateDailyGiftTimer();}}finishCurrentSpin=function(){finishSpin(true);};spinTimeout=setTimeout(function(){spinTimeout=null;finishSpin(false);},caseFastOpen?3300:15000);
+    function finishSpin(skipped){if(!caseSpinning||caseSkipping)return;if(spinTimeout){clearTimeout(spinTimeout);spinTimeout=null;}if(skipped){caseSkipping=true;openCaseButton.disabled=true;openCaseButton.querySelector('span').textContent='Открываем…';rouletteTracks.forEach(function(track,lane){centerRouletteItem(34,1100,track,rouletteWindows[lane]);});skipTimeout=setTimeout(function(){skipTimeout=null;finalizeSpin();},1100);return;}finalizeSpin();function finalizeSpin(){if(!caseSpinning)return;caseSkipping=false;finishCurrentSpin=null;stopRouletteSound();caseSpinning=false;caseDetail.classList.remove('is-spinning');openCaseButton.classList.remove('is-opening');openCaseButton.disabled=false;const totalWin=winners.reduce(function(sum,p){return sum+p.value;},0);starsBalance+=totalWin;updateStarsBalance();currentWinner=winner;const bestLivePrize=winners.reduce(function(best,p){return !best||Number(p.value)>Number(best.value)?p:best;},null);if(bestLivePrize){const tgUser=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe&&window.Telegram.WebApp.initDataUnsafe.user;const liveUsername=tgUser?(tgUser.username?'@'+tgUser.username:[tgUser.first_name,tgUser.last_name].filter(Boolean).join(' ').trim()):'';addLiveGift(true,null,{name:bestLivePrize.name,value:bestLivePrize.value,icon:bestLivePrize.icon,kind:bestLivePrize.kind||'gift',username:liveUsername||document.getElementById('headerName')?.textContent||'Пользователь'});}playCaseSound('win');if(config.freeDaily){openCaseButton.disabled=true;openCaseButton.querySelector('span').textContent='Следующий подарок через';openCaseCost.hidden=true;updateDailyGiftTimer();}else{openCaseButton.dataset.reroll='true';openCaseButton.querySelector('span').textContent='Открыть ещё';openCaseCost.hidden=false;openCaseCost.innerHTML=caseStarSvg()+' '+config.cost*quantity;}updateDailyGiftTimer();}}finishCurrentSpin=function(){finishSpin(true);};spinTimeout=setTimeout(function(){spinTimeout=null;finishSpin(false);},caseFastOpen?3300:15000);
   });
 
   const friendsToggle=document.getElementById('friendsToggle');
