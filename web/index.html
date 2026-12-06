@@ -3207,7 +3207,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       payoutLabel.textContent=money(stake*mult)+' ⭐';
       chanceLabel.textContent=chance+'%';
       balanceLabel.textContent=money(bridge.getBalance());
-      customChance.value=String(chance);
+      customChance.value=String(chance);const slider=document.getElementById('upgraderChanceSlider');if(slider)slider.value=String(chance);
       chanceButtons.forEach(function(b){b.classList.toggle('active',Number(b.dataset.chance)===chance);});
       halfButton.disabled=locked;doubleButton.disabled=locked;maxButton.disabled=locked;customChance.disabled=locked;stakeInput.disabled=locked;
       playButton.disabled=locked||stake<1||stake>bridge.getBalance();
@@ -3242,7 +3242,10 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
       if(!Number.isFinite(n)||n<1||n>100){resultLabel.className='upgrader-result loss';resultLabel.textContent='Укажи шанс от 1 до 100%';return;}
       chance=Math.round(n);refresh();resultLabel.className='upgrader-result';resultLabel.textContent='Шанс установлен: '+chance+'%';
     }
-    const chanceSlider=document.getElementById('upgraderChanceSlider');
+    const starToggle=document.getElementById('upgraderStarToggle'),allButton=document.querySelector('.upgrader-all');
+    if(starToggle)starToggle.addEventListener('click',function(){starToggle.classList.toggle('active');resultLabel.textContent=starToggle.classList.contains('active')?'Режим множителя':'Режим звёзд';});
+    if(allButton)allButton.addEventListener('click',function(){document.querySelectorAll('[data-kind]').forEach(function(b){b.classList.toggle('active',b.dataset.kind==='gifts');});resultLabel.textContent='Показаны все доступные категории';});
+        const chanceSlider=document.getElementById('upgraderChanceSlider');
     if(chanceSlider){chanceSlider.addEventListener('input',function(){customChance.value=chanceSlider.value;customChance.dispatchEvent(new Event('input',{bubbles:true}));});}
     document.querySelectorAll('[data-ui-chance]').forEach(function(button){button.addEventListener('click',function(){if(locked)return;const value=Number(button.dataset.uiChance);chance=Math.max(1,Math.min(100,value));customChance.value=String(chance);refresh();document.querySelectorAll('[data-ui-chance]').forEach(function(b){b.classList.toggle('active',b===button);});resultLabel.className='upgrader-result';resultLabel.textContent='Шанс установлен: '+chance+'%';});});
     document.querySelectorAll('[data-kind]').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('[data-kind]').forEach(function(b){b.classList.toggle('active',b===button);});});});
