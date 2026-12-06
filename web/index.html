@@ -2486,6 +2486,7 @@ lass="giveaway-copy"><strong>Новые розыгрыши</strong><small>Не �
   };
   function giftArt(icon,name){
     const collectionName=String(name||'').replace(/^NFT\s*[·:]\s*/,'');
+    if(icon==='star'||icon==='stars')return caseStarSvg();
     const src=nftGiftImage[collectionName]||giftImage[icon];
     return src?'<img class="case-gift-image" src="'+src+'" alt="" loading="lazy" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(giftSvg[icon]||giftSvg.star)+'</svg>';
   }
