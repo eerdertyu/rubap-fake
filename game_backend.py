@@ -363,6 +363,107 @@ def crash_cashout():
                        balance_minor=wallet_balance(uid, game["currency_id"]), demo_only=True)
 
 
+@bp.post("/games/arcade/round")
+@authenticated
+def arcade_round():
+    """Server-authoritative play-money rounds for the arcade games."""
+    payload = request.get_json(silent=True) or {}
+    game = payload.get("game")
+    if game not in {"plinko", "slots", "aviator", "mansion", "blackjack"}:
+        return jsonify(ok=False, error="unknown_game"), 400
+    try:
+        bet = int(payload.get("bet_minor", 100))
+        if not 1 <= bet <= 10_000_000:
+            raise ValueError("invalid_bet")
+        uid = g.telegram_user_id
+        with db() as conn:
+            currency_id = int(conn.execute(
+                "SELECT currency_id FROM users WHERE telegram_id=?", (uid,)
+            ).fetchone()["currency_id"])
+        sid = create_session(uid, game, currency_id, bet, {"round": True})
+        result = {"game": game}
+        multiplier = 0.0
+        if game == "plinko":
+            outcomes = [(0.2, 20), (0.5, 15), (0.8, 15), (1.0, 20),
+                        (1.2, 12), (1.5, 8), (2.0, 6), (3.0, 3), (5.0, 1)]
+            pick = secrets.randbelow(sum(w for _, w in outcomes))
+            for value, weight in outcomes:
+                if pick < weight:
+                    multiplier = value
+                    break
+                pick -= weight
+            result.update(multiplier=multiplier, slot=int(multiplier * 10))
+        elif game == "slots":
+            symbols = ["🎩", "💎", "🐸", "🍀", "🍄", "🧸"]
+            weights = [24, 18, 18, 16, 14, 10]
+            rng = secrets.SystemRandom()
+            grid = [[rng.choices(symbols, weights=weights, k=1)[0] for _ in range(6)]
+                    for _ in range(5)]
+            wins = []
+            for row_index, row in enumerate(grid):
+                for start in range(4):
+                    count = 1
+                    while start + count < 6 and row[start + count] == row[start]:
+                        count += 1
+                    if count >= 3:
+                        wins.append({"row": row_index, "start": start, "count": count,
+                                     "symbol": row[start]})
+            multiplier = min(12.0, sum((w["count"] - 2) * 0.55 for w in wins))
+            result.update(grid=grid, wins=wins, multiplier=round(multiplier, 2))
+        elif game == "aviator":
+            roll = secrets.randbelow(10_000) + 1
+            flight_limit = max(1.0, min(12.0, math.floor((0.97 * 10_000 / roll) * 100) / 100))
+            try:
+                target = float(payload.get("target", 2.0))
+            except (TypeError, ValueError):
+                target = 2.0
+            target = max(1.01, min(10.0, target))
+            multiplier = target if flight_limit >= target else 0.0
+            result.update(target=target, flight_limit=flight_limit, multiplier=multiplier)
+        elif game == "mansion":
+            monster = secrets.randbelow(100) < 30
+            multiplier = 0.0 if monster else 1.35
+            result.update(monster=monster, room="Комната " + str(secrets.randbelow(9) + 1),
+                          multiplier=multiplier)
+        elif game == "blackjack":
+            deck = [rank for rank in range(2, 11) for _ in range(4)] + [10] * 16 + [11] * 4
+            secrets.SystemRandom().shuffle(deck)
+            player, dealer = [deck.pop(), deck.pop()], [deck.pop(), deck.pop()]
+            def hand_value(cards):
+                value, aces = sum(cards), cards.count(11)
+                while value > 21 and aces:
+                    value -= 10
+                    aces -= 1
+                return value
+            while hand_value(player) < 17 and deck:
+                player.append(deck.pop())
+            while hand_value(dealer) < 17 and deck:
+                dealer.append(deck.pop())
+            pv, dv = hand_value(player), hand_value(dealer)
+            pbj = len(player) == 2 and pv == 21
+            dbj = len(dealer) == 2 and dv == 21
+            if pv > 21:
+                multiplier = 0.0
+            elif pbj and not dbj:
+                multiplier = 2.5
+            elif dv > 21 or pv > dv:
+                multiplier = 2.0
+            elif pv == dv:
+                multiplier = 1.0
+            result.update(player=player, dealer=dealer, player_total=pv,
+                          dealer_total=dv, multiplier=multiplier)
+        payout = int(bet * multiplier)
+        if payout > 0:
+            credit(uid, currency_id, payout, "demo_win", sid)
+        finish_session(sid, "won" if payout > bet else ("cashed_out" if payout == bet else "lost"),
+                       result)
+        result.update(ok=True, session_id=sid, payout_minor=payout,
+                      balance_minor=wallet_balance(uid, currency_id), demo_only=True)
+        return jsonify(result)
+    except ValueError as exc:
+        return jsonify(ok=False, error=str(exc)), 400
+
+
 def register_game_backend(app):
     initialize_database()
     app.register_blueprint(bp)
