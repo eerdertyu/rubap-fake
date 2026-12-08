@@ -3101,8 +3101,8 @@ window.rubupTgsMarkup = function(file){
   function makeRouletteItem(p){const item=document.createElement('div');item.className='roulette-item is-distant';item.innerHTML='<div class="roulette-gift-art">'+giftArt(p.icon,p.name,p.kind)+'</div><div class="roulette-item-name"></div>';item.querySelector('.roulette-item-name').textContent=p.name;if(p.kind==='tgs')window.renderTgsAnimations(item);return item;}
   function renderRoulette(prizes){const shell=rouletteWindow.parentElement,quantity=Math.max(1,Math.min(5,caseQuantity||1)),bottomPointer=shell.querySelector('.roulette-pointer-bottom');shell.querySelectorAll('.roulette-extra-window').forEach(function(el){el.remove();});rouletteTracks=[rouletteTrack];rouletteWindows=[rouletteWindow];for(let lane=1;lane<quantity;lane++){const win=document.createElement('div');win.className='roulette-window roulette-extra-window';const track=document.createElement('div');track.className='roulette-track';win.append(track);shell.insertBefore(win,bottomPointer||null);rouletteTracks.push(track);rouletteWindows.push(win);}rouletteSequence=[];rouletteTracks.forEach(function(track,lane){const sequence=Array.from({length:42},function(){return prizes[Math.floor(Math.random()*prizes.length)];});if(lane===0)rouletteSequence=sequence;track.replaceChildren();sequence.forEach(function(p){track.append(makeRouletteItem(p));});track._rouletteTranslateX=0;track.style.transition='none';track.style.transform='translate3d(0,0,0)';centerRouletteItem(7,0,track,rouletteWindows[lane]);});rouletteHasRun=false;rouletteTranslateX=0;}
   function renderCaseDetail(){const config=caseConfigs[activeCase.name]||caseConfigs['Заражение'];const prizes=prizeObjects(config,activeCase.name);caseQuantity=1;caseDetailTitle.textContent=activeCase.name;const source=activeCase.button&&activeCase.button.querySelector('.case-art img');const hero=document.getElementById('caseHeroImage');hero.src=source?source.src:'';hero.alt=activeCase.name;document.querySelectorAll('[data-case-qty]').forEach(function(b){b.classList.toggle('active',b.dataset.caseQty==='1');b.disabled=!!config.freeDaily&&b.dataset.caseQty!=='1';});openCaseCost.innerHTML=config.cost===0?'БЕСПЛАТНО':caseStarSvg()+' '+config.cost;openCaseCost.hidden=false;openCaseButton.dataset.reroll='false';openCaseButton.querySelector('span').textContent='Открыть за';rouletteResult.textContent='';caseOpeningNote.textContent='';document.getElementById('caseResultActions').hidden=true;currentWinner=null;batchWinners=[];casePrizesGrid.replaceChildren();prizes.forEach(function(p){casePrizesGrid.append(renderPrizeCard(p));});casePrizeCount.textContent=prizes.length+' '+(prizes.length===1?'предмет':prizes.length<5?'предмета':'предметов');renderRoulette(prizes);openCaseButton.disabled=false;updateCaseCost();renderSimilarCases();renderCaseLive();updateDailyGiftTimer();}
-  function openCaseDetail(button){const name=button.querySelector('.case-card-name')?.textContent?.trim();if(!name)return;activeCase={name:name,button:button};caseListElements.forEach(function(el){el.hidden=true;});caseDetail.hidden=false;renderCaseDetail();window.scrollTo(0,0);try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){Telegram.WebApp.BackButton.show();}}catch(e){}try{history.pushState({rubupCaseDetail:true},'','#case-'+encodeURIComponent(name));}catch(e){}}
-  function closeCaseDetail(fromPop){if(!activeCase)return;activeCase=null;if(spinTimeout){clearTimeout(spinTimeout);spinTimeout=null;}if(skipTimeout){clearTimeout(skipTimeout);skipTimeout=null;}caseSkipping=false;finishCurrentSpin=null;stopRouletteSound();caseSpinning=false;caseDetail.classList.remove('is-spinning');document.getElementById('caseResultActions').hidden=true;if(caseLiveNode&&caseLivePlaceholder&&caseLivePlaceholder.parentNode){caseLivePlaceholder.parentNode.insertBefore(caseLiveNode,caseLivePlaceholder);caseLivePlaceholder.remove();}if(caseLiveNode)caseLiveNode.classList.remove('case-live-in-detail');caseLiveNode=null;caseLivePlaceholder=null;caseDetail.hidden=true;caseListElements.forEach(function(el){el.hidden=false;});window.scrollTo(0,0);try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){Telegram.WebApp.BackButton.hide();}}catch(e){}if(!fromPop&&history.state&&history.state.rubupCaseDetail){try{history.back();}catch(e){}}}
+  function openCaseDetail(button){const name=button.querySelector('.case-card-name')?.textContent?.trim();if(!name)return;activeCase={name:name,button:button};casesScreen.hidden=true;caseDetail.hidden=false;document.body.classList.add('case-detail-active');renderCaseDetail();window.scrollTo(0,0);try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){Telegram.WebApp.BackButton.show();}}catch(e){}try{history.pushState({rubupCaseDetail:true},'','#case-'+encodeURIComponent(name));}catch(e){}}
+  function closeCaseDetail(fromPop){if(!activeCase)return;activeCase=null;if(spinTimeout){clearTimeout(spinTimeout);spinTimeout=null;}if(skipTimeout){clearTimeout(skipTimeout);skipTimeout=null;}caseSkipping=false;finishCurrentSpin=null;stopRouletteSound();caseSpinning=false;caseDetail.classList.remove('is-spinning');document.getElementById('caseResultActions').hidden=true;if(caseLiveNode&&caseLivePlaceholder&&caseLivePlaceholder.parentNode){caseLivePlaceholder.parentNode.insertBefore(caseLiveNode,caseLivePlaceholder);caseLivePlaceholder.remove();}if(caseLiveNode)caseLiveNode.classList.remove('case-live-in-detail');caseLiveNode=null;caseLivePlaceholder=null;caseDetail.hidden=true;casesScreen.hidden=false;document.body.classList.remove('case-detail-active');window.scrollTo(0,0);try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){Telegram.WebApp.BackButton.hide();}}catch(e){}if(!fromPop&&history.state&&history.state.rubupCaseDetail){try{history.back();}catch(e){}}}
   document.getElementById('caseCancelButton').addEventListener('click',function(){playCaseSound('click');closeCaseDetail(false);});
   document.getElementById('caseClaimButton').addEventListener('click',function(){playCaseSound('click');if(batchWinners.length){try{const key='rubup_case_inventory_v1',items=JSON.parse(localStorage.getItem(key)||'[]');batchWinners.forEach(function(p){items.unshift({name:p.name,value:p.value,kind:p.kind||'gift',date:Date.now()});});localStorage.setItem(key,JSON.stringify(items.slice(0,200)));}catch(e){}batchWinners=[];currentWinner=null;}closeCaseDetail(false);});
   document.querySelectorAll('.case-card').forEach(function(button){button.addEventListener('click',function(){playCaseSound('click');openCaseDetail(button);});});
@@ -3113,20 +3113,8 @@ window.rubupTgsMarkup = function(file){
   function renderSimilarCases(){
     const grid=document.getElementById('caseSimilarGrid');
     const section=grid&&grid.closest('.case-similar-section');
-    if(!grid)return;
-    grid.replaceChildren();
-    if(section)section.hidden=false;
-    const candidates=Array.from(casesScreen.querySelectorAll('.case-group .case-card')).filter(function(card){return card!==activeCase.button;});
-    candidates.slice(0,4).forEach(function(card){
-      const clone=card.cloneNode(true);
-      clone.addEventListener('click',function(){
-        playCaseSound('click');
-        activeCase={name:card.querySelector('.case-card-name')?.textContent?.trim(),button:card};
-        renderCaseDetail();
-        window.scrollTo(0,0);
-      });
-      grid.append(clone);
-    });
+    if(grid)grid.replaceChildren();
+    if(section)section.hidden=true;
   }
   function renderCaseLive(){const existing=caseLiveNode||document.querySelector('.gifts-live');if(!existing)return;if(!caseLivePlaceholder&&existing.parentNode){caseLiveNode=existing;caseLivePlaceholder=document.createComment('live-home-position');existing.parentNode.insertBefore(caseLivePlaceholder,existing);}existing.classList.add('case-live-in-detail');if(existing.parentNode!==caseDetail)caseDetail.insertBefore(existing,caseDetail.firstChild);}
   function caseToast(message){let toast=document.querySelector('.case-battle-toast');if(!toast){toast=document.createElement('div');toast.className='case-battle-toast';document.body.append(toast);}toast.textContent=message;clearTimeout(toast._timer);toast._timer=setTimeout(function(){toast.remove();},2300);}
@@ -3871,6 +3859,15 @@ window.rubupTgsMarkup = function(file){
 #casesScreen .case-group .cases-grid{display:grid!important;visibility:visible!important;opacity:1!important}
 #casesScreen .case-section-heading{display:flex!important;visibility:visible!important;opacity:1!important}
 #casesScreen .case-group-new-starter,#casesScreen .case-group-new-dark,#casesScreen .case-group-new-treasures,#casesScreen .case-group-new-anomaly{padding-top:2px}
+
+/* Each selected case is its own screen, never appended below the catalog. */
+body.case-detail-active{overflow-x:hidden}
+body.case-detail-active #casesScreen{display:none!important}
+body.case-detail-active #caseDetailScreen{display:block!important;position:relative;width:100%;min-height:calc(100vh - 24px);margin:0 auto;padding:10px 0 32px;box-sizing:border-box;z-index:2}
+#caseDetailScreen[hidden]{display:none!important}
+#caseDetailScreen .case-detail-topline{display:flex!important}
+#caseDetailScreen .case-back-button{display:inline-flex!important}
+#caseDetailScreen .case-similar-section{display:none!important}
 </style>
 <script>
 /* Independent navigation safety net: keeps the bottom tabs usable even if a game module fails. */
