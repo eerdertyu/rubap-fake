@@ -19,5 +19,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Compile Python files
         run: python -m compileall -q bot.py game_backend.py
+      - name: Check game JavaScript syntax
+        run: node --check web/static/games.js
       - name: Run startup smoke tests
         run: python -m unittest discover -s tests -v
