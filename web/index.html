@@ -2996,6 +2996,7 @@ window.rubupTgsMarkup = function(file){
     const prizes=config.prizes.map(function(p){return {name:p[0],value:p[1],tier:p[2],icon:p[3],weight:p[4],rarity:p[2]==='legendary'?'Легендарный':p[2]==='epic'?'Эпический':p[2]==='rare'?'Редкий':'Обычный',kind:'gift'};});
     const extraStarPrizes=[['10 звёзд',10,'common','star',14],['15 звёзд',15,'common','star',10]];
     extraStarPrizes.forEach(function(extra){if(!prizes.some(function(p){return p.name===extra[0];})){prizes.push({name:extra[0],value:extra[1],tier:extra[2],icon:extra[3],weight:extra[4],rarity:'Обычный',kind:'gift'});}});
+    const caseNames=Object.keys(caseConfigs),idx=Math.max(0,caseNames.indexOf(caseName||activeCase&&activeCase.name));
     const nftItems=caseNftCatalog[caseName||activeCase&&activeCase.name]||[];
     nftItems.forEach(function(n){
       const tier=n[1]>=5000?'legendary':n[1]>=1500?'epic':n[1]>=500?'rare':'common';
