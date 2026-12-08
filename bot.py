@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl
 from threading import Thread
 
 from flask import Flask, jsonify, request, send_from_directory
+from game_backend import register_game_backend
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import Application, CommandHandler, ContextTypes
 
@@ -71,7 +72,7 @@ def auth():
 
 @server.get("/api/health")
 def health():
-    return jsonify({"ok": True, "app": "RubUP Mini App"})
+    return jsonify({"ok": True, "app": "RubUpCs Mini App", "economy": "demo_only"})
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -95,7 +96,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 def run_web():
     port = int(os.getenv("PORT", "8080"))
     log.info("Starting Mini App web server on port %s", port)
-    server.run(host="0.0.0.0", port=port, threaded=True, use_reloader=False)
+    socketio.run(server, host="0.0.0.0", port=port, use_reloader=False, allow_unsafe_werkzeug=True)
 
 
 def main():
@@ -106,7 +107,7 @@ def main():
     Thread(target=run_web, daemon=True).start()
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
-    log.info("RubUP bot and Mini App web server starting")
+    log.info("RubUpCs bot and Mini App web server starting")
     app.run_polling()
 
 
