@@ -16,7 +16,9 @@ class StartupSmokeTests(unittest.TestCase):
     def test_homepage_serves_mini_app(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"RubUpCs", response.data)
+        self.assertIn(b"RubUP", response.data)
+        self.assertIn(b"/static/games.js", response.data)
+        self.assertIn(b"/static/games.css", response.data)
 
     def test_health_checks_database_migration(self):
         response = self.client.get("/api/health")
