@@ -117,16 +117,31 @@ def run_web():
     socketio.run(server, host="0.0.0.0", port=port, use_reloader=False, allow_unsafe_werkzeug=True)
 
 
-def main():
-    token = os.getenv("BOT_TOKEN")
+def run_bot():
+    token = os.getenv("BOT_TOKEN", "").strip()
     if not token:
-        raise RuntimeError("Не задана переменная окружения BOT_TOKEN в Railway Variables")
+        log.error("BOT_TOKEN is missing; Telegram bot polling is disabled, Mini App will still run")
+        return
 
-    Thread(target=run_web, daemon=True).start()
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
-    log.info("RubUpCs bot and Mini App web server starting")
-    app.run_polling()
+    log.info("RubUpCs Telegram bot polling started")
+    try:
+        # No signal handlers in this worker thread; the HTTP server owns the main thread.
+        app.run_polling(stop_signals=None)
+    except Exception:
+        log.exception("Telegram bot polling stopped; Mini App HTTP server remains available")
+
+
+def main():
+    token = os.getenv("BOT_TOKEN", "").strip()
+    if token:
+        Thread(target=run_bot, name="telegram-bot", daemon=True).start()
+    else:
+        log.error("BOT_TOKEN is missing; starting Mini App without Telegram bot polling")
+
+    log.info("RubUpCs Mini App web server starting")
+    run_web()
 
 
 if __name__ == "__main__":
