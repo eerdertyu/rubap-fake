@@ -71,10 +71,11 @@ def ensure_user(user):
                VALUES(?,?,?,?)""",
             (uid, user.get("first_name", ""), user.get("username", ""), user.get("photo_url", "")),
         )
-        conn.execute(
-            "INSERT OR IGNORE INTO wallets(user_id,currency_id,balance_minor) VALUES(?,?,?)",
-            (uid, 1, STARTING_DEMO_BALANCE),
-        )
+        for currency in conn.execute("SELECT id FROM currencies").fetchall():
+            conn.execute(
+                "INSERT OR IGNORE INTO wallets(user_id,currency_id,balance_minor) VALUES(?,?,?)",
+                (uid, int(currency["id"]), STARTING_DEMO_BALANCE),
+            )
         row = conn.execute("SELECT currency_id FROM users WHERE telegram_id=?", (uid,)).fetchone()
         return uid, int(row["currency_id"])
 
@@ -246,7 +247,10 @@ def mines_pick():
             return jsonify(ok=False, error="cell_already_open"), 409
         state["opened"].append(cell)
         if cell in state["mines"]:
-            finish_session(sid, "lost", state)
+            conn.execute(
+                "UPDATE game_sessions SET state='lost',state_json=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='active'",
+                (json.dumps(state, separators=(",", ":")), sid),
+            )
             _active_mines.pop(sid, None)
             return jsonify(ok=True, result="mine", opened=state["opened"],
                            mines=state["mines"], balance_minor=wallet_balance(uid, row["currency_id"]))
@@ -279,9 +283,19 @@ def mines_cashout():
         if not state["opened"]:
             return jsonify(ok=False, error="open_at_least_one_cell"), 400
         payout = int(row["bet_minor"] * state["multiplier"])
-        finish_session(sid, "cashed_out", state)
+        conn.execute(
+            "UPDATE game_sessions SET state='cashed_out',state_json=?,finished_at=CURRENT_TIMESTAMP WHERE id=? AND state='active'",
+            (json.dumps(state, separators=(",", ":")), sid),
+        )
+        conn.execute(
+            "UPDATE wallets SET balance_minor=balance_minor+? WHERE user_id=? AND currency_id=?",
+            (payout, uid, row["currency_id"]),
+        )
+        conn.execute(
+            "INSERT INTO transactions(user_id,currency_id,kind,amount_minor,reference) VALUES(?,?,?,?,?)",
+            (uid, row["currency_id"], "demo_win", payout, sid),
+        )
         _active_mines.pop(sid, None)
-        credit(uid, row["currency_id"], payout, "demo_win", sid)
         return jsonify(ok=True, payout_minor=payout,
                        balance_minor=wallet_balance(uid, row["currency_id"]), demo_only=True)
 
