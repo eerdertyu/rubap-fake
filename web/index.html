@@ -3782,7 +3782,7 @@ window.rubupTgsMarkup = function(file){
     if(!button)return;
     var tab=button.getAttribute('data-tab');
     if(!tab)return;
-    var ids=['gamesScreen','casesScreen','earnScreen','bonusesScreen','rocketGameScreen','upgraderScreen','caseDetailScreen','caseDropPopup'];
+    var ids=['gamesScreen','casesScreen','earnScreen','bonusesScreen','rocketGameScreen','rubupArcadeScreen','upgraderScreen','caseDetailScreen','caseDropPopup'];
     ids.forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
     var target=document.getElementById(tab==='cases'?'casesScreen':tab==='earn'?'earnScreen':tab==='bonuses'?'bonusesScreen':'gamesScreen');
     if(target)target.hidden=false;
