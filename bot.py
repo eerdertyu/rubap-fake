@@ -75,7 +75,22 @@ def auth():
 
 @server.get("/api/health")
 def health():
-    return jsonify({"ok": True, "app": "RubUpCs Mini App", "economy": "demo_only"})
+    try:
+        from game_backend import db
+        with db() as conn:
+            currencies = conn.execute("SELECT COUNT(*) FROM currencies").fetchone()[0]
+            if currencies < 4:
+                raise RuntimeError("currency migration incomplete")
+        return jsonify({
+            "ok": True,
+            "app": "RubUpCs Mini App",
+            "database": "ready",
+            "currencies": currencies,
+            "economy": "demo_only",
+        }), 200
+    except Exception:
+        log.exception("Mini App health check failed")
+        return jsonify({"ok": False, "error": "service_not_ready"}), 503
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
