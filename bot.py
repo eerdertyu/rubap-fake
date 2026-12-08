@@ -26,6 +26,9 @@ server = Flask(
     static_url_path="/static",
 )
 
+# Initialize API routes and Socket.IO before starting the Railway web process.
+socketio = register_game_backend(server)
+
 
 @server.get("/")
 def index():
