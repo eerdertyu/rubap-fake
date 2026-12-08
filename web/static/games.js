@@ -69,7 +69,7 @@ async function refreshBalance(){try{const d=await api('/wallet');const w=d.walle
 function setBusy(on){busy=on;const b=$('arcadePlay')||$('mineStart')||$('crashStart');if(b)b.disabled=on}
 function showResult(text,good){$('arcadeResult').textContent=text;$('arcadeResult').classList.toggle('is-win',!!good)}
 async function startMines(){
- try{setBusy(true);bet=readBet();mineCount=Number($('mineCount').value);const d=await api('/games/mines/start',{bet_minor:bet,mine_count:mineCount});session=d.session_id;opened=[];$('mineGrid').querySelectorAll('button').forEach(b=>{b.disabled=false;b.textContent='?';b.className='mine-cell'});$('mineCash').disabled=true;$('mineMult').textContent='1.00×';showResult('Выбирай безопасные клетки',false);$('mineStart').disabled=true;refreshBalance()}catch(e){toast(e.message)}finally{busy=false;}}
+ try{setBusy(true);bet=readBet();mineCount=Number($('mineCount').value);const d=await api('/games/mines/start',{bet_minor:bet,mine_count:mineCount});session=d.session_id;opened=[];$('mineGrid').querySelectorAll('button').forEach(b=>{b.disabled=false;b.textContent='?';b.className='mine-cell'});$('mineCash').disabled=true;$('mineMult').textContent='1.00×';showResult('Выбирай безопасные клетки',false);$('mineStart').disabled=true;refreshBalance()}catch(e){toast(e.message);$('mineStart').disabled=false;}finally{busy=false;}}
 async function pickMine(cell){
  if(!session||busy||opened.includes(cell))return;busy=true;
  try{const d=await api('/games/mines/pick',{session_id:session,cell});opened=d.opened||[];
@@ -80,7 +80,7 @@ async function pickMine(cell){
 }
 async function cashMines(){if(!session)return;try{const d=await api('/games/mines/cashout',{session_id:session});session=null;$('mineCash').disabled=true;$('mineStart').disabled=false;showResult('Забрано '+money(d.payout_minor)+' демо-ед.',true);refreshBalance()}catch(e){toast(e.message)}}
 async function startCrash(){
- try{setBusy(true);bet=readBet();const d=await api('/games/crash/start',{bet_minor:bet});session=d.session_id;$('crashMult').textContent='1.00×';$('crashState').textContent='РАУНД ИДЁТ';$('crashCash').disabled=false;$('crashStart').disabled=true;refreshBalance()}catch(e){toast(e.message)}finally{busy=false}}
+ try{setBusy(true);bet=readBet();const d=await api('/games/crash/start',{bet_minor:bet});session=d.session_id;$('crashMult').textContent='1.00×';$('crashState').textContent='РАУНД ИДЁТ';$('crashCash').disabled=false;$('crashStart').disabled=true;refreshBalance()}catch(e){toast(e.message);$('crashStart').disabled=false;}finally{busy=false}}
 async function cashCrash(){if(!session)return;try{const d=await api('/games/crash/cashout',{session_id:session});session=null;$('crashCash').disabled=true;$('crashStart').disabled=false;showResult('Забрано '+money(d.payout_minor)+' · '+d.multiplier.toFixed(2)+'×',true);$('crashState').textContent='ВЫ ЗАБРАЛИ';refreshBalance()}catch(e){toast(e.message)}}
 async function playArcade(){
  if(busy)return;try{setBusy(true);bet=readBet();const body={game:current,bet_minor:bet};if(current==='aviator')body.target=Number($('aviatorTarget').value||2);
