@@ -2022,6 +2022,75 @@ body:before{content:""!important;display:block!important;width:100%!important;he
 .tgs-animation{display:block;position:relative;width:100%;height:100%;min-width:32px;min-height:32px;opacity:1;filter:none}
 @media(max-width:370px){#casePrizesGrid.case-prizes-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
+
+<style>
+/* Currency selector and profile cabinet */
+.balance-area{cursor:pointer;position:relative;user-select:none}
+.balance-area .balance-chevron{width:15px;height:15px;flex:0 0 15px;stroke:#a9caff;fill:none;stroke-width:1.8;transition:transform .22s}
+.balance-area[aria-expanded="true"] .balance-chevron{transform:rotate(180deg)}
+.currency-popover{position:absolute;z-index:150;top:calc(100% + 9px);right:0;width:min(330px,calc(100vw - 24px));padding:12px;border:1px solid #ffffff24;border-radius:20px;background:rgba(22,29,55,.97);box-shadow:0 18px 48px #0008,inset 0 1px 0 #ffffff17;backdrop-filter:blur(24px);opacity:0;visibility:hidden;transform:translateY(-7px);transition:opacity .2s,transform .2s,visibility .2s}
+.currency-popover.open{opacity:1;visibility:visible;transform:translateY(0)}
+.currency-title{padding:3px 7px 9px;color:#aabbd2;font-size:11px}
+.currency-option{width:100%;display:flex;align-items:center;gap:10px;padding:10px 9px;border:1px solid transparent;border-radius:13px;background:transparent;color:#f5f7ff;font:700 13px inherit;text-align:left;cursor:pointer}
+.currency-option.active{border-color:#8b9cff55;background:linear-gradient(110deg,#7186ff2b,#ffffff0b)}
+.currency-option .currency-symbol{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;font-size:15px;font-weight:900}
+.currency-option .currency-amount{margin-left:auto;font-size:12px;color:#f5f7ff}
+.currency-option .currency-radio{width:16px;height:16px;border:2px solid #63718e;border-radius:50%;margin-left:2px}
+.currency-option.active .currency-radio{border:5px solid #8e91ff}
+.currency-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff12}
+.currency-actions button,.profile-action{min-height:43px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#ffffff15,#ffffff08);color:#f7f8ff;font:750 12px inherit;cursor:pointer}
+.currency-actions .currency-topup,.profile-action.primary{border-color:#ffffff36;background:linear-gradient(145deg,#9a8cff,#6955e8);box-shadow:inset 0 1px 0 #ffffff55,0 6px 16px #6552dc44}
+.profile-page{position:relative;z-index:20;min-height:calc(100dvh - 75px);padding:10px 12px calc(28px + var(--safe-bottom));max-width:620px;margin:0 auto}
+.profile-page[hidden]{display:none!important}
+.profile-balance-card,.profile-panel,.profile-stat,.profile-inventory-card{border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#ffffff18,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12,0 8px 22px #0002}
+.profile-balance-card{padding:17px;margin-bottom:12px}
+.profile-identity{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid #ffffff18}
+.profile-identity .avatar{width:48px;height:48px;flex-basis:48px}
+.profile-identity-copy{min-width:0;display:grid;gap:3px}
+.profile-identity-copy strong{font-size:15px}
+.profile-identity-copy small{color:#9eafc7;font-size:10px}
+.profile-balance-label{margin-top:13px;color:#a9b8cf;text-align:center;font-size:11px}
+.profile-balance-value{margin:5px 0 13px;text-align:center;font-size:34px;font-weight:900;letter-spacing:-1px}
+.profile-balance-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.profile-action{padding:11px}
+.profile-level{display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff14;color:#c1cde0;font-size:11px}
+.profile-level .level-orb{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#c8d0dc,#59677b);color:#182234}
+.profile-section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 9px;font-size:19px;font-weight:850}
+.profile-panel{padding:14px;margin-bottom:10px}
+.profile-promo-row{display:flex;align-items:center;gap:10px}
+.profile-promo-row input{min-width:0;flex:1;height:42px;padding:0 12px;border:1px solid #ffffff16;border-radius:12px;background:#0b1530;color:#fff;font:12px inherit;outline:none}
+.profile-promo-row button{height:42px;padding:0 13px;border:0;border-radius:12px;background:linear-gradient(145deg,#9a8cff,#6955e8);color:#fff;font:750 11px inherit}
+.profile-friends{display:flex;align-items:center;gap:10px}
+.profile-friends .friend-icon{font-size:26px}
+.profile-friends-copy{flex:1;min-width:0;display:grid;gap:3px}
+.profile-friends-copy strong{font-size:13px}
+.profile-friends-copy small{font-size:10px;color:#9eafc7}
+.profile-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.profile-stat{padding:12px;display:grid;gap:5px}
+.profile-stat small{color:#9eafc7;font-size:10px}
+.profile-stat strong{font-size:21px;font-weight:900}
+.profile-stat span{font-size:10px;color:#a9b9cf}
+.profile-inventory-list{display:grid;gap:8px}
+.profile-inventory-card{display:flex;align-items:center;gap:10px;padding:10px}
+.profile-inventory-art{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#244a77,#18243e);font-size:24px;overflow:hidden}
+.profile-inventory-art img{width:100%;height:100%;object-fit:contain}
+.profile-inventory-copy{flex:1;min-width:0;display:grid;gap:4px}
+.profile-inventory-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.profile-inventory-copy small{font-size:10px;color:#9eafc7}
+.inventory-status{padding:5px 8px;border-radius:9px;background:#1a9c6a22;color:#7ce0b1;font-size:9px;font-weight:800}
+.inventory-status.sold{background:#ffffff10;color:#aab7ca}
+.profile-inventory-empty{padding:18px;text-align:center;color:#98abc5;font-size:12px}
+.profile-legal-link{display:flex;width:100%;align-items:center;justify-content:space-between;padding:14px 2px;border:0;border-bottom:1px solid #ffffff12;background:transparent;color:#f4f6ff;text-align:left;font:750 13px inherit;cursor:pointer}
+.profile-legal-link:last-child{border-bottom:0}
+.profile-legal-content{display:none;margin-top:10px;padding:12px;border-radius:13px;background:#080f20aa;color:#b9c7dc;font-size:11px;line-height:1.6}
+.profile-legal-content.open{display:block}
+.profile-backdrop{position:fixed;z-index:140;inset:0;background:#030817a8;backdrop-filter:blur(5px)}
+.profile-notice{position:fixed;z-index:160;left:50%;bottom:calc(22px + var(--safe-bottom));transform:translateX(-50%);width:min(330px,calc(100vw - 36px));padding:14px;border:1px solid #ffffff24;border-radius:17px;background:#202944;color:#eaf1ff;box-shadow:0 12px 35px #0008;font-size:12px;line-height:1.45}
+body.profile-page-active{overflow-x:hidden}
+body.profile-page-active #gamesScreen,body.profile-page-active #casesScreen,body.profile-page-active #caseDetailScreen,body.profile-page-active #earnScreen,body.profile-page-active #bonusesScreen,body.profile-page-active .bottom-nav{display:none!important}
+body.profile-page-active .profile-page{display:block!important}
+@media(max-width:370px){.currency-popover{right:-2px}.profile-page{padding-left:9px;padding-right:9px}}
+</style>
 </head>
 <body>
 <div id="rubup-entry-loader" role="status" aria-label="Загрузка RubUP"><img src="/static/images/logo2.png" alt="RubUP"></div>
@@ -2066,6 +2135,45 @@ body:before{content:""!important;display:block!important;width:100%!important;he
     </div>
   </div>
 </header>
+
+<div class="currency-popover" id="currencyPopover" aria-label="Выбор валюты">
+  <div class="currency-title">Валюта</div>
+  <button class="currency-option active" type="button" data-currency="RUB"><span class="currency-symbol" style="background:#287de9">₽</span><span>Рубли</span><span class="currency-amount" data-currency-balance="RUB">0</span><span class="currency-radio"></span></button>
+  <button class="currency-option" type="button" data-currency="USD"><span class="currency-symbol" style="background:#16a77a">$</span><span>Доллары</span><span class="currency-amount" data-currency-balance="USD">0</span><span class="currency-radio"></span></button>
+  <button class="currency-option" type="button" data-currency="GRAM"><span class="currency-symbol" style="background:#168bd8">◆</span><span>GRAM</span><span class="currency-amount" data-currency-balance="GRAM">0</span><span class="currency-radio"></span></button>
+  <button class="currency-option" type="button" data-currency="STARS"><span class="currency-symbol" style="background:#e8ae25">★</span><span>Stars</span><span class="currency-amount" data-currency-balance="STARS">0</span><span class="currency-radio"></span></button>
+  <div class="currency-actions"><button type="button" id="currencyWallet">👛　Кошелёк</button><button type="button" class="currency-topup" id="currencyTopup">Пополнить</button></div>
+</div>
+<section class="profile-page" id="profilePage" hidden aria-label="Профиль">
+  <div class="profile-balance-card">
+    <div class="profile-identity"><span class="avatar" id="profileAvatar">?</span><span class="profile-identity-copy"><strong id="profileUserName">Гость</strong><small id="profileUserTag">Ваш аккаунт RubUP</small></span></div>
+    <div class="profile-balance-label">Баланс</div><div class="profile-balance-value" id="profileBalance">0 ₽</div>
+    <div class="profile-balance-actions"><button class="profile-action primary" type="button" data-profile-action="topup">Пополнить</button><button class="profile-action" type="button" data-profile-action="withdraw">Вывести</button></div>
+    <div class="profile-level"><span class="level-orb">●</span><span>Новичок → Iron</span><span style="margin-left:auto;color:#a9bad0">Ваш прогресс</span></div>
+  </div>
+  <div class="profile-panel">
+    <div class="profile-section-title" style="margin:0 0 10px">🎁 Промокод</div>
+    <div class="profile-promo-row"><input id="profilePromoInput" placeholder="Ваш код" maxlength="32"><button id="profilePromoApply" type="button">Активировать</button></div>
+  </div>
+  <div class="profile-panel profile-friends"><span class="friend-icon">👥</span><span class="profile-friends-copy"><strong>Друзья</strong><small>Приглашайте друзей и следите за бонусами</small></span><button class="profile-action primary" id="profileInvite" type="button">Пригласить</button></div>
+  <div class="profile-section-title">🎒 Инвентарь <small id="profileInventoryCount" style="font-size:10px;color:#9eafc7">0 предметов</small></div>
+  <div class="profile-inventory-list" id="profileInventory"></div>
+  <div class="profile-section-title">Моя статистика <small style="font-size:10px;color:#9eafc7">За всё время</small></div>
+  <div class="profile-stats-grid">
+    <div class="profile-stat"><small>Получено предметов</small><strong id="profileWonCount">0</strong><span>За всё время</span></div>
+    <div class="profile-stat"><small>Осталось в инвентаре</small><strong id="profileKeptCount">0</strong><span>Не продано</span></div>
+    <div class="profile-stat"><small>Продано предметов</small><strong id="profileSoldCount">0</strong><span>История продаж</span></div>
+    <div class="profile-stat"><small>Стоимость инвентаря</small><strong id="profileInventoryValue">0 ⭐</strong><span>Только непроданные</span></div>
+  </div>
+  <div class="profile-panel" style="margin-top:16px">
+    <button class="profile-legal-link" type="button" data-legal="fair">🛡️ Честная игра <span>›</span></button>
+    <div class="profile-legal-content" id="legalFair">RubUP использует случайный выбор наград. Вероятности предметов должны быть доступны до открытия кейса. Результат каждого открытия формируется отдельно; предыдущие выигрыши не влияют на следующий результат. Не открывайте кейсы на средства, которые не готовы потратить. Если вы обнаружили ошибку, обратитесь в поддержку.</div>
+    <button class="profile-legal-link" type="button" data-legal="terms">📄 Пользовательское соглашение <span>›</span></button>
+    <div class="profile-legal-content" id="legalTerms">Используя RubUP, вы подтверждаете, что ознакомились с правилами сервиса. Балансы и предметы в текущей демо-версии хранятся локально на устройстве и не являются подтверждением реального платежа или права собственности. Пополнения, вывод средств, обмен и передача предметов требуют подключения серверной платёжной системы и проверки аккаунта. Запрещены попытки обмана, вмешательства в работу сервиса и использование чужих аккаунтов. Администрация может обновлять правила и уведомлять об изменениях через интерфейс приложения.</div>
+  </div>
+</section>
+<div class="profile-backdrop" id="profileBackdrop" hidden></div>
+
 
 
 <main id="gamesScreen" aria-label="Главная область">
@@ -3908,6 +4016,89 @@ body.case-detail-active .bottom-nav{display:none!important}
   },true);
 })();
 </script>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ const rates={RUB:1,USD:100,GRAM:50,STARS:1.5};
+ const symbols={RUB:'₽',USD:'
+  <script src="/static/games.js?v=1"></script>
+</body>
+</html>,GRAM:'GRAM',STARS:'★'};
+ const names={RUB:'Рубли',USD:'Доллары',GRAM:'GRAM',STARS:'Stars'};
+ let currency=localStorage.getItem('rubup_currency')||'RUB';
+ let profileOpen=false,currencyOpen=false,noticeTimer=null;
+ const money=n=>Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:2});
+ function stars(){return Number($('starsBalanceValue')?.textContent?.replace(/\s/g,'')||0)||0;}
+ function balanceIn(code){return stars()*1.5/rates[code];}
+ function renderCurrency(){
+   const value=balanceIn(currency);
+   const area=document.querySelector('.balance-area');
+   if(area){area.setAttribute('aria-expanded',String(currencyOpen));area.setAttribute('role','button');area.setAttribute('tabindex','0');area.setAttribute('aria-label','Выбор валюты: '+names[currency]);}
+   document.querySelectorAll('.currency-option').forEach(b=>b.classList.toggle('active',b.dataset.currency===currency));
+   document.querySelectorAll('[data-currency-balance]').forEach(el=>{const code=el.dataset.currencyBalance;el.textContent=money(balanceIn(code))+(code==='STARS'?' ★':code==='GRAM'?'': '');});
+   const val=document.querySelector('.balance-area .balance-value');if(val)val.innerHTML='<span id="starsBalanceValue">'+money(value)+'</span>';
+   const token=document.querySelector('.balance-area .star-token');if(token){token.setAttribute('aria-label',names[currency]);}
+   const oldUnit=document.querySelector('.balance-area .balance-unit');if(oldUnit)oldUnit.remove();
+   const label=document.querySelector('.balance-area .balance-value');if(label){const u=document.createElement('span');u.className='balance-unit';u.textContent=symbols[currency];label.append(u);}
+   if($('profileBalance'))$('profileBalance').textContent=money(value)+' '+symbols[currency];
+ }
+ function showCurrency(open){currencyOpen=open;$('currencyPopover').classList.toggle('open',open);renderCurrency();}
+ function notify(message){let n=$('profileNotice');if(!n){n=document.createElement('div');n.id='profileNotice';n.className='profile-notice';document.body.append(n);}n.textContent=message;n.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{n.hidden=true;},3200);}
+ function showProfile(){
+   if(profileOpen)return;profileOpen=true;showCurrency(false);$('profileMenu')?.classList.remove('open');$('profileTrigger')?.setAttribute('aria-expanded','false');
+   $('profilePage').hidden=false;document.body.classList.add('profile-page-active');renderProfile();
+   try{history.pushState({rubupProfile:true},'','#profile');}catch(e){}
+   try{tg?.BackButton?.show();}catch(e){}
+ }
+ function hideProfile(fromPop){
+   if(!profileOpen)return;profileOpen=false;$('profilePage').hidden=true;document.body.classList.remove('profile-page-active');
+   try{if(!fromPop&&history.state?.rubupProfile)history.back();else if(!document.body.classList.contains('case-detail-active'))tg?.BackButton?.hide();}catch(e){}
+ }
+ function renderProfile(){
+   const user=tg?.initDataUnsafe?.user;const nm=[user?.first_name,user?.last_name].filter(Boolean).join(' ')||$('headerName')?.textContent||'Гость';
+   $('profileUserName').textContent=nm;$('profileUserTag').textContent=user?.username?'@'+user.username:'Ваш аккаунт RubUP';
+   const avatar=$('headerAvatar');if(avatar&&avatar.querySelector('img'))$('profileAvatar').replaceChildren(avatar.querySelector('img').cloneNode(true));else $('profileAvatar').textContent=(nm[0]||'Г').toUpperCase();
+   renderCurrency();
+   let items=[];try{items=JSON.parse(localStorage.getItem('rubup_case_inventory_v1')||'[]');if(!Array.isArray(items))items=[];}catch(e){}
+   const sold=items.filter(x=>x.sold||x.status==='sold');const kept=items.filter(x=>!x.sold&&x.status!=='sold');
+   $('profileInventoryCount').textContent=items.length+' предметов';$('profileWonCount').textContent=items.length;$('profileKeptCount').textContent=kept.length;$('profileSoldCount').textContent=sold.length;
+   $('profileInventoryValue').textContent=money(kept.reduce((a,x)=>a+(Number(x.value)||0),0))+' ⭐';
+   const list=$('profileInventory');list.replaceChildren();
+   if(!items.length){const empty=document.createElement('div');empty.className='profile-panel profile-inventory-empty';empty.textContent='Пока нет полученных предметов. Откройте кейс — выигрыш появится здесь.';list.append(empty);}
+   items.forEach((item,index)=>{
+     const card=document.createElement('div');card.className='profile-inventory-card';
+     const art=document.createElement('div');art.className='profile-inventory-art';art.textContent=item.kind==='nft'?'💎':item.kind==='tgs'?'🎁':'🎁';
+     const copy=document.createElement('div');copy.className='profile-inventory-copy';const title=document.createElement('strong');title.textContent=item.name||'Подарок';const sub=document.createElement('small');sub.textContent=money(item.value)+' ⭐ · '+(item.date?new Date(item.date).toLocaleDateString('ru-RU'):'дата неизвестна');copy.append(title,sub);
+     const status=document.createElement('span');const isSold=!!(item.sold||item.status==='sold');status.className='inventory-status'+(isSold?' sold':'');status.textContent=isSold?'Продано':'У вас';
+     if(!isSold){const sell=document.createElement('button');sell.className='profile-action';sell.style.cssText='min-height:32px;padding:6px 9px;font-size:10px';sell.textContent='Продать';sell.addEventListener('click',()=>{items[index].sold=true;items[index].soldAt=Date.now();localStorage.setItem('rubup_case_inventory_v1',JSON.stringify(items));renderProfile();notify('Предмет отмечен как проданный.');});card.append(art,copy,sell);}else card.append(art,copy,status);
+     list.append(card);
+   });
+ }
+ function openAction(action){notify(action==='withdraw'?'Вывод средств станет доступен после подключения платёжной системы.':'Пополнение пока работает как демонстрационный экран. Реальные платежи не подключены.');}
+ const area=document.querySelector('.balance-area');
+ area?.addEventListener('click',e=>{e.stopPropagation();showCurrency(!currencyOpen);});
+ area?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showCurrency(!currencyOpen);}});
+ $('currencyPopover').addEventListener('click',e=>e.stopPropagation());
+ document.querySelectorAll('.currency-option').forEach(b=>b.addEventListener('click',()=>{currency=b.dataset.currency;localStorage.setItem('rubup_currency',currency);renderCurrency();}));
+ $('currencyWallet').addEventListener('click',()=>notify('Кошелёк: подключение TON и внешних платёжных методов ещё не настроено.'));
+ $('currencyTopup').addEventListener('click',()=>openAction('topup'));
+ document.addEventListener('click',e=>{if(currencyOpen&&!e.target.closest('.currency-popover')&&!e.target.closest('.balance-area'))showCurrency(false);});
+ $('profileTrigger')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showProfile();},true);
+ $('profileBackdrop').addEventListener('click',()=>hideProfile(false));
+ document.querySelectorAll('[data-profile-action]').forEach(b=>b.addEventListener('click',()=>openAction(b.dataset.profileAction)));
+ $('profilePromoApply').addEventListener('click',()=>{const v=$('profilePromoInput').value.trim();notify(v?'Промокод будет проверен после подключения сервера.':'Введите промокод.');});
+ $('profileInvite').addEventListener('click',()=>{const link='https://t.me/share/url?url='+encodeURIComponent('https://t.me/rubup')+'&text='+encodeURIComponent('Присоединяйся к RubUP!');if(tg?.openTelegramLink)tg.openTelegramLink(link);else window.open(link,'_blank','noopener');});
+ document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>{$('legal'+(b.dataset.legal==='fair'?'Fair':'Terms')).classList.toggle('open');}));
+ document.querySelector('.deposit-button')?.addEventListener('click',()=>openAction('topup'));
+ window.addEventListener('popstate',()=>{if(profileOpen)hideProfile(true);if(currencyOpen)showCurrency(false);});
+ try{tg?.BackButton?.onClick(()=>{if(profileOpen){hideProfile(false);return;}if(currencyOpen){showCurrency(false);return;}});}catch(e){}
+ const originalSetBalance=window.setInterval(()=>{if(!profileOpen)renderCurrency();},1200);
+ renderCurrency();
+})();
+</script>
+
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <script src="/static/games.js?v=1"></script>
 </body>
