@@ -2102,6 +2102,13 @@ body.profile-page-active .profile-page{display:block!important}
     <span class="star-token"><svg class="rubup-inline-art" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 175"><defs><linearGradient id="starGold" x1="35" y1="8" x2="133" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9ce"/><stop offset=".42" stop-color="#ffd94b"/><stop offset="1" stop-color="#f5a000"/></linearGradient><linearGradient id="starFace" x1="55" y1="25" x2="122" y2="137" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8c6"/><stop offset=".52" stop-color="#ffe16b"/><stop offset="1" stop-color="#ffb51e"/></linearGradient><linearGradient id="starSide" x1="45" y1="70" x2="140" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51c"/><stop offset="1" stop-color="#e98700"/></linearGradient></defs><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starSide)" stroke="#d98200" stroke-width="4" stroke-linejoin="round"/><path d="M78 8 Q87 -1 96 10 L116 53 161 56 Q177 58 168 73 L132 104 144 151 Q148 168 132 165 L87 141 43 165 Q27 172 31 153 L42 106 9 75 Q-2 62 14 57 L59 53Z" fill="url(#starGold)" stroke="#ffc02b" stroke-width="3.5" stroke-linejoin="round"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126 43 151 55 98 17 65 68 63Z" fill="url(#starFace)"/><path d="M87 18 68 63 17 65 55 98 43 151 87 126Z" fill="#fff4a8" opacity=".38"/><path d="M87 18 105 63 158 65 119 98 132 151 87 126Z" fill="#ffcf42" opacity=".22"/></svg></span>
     <span class="balance-value"><span id="starsBalanceValue">0</span></span>
     <svg class="balance-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+<div class="currency-popover" id="currencyPopover" aria-label="Выбор валюты">
+  <div class="currency-title">Валюта</div>
+  <button class="currency-option active" type="button" data-currency="RUB"><span class="currency-symbol" style="background:#287de9">₽</span><span>Рубли</span><span class="currency-amount" data-currency-balance="RUB">0</span><span class="currency-radio"></span></button>
+  <button class="currency-option" type="button" data-currency="USD"><span class="currency-symbol" style="background:#16a77a">$</span><span>Доллары</span><span class="currency-amount" data-currency-balance="USD">0</span><span class="currency-radio"></span></button>
+  <button class="currency-option" type="button" data-currency="GRAM"><span class="currency-symbol" style="background:#168bd8">◆</span><span>GRAM</span><span class="currency-amount" data-currency-balance="GRAM">0</span><span class="currency-radio"></span></button>
+  <button class="currency-option" type="button" data-currency="STARS"><span class="currency-symbol" style="background:#e8ae25">★</span><span>Stars</span><span class="currency-amount" data-currency-balance="STARS">0</span><span class="currency-radio"></span></button>
+  <div class="currency-actions"><button type="button" id="currencyWallet">👛　Кошелёк</button><button type="button" class="currency-topup" id="currencyTopup">Пополнить</button></div>
   </div>
   <button class="deposit-button rubup-deposit" type="button" aria-label="Пополнить баланс"><span>Пополнить</span></button>
   <div class="profile-area">
@@ -2136,29 +2143,24 @@ body.profile-page-active .profile-page{display:block!important}
   </div>
 </header>
 
-<div class="currency-popover" id="currencyPopover" aria-label="Выбор валюты">
-  <div class="currency-title">Валюта</div>
-  <button class="currency-option active" type="button" data-currency="RUB"><span class="currency-symbol" style="background:#287de9">₽</span><span>Рубли</span><span class="currency-amount" data-currency-balance="RUB">0</span><span class="currency-radio"></span></button>
-  <button class="currency-option" type="button" data-currency="USD"><span class="currency-symbol" style="background:#16a77a">$</span><span>Доллары</span><span class="currency-amount" data-currency-balance="USD">0</span><span class="currency-radio"></span></button>
-  <button class="currency-option" type="button" data-currency="GRAM"><span class="currency-symbol" style="background:#168bd8">◆</span><span>GRAM</span><span class="currency-amount" data-currency-balance="GRAM">0</span><span class="currency-radio"></span></button>
-  <button class="currency-option" type="button" data-currency="STARS"><span class="currency-symbol" style="background:#e8ae25">★</span><span>Stars</span><span class="currency-amount" data-currency-balance="STARS">0</span><span class="currency-radio"></span></button>
-  <div class="currency-actions"><button type="button" id="currencyWallet">👛　Кошелёк</button><button type="button" class="currency-topup" id="currencyTopup">Пополнить</button></div>
+
 </div>
 <section class="profile-page" id="profilePage" hidden aria-label="Профиль">
   <div class="profile-balance-card">
     <div class="profile-identity"><span class="avatar" id="profileAvatar">?</span><span class="profile-identity-copy"><strong id="profileUserName">Гость</strong><small id="profileUserTag">Ваш аккаунт RubUP</small></span></div>
     <div class="profile-balance-label">Баланс</div><div class="profile-balance-value" id="profileBalance">0 ₽</div>
+    <div class="profile-currency-select"><span class="profile-currency-label">Отображение баланса</span><div class="profile-currency-options"><button type="button" class="profile-currency-option" data-currency="RUB">₽ Рубли</button><button type="button" class="profile-currency-option" data-currency="USD">$ Доллары</button><button type="button" class="profile-currency-option" data-currency="GRAM">◆ GRAM</button><button type="button" class="profile-currency-option" data-currency="STARS">★ Stars</button></div></div>
     <div class="profile-balance-actions"><button class="profile-action primary" type="button" data-profile-action="topup">Пополнить</button><button class="profile-action" type="button" data-profile-action="withdraw">Вывести</button></div>
-    <div class="profile-level"><span class="level-orb">●</span><span>Новичок → Iron</span><span style="margin-left:auto;color:#a9bad0">Ваш прогресс</span></div>
+    <div class="profile-level"><span class="level-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.8 6 6.5.9-4.7 4.6 1.1 6.5-5.7-3-5.7 3 1.1-6.5L2.7 8.9 9.2 8Z"/></svg></span><span>Новичок → Iron</span><span style="margin-left:auto;color:#a9bad0">Ваш прогресс</span></div>
   </div>
   <div class="profile-panel">
-    <div class="profile-section-title" style="margin:0 0 10px">🎁 Промокод</div>
+    <div class="profile-section-title" style="margin:0 0 10px"><svg class="profile-heading-icon" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 6h18v4H3zM12 6v14M12 6C7 6 6 2 9 2c2 0 3 2 3 4Zm0 0c5 0 6-4 3-4-2 0-3 2-3 4Z"/></svg> Промокод</div>
     <div class="profile-promo-row"><input id="profilePromoInput" placeholder="Ваш код" maxlength="32"><button id="profilePromoApply" type="button">Активировать</button></div>
   </div>
-  <div class="profile-panel profile-friends"><span class="friend-icon">👥</span><span class="profile-friends-copy"><strong>Друзья</strong><small>Приглашайте друзей и следите за бонусами</small></span><button class="profile-action primary" id="profileInvite" type="button">Пригласить</button></div>
-  <div class="profile-section-title">🎒 Инвентарь <small id="profileInventoryCount" style="font-size:10px;color:#9eafc7">0 предметов</small></div>
+  <div class="profile-panel profile-friends"><span class="profile-friend-svg"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M17 8h5m-2.5-2.5v5"/></svg></span><span class="profile-friends-copy"><strong>Друзья</strong><small>Приглашайте друзей и следите за бонусами</small></span><button class="profile-action primary" id="profileInvite" type="button">Пригласить</button></div>
+  <div class="profile-section-title"><svg class="profile-heading-icon" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm3 0a4 4 0 0 1 8 0"/></svg> Инвентарь <small id="profileInventoryCount" style="font-size:10px;color:#9eafc7">0 предметов</small></div>
   <div class="profile-inventory-list" id="profileInventory"></div>
-  <div class="profile-section-title">Моя статистика <small style="font-size:10px;color:#9eafc7">За всё время</small></div>
+  <div class="profile-section-title"><svg class="profile-heading-icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 16v-4m5 4V8m5 8V4"/></svg> Моя статистика <small style="font-size:10px;color:#9eafc7">За всё время</small></div>
   <div class="profile-stats-grid">
     <div class="profile-stat"><small>Получено предметов</small><strong id="profileWonCount">0</strong><span>За всё время</span></div>
     <div class="profile-stat"><small>Осталось в инвентаре</small><strong id="profileKeptCount">0</strong><span>Не продано</span></div>
@@ -2166,9 +2168,9 @@ body.profile-page-active .profile-page{display:block!important}
     <div class="profile-stat"><small>Стоимость инвентаря</small><strong id="profileInventoryValue">0 ⭐</strong><span>Только непроданные</span></div>
   </div>
   <div class="profile-panel" style="margin-top:16px">
-    <button class="profile-legal-link" type="button" data-legal="fair">🛡️ Честная игра <span>›</span></button>
+    <button class="profile-legal-link" type="button" data-legal="fair"><svg class="profile-heading-icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3Zm-4 10 2.5 2.5L16.5 8"/></svg> Честная игра <span>›</span></button>
     <div class="profile-legal-content" id="legalFair">RubUP использует случайный выбор наград. Вероятности предметов должны быть доступны до открытия кейса. Результат каждого открытия формируется отдельно; предыдущие выигрыши не влияют на следующий результат. Не открывайте кейсы на средства, которые не готовы потратить. Если вы обнаружили ошибку, обратитесь в поддержку.</div>
-    <button class="profile-legal-link" type="button" data-legal="terms">📄 Пользовательское соглашение <span>›</span></button>
+    <button class="profile-legal-link" type="button" data-legal="terms"><svg class="profile-heading-icon" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg> Пользовательское соглашение <span>›</span></button>
     <div class="profile-legal-content" id="legalTerms">Используя RubUP, вы подтверждаете, что ознакомились с правилами сервиса. Балансы и предметы в текущей демо-версии хранятся локально на устройстве и не являются подтверждением реального платежа или права собственности. Пополнения, вывод средств, обмен и передача предметов требуют подключения серверной платёжной системы и проверки аккаунта. Запрещены попытки обмана, вмешательства в работу сервиса и использование чужих аккаунтов. Администрация может обновлять правила и уведомлять об изменениях через интерфейс приложения.</div>
   </div>
 </section>
@@ -2528,7 +2530,7 @@ window.rubupTgsMarkup = function(file){
     document.getElementById('menuName').textContent=name;
     document.getElementById('menuUsername').textContent=username;
     const initials=(user.first_name||user.username||'TG').trim().slice(0,1).toUpperCase();
-    ['headerAvatar','menuAvatar'].forEach(function(id){
+    ['headerAvatar','menuAvatar','profileAvatar'].forEach(function(id){
       const el=document.getElementById(id);
       el.textContent=initials;
       if(user.photo_url){
@@ -4021,7 +4023,7 @@ body.case-detail-active .bottom-nav{display:none!important}
 (function(){
  const $=id=>document.getElementById(id);
  const tg=window.Telegram&&window.Telegram.WebApp;
- const rates={RUB:1,USD:100,GRAM:50,STARS:1.5};
+ const rates={RUB:1,USD:75,GRAM:37.5,STARS:1.5};
  const symbols={RUB:'₽',USD:'$',GRAM:'GRAM',STARS:'★'};
  const names={RUB:'Рубли',USD:'Доллары',GRAM:'GRAM',STARS:'Stars'};
  let currency=localStorage.getItem('rubup_currency')||'RUB';
@@ -4054,7 +4056,7 @@ body.case-detail-active .bottom-nav{display:none!important}
  function renderProfile(){
    const user=tg?.initDataUnsafe?.user;const nm=[user?.first_name,user?.last_name].filter(Boolean).join(' ')||$('headerName')?.textContent||'Гость';
    $('profileUserName').textContent=nm;$('profileUserTag').textContent=user?.username?'@'+user.username:'Ваш аккаунт RubUP';
-   const avatar=$('headerAvatar');if(avatar&&avatar.querySelector('img'))$('profileAvatar').replaceChildren(avatar.querySelector('img').cloneNode(true));else $('profileAvatar').textContent=(nm[0]||'Г').toUpperCase();
+   const avatar=$('headerAvatar');if(user?.photo_url){const img=document.createElement('img');img.src=user.photo_url;img.alt='';img.referrerPolicy='no-referrer';img.onerror=function(){img.remove();$('profileAvatar').textContent=(nm[0]||'Г').toUpperCase();};$('profileAvatar').replaceChildren(img);}else if(avatar&&avatar.querySelector('img'))$('profileAvatar').replaceChildren(avatar.querySelector('img').cloneNode(true));else $('profileAvatar').textContent=(nm[0]||'Г').toUpperCase();
    renderCurrency();
    let items=[];try{items=JSON.parse(localStorage.getItem('rubup_case_inventory_v1')||'[]');if(!Array.isArray(items))items=[];}catch(e){}
    const sold=items.filter(x=>x.sold||x.status==='sold');const kept=items.filter(x=>!x.sold&&x.status!=='sold');
@@ -4064,7 +4066,7 @@ body.case-detail-active .bottom-nav{display:none!important}
    if(!items.length){const empty=document.createElement('div');empty.className='profile-panel profile-inventory-empty';empty.textContent='Пока нет полученных предметов. Откройте кейс — выигрыш появится здесь.';list.append(empty);}
    items.forEach((item,index)=>{
      const card=document.createElement('div');card.className='profile-inventory-card';
-     const art=document.createElement('div');art.className='profile-inventory-art';art.textContent=item.kind==='nft'?'💎':item.kind==='tgs'?'🎁':'🎁';
+     const art=document.createElement('div');art.className='profile-inventory-art';art.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM3 6h18v4H3zM12 6v14M12 6C7 6 6 2 9 2c2 0 3 2 3 4Zm0 0c5 0 6-4 3-4-2 0-3 2-3 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
      const copy=document.createElement('div');copy.className='profile-inventory-copy';const title=document.createElement('strong');title.textContent=item.name||'Подарок';const sub=document.createElement('small');sub.textContent=money(item.value)+' ⭐ · '+(item.date?new Date(item.date).toLocaleDateString('ru-RU'):'дата неизвестна');copy.append(title,sub);
      const status=document.createElement('span');const isSold=!!(item.sold||item.status==='sold');status.className='inventory-status'+(isSold?' sold':'');status.textContent=isSold?'Продано':'У вас';
      if(!isSold){const sell=document.createElement('button');sell.className='profile-action';sell.style.cssText='min-height:32px;padding:6px 9px;font-size:10px';sell.textContent='Продать';sell.addEventListener('click',()=>{items[index].sold=true;items[index].soldAt=Date.now();localStorage.setItem('rubup_case_inventory_v1',JSON.stringify(items));renderProfile();notify('Предмет отмечен как проданный.');});card.append(art,copy,sell);}else card.append(art,copy,status);
