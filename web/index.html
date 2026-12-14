@@ -2350,46 +2350,49 @@ window.rubupTgsMarkup = function(file){
     ]);
     return libraryPromise;
   }
+  var tgsObserver=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){tgsObserver.unobserve(entry.target);loadPausedTgs(entry.target);}});
+  },{root:null,rootMargin:'220px 0px',threshold:0.01}):null;
+  async function loadPausedTgs(node){
+    if(!node||!node.isConnected||node.dataset.tgsState==='ready'||node.dataset.tgsState==='loading')return;
+    node.dataset.tgsState='loading';
+    try{
+      await loadLibraries();
+      var src=node.dataset.tgsSrc,data=cache.get(src);
+      if(!data){
+        var response=await fetch(src,{cache:'force-cache'});
+        if(!response.ok)throw new Error('TGS asset unavailable: '+src);
+        var compressed=new Uint8Array(await response.arrayBuffer());
+        data=JSON.parse(window.pako.ungzip(compressed,{to:'string'}));
+        cache.set(src,data);
+      }
+      if(!node.isConnected)return;
+      node.replaceChildren();
+      var animation=window.lottie.loadAnimation({
+        container:node,renderer:'canvas',loop:false,autoplay:false,
+        animationData:data,
+        rendererSettings:{clearCanvas:true,progressiveLoad:true,preserveAspectRatio:'xMidYMid meet'}
+      });
+      animation.addEventListener('DOMLoaded',function(){
+        animation.goToAndStop(0,true);
+        node.dataset.tgsState='ready';
+      });
+      animation.addEventListener('data_failed',function(){node.dataset.tgsState='error';});
+    }catch(error){
+      node.dataset.tgsState='error';
+      node.setAttribute('aria-label','Анимация подарка временно недоступна');
+    }
+  }
   window.renderTgsAnimations=function(root){
     if(!root)return;
     var nodes=[];
     if(root.matches&&root.matches('.tgs-animation'))nodes.push(root);
     if(root.querySelectorAll)nodes=nodes.concat(Array.from(root.querySelectorAll('.tgs-animation')));
     nodes.forEach(function(node){
-      if(node.dataset.tgsState==='ready'||node.dataset.tgsState==='loading')return;
-      node.dataset.tgsState='loading';
-      (async function(){
-        try{
-          await loadLibraries();
-        }catch(firstError){
-          await Promise.all([
-            loadScript('https://unpkg.com/pako@2.1.0/dist/pako.min.js','pako'),
-            loadScript('https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js','lottie')
-          ]);
-        }
-        var src=node.dataset.tgsSrc,data=cache.get(src);
-        if(!data){
-          var response=await fetch(src,{cache:'force-cache'});
-          if(!response.ok)throw new Error('TGS asset unavailable: '+src);
-          var compressed=new Uint8Array(await response.arrayBuffer());
-          data=JSON.parse(window.pako.ungzip(compressed,{to:'string'}));
-          cache.set(src,data);
-        }
-        if(!node.isConnected)return;
-        node.replaceChildren();
-        var animation=window.lottie.loadAnimation({
-          container:node,renderer:'svg',loop:false,autoplay:false,
-          animationData:JSON.parse(JSON.stringify(data)),
-          rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:true}
-        });
-        animation.addEventListener('DOMLoaded',function(){animation.goToAndStop(0,true);node.dataset.tgsState='ready';});
-        animation.addEventListener('data_failed',function(){node.dataset.tgsState='error';});
-      })().catch(function(error){
-        node.dataset.tgsState='error';
-        node.setAttribute('aria-label','Анимация подарка временно недоступна');
-        node.style.opacity='1';
-        node.style.filter='none';
-      });
+      if(node.dataset.tgsState==='ready'||node.dataset.tgsState==='loading'||node.dataset.tgsState==='queued')return;
+      node.dataset.tgsState='queued';
+      if(tgsObserver)tgsObserver.observe(node);
+      else loadPausedTgs(node);
     });
   };
 })();
@@ -3728,7 +3731,7 @@ window.rubupTgsMarkup = function(file){
 .case-live-in-detail .gift-live-giftname{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 .case-live-in-detail .gift-live-price{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;white-space:nowrap!important}
 .roulette-track{padding-left:calc((100vw - 76px)/2)!important;padding-right:calc((100vw - 76px)/2)!important}
-.roulette-item{opacity:.34!important;transform:scale(.54) translateY(24px)!important;filter:saturate(.62)!important;transition:transform .22s cubic-bezier(.2,.75,.25,1),opacity .22s ease,filter .22s ease!important;will-change:transform,opacity}
+.roulette-item{opacity:.34!important;transform:scale(.54) translateY(24px)!important;filter:none!important;transition:transform .18s cubic-bezier(.2,.75,.25,1),opacity .18s ease!important;contain:layout paint style}
 .roulette-item.is-distant{opacity:.34!important;transform:scale(.54) translateY(24px)!important;filter:saturate(.62)!important;z-index:0!important}
 .roulette-item.is-near{opacity:.8!important;transform:scale(.84) translateY(8px)!important;filter:saturate(.9)!important;z-index:1!important}
 .roulette-item.is-winning{opacity:1!important;transform:scale(1.16) translateY(0)!important;filter:none!important;z-index:3!important}
@@ -3870,6 +3873,15 @@ body.case-detail-active .bottom-nav{display:none!important}
 #caseDetailScreen .case-detail-topline{display:flex!important}
 #caseDetailScreen .case-back-button{display:inline-flex!important}
 #caseDetailScreen .case-similar-section{display:none!important}
+
+/* Mini App performance: keep offscreen sections cheap and animate only composited transforms. */
+#casesScreen .case-group{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.case-prize-card,.case-card,.roulette-item{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.roulette-track{transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.roulette-item.is-distant{filter:none!important}
+.roulette-item.is-near,.roulette-item.is-winning{filter:none!important}
+.tgs-animation canvas{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}
+@media(prefers-reduced-motion:reduce){.roulette-track,.roulette-item{transition:none!important}}
 </style>
 <script>
 /* Independent navigation safety net: keeps the bottom tabs usable even if a game module fails. */
