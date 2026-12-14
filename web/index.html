@@ -2091,6 +2091,57 @@ body.profile-page-active #gamesScreen,body.profile-page-active #casesScreen,body
 body.profile-page-active .profile-page{display:block!important}
 @media(max-width:370px){.currency-popover{right:-2px}.profile-page{padding-left:9px;padding-right:9px}}
 </style>
+<style>
+/* Currency dropdown follows the header balance and has a reliable tap target */
+.balance-area{position:relative!important;cursor:pointer;isolation:isolate}
+.balance-area .currency-popover{top:calc(100% + 10px)!important;left:0!important;right:auto!important;width:min(330px,calc(100vw - 24px))!important;z-index:500!important;display:block!important;pointer-events:none;transform:translateY(-8px) scale(.985);transform-origin:top left;transition:opacity .2s,transform .2s,visibility .2s}
+.balance-area .currency-popover.open{pointer-events:auto;transform:translateY(0) scale(1)}
+.balance-area .balance-chevron{transition:transform .23s ease}
+.balance-area[aria-expanded=true] .balance-chevron{transform:rotate(180deg)}
+.profile-page,.profile-page *{font-family:inherit!important;letter-spacing:normal}
+.profile-page{font-weight:650;color:#f7f9ff}
+.profile-page strong,.profile-section-title,.profile-action,.profile-legal-link{font-weight:850!important}
+.profile-identity-copy strong,.profile-stat strong,.profile-inventory-copy strong{font-weight:900!important;letter-spacing:-.25px}
+.profile-identity-copy small,.profile-stat small,.profile-stat span,.profile-inventory-copy small{font-weight:650!important}
+.profile-heading-icon,.profile-friend-svg svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:#9bcaff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.profile-friend-svg{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#3b8ce41c;color:#9bcaff}
+.profile-friend-svg svg{width:23px;height:23px}
+.profile-level .level-orb svg{width:18px;height:18px;fill:#25324a}
+.profile-inventory-art svg{width:26px;height:26px;fill:none;stroke:#bcdcff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.profile-currency-select{margin:12px 0 0;padding-top:12px;border-top:1px solid #ffffff17}
+.profile-currency-label{display:block;margin-bottom:8px;color:#aabbd2;font-size:10px;font-weight:800}
+.profile-currency-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.profile-currency-option{padding:9px 3px;border:1px solid #ffffff19;border-radius:11px;background:#ffffff09;color:#eaf1ff;font-size:10px;font-weight:850;white-space:nowrap}
+.profile-currency-option.active{border-color:#9c9bff99;background:linear-gradient(145deg,#8d83ff40,#ffffff0b);color:#fff}
+#headerAvatar,#profileAvatar{overflow:hidden!important;position:relative!important;display:grid!important;place-items:center!important}
+#headerAvatar img,#profileAvatar img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;border-radius:50%!important}
+#profileTrigger #headerAvatar{z-index:2}
+.profile-page .avatar{width:48px;height:48px;flex:0 0 48px}
+.earn-task-card{cursor:pointer;align-items:flex-start!important;gap:12px!important;padding:14px 15px!important}
+.earn-task-card .earn-task-description,.earn-task-card .earn-task-steps{display:none;opacity:0;max-height:0;overflow:hidden;transform:translateY(-5px);transition:opacity .24s,transform .24s,max-height .3s}
+.earn-task-card.task-expanded .earn-task-description,.earn-task-card.task-expanded .earn-task-steps{display:block;opacity:1;max-height:500px;transform:translateY(0)}
+.earn-task-card.task-expanded .earn-task-steps{display:grid}
+.earn-task-card .earn-task-name{font-size:16px!important;font-weight:900!important;color:#fff}
+.earn-task-copy small{font-size:11px!important;font-weight:700!important;color:#bdcce1!important;line-height:1.4}
+.earn-task-description{font-size:13px!important;font-weight:650;line-height:1.6!important;color:#e1eaff!important}
+.earn-task-steps strong{font-size:13px!important;font-weight:850!important;color:#fff}
+.earn-task-steps small{font-size:11px!important;font-weight:650!important;color:#c1cee0!important;line-height:1.5!important}
+.earn-task-chevron{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#a9caff;stroke-width:2;transition:transform .22s}
+.task-expanded .earn-task-chevron{transform:rotate(180deg)}
+.bonuses-screen .bonus-promo-carousel{height:174px!important;margin:0 0 12px!important;border-radius:22px}
+.bonus-promo-carousel .promo-slide h1{font-size:27px;line-height:1;font-weight:950}
+.bonus-open-telegram{display:flex;width:100%;min-height:45px;justify-content:center;margin:0 0 13px;padding:12px 16px;border:1px solid #ffffff42;border-radius:14px;background:linear-gradient(145deg,#63baff,#2386e9 55%,#1764ca);box-shadow:inset 0 1px 0 #ffffff66,0 7px 20px #1688ec44;color:#fff;text-decoration:none;font-size:13px;font-weight:900}
+.bonus-open-telegram svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.friends-panel{padding:14px!important;text-align:left!important}
+.friends-steps{display:grid;gap:12px}
+.friends-step{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #ffffff15;border-radius:14px;background:#ffffff08}
+.friends-step>span{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:9px;background:#3d91ec2b;color:#b5d8ff;font-size:12px;font-weight:900}
+.friends-step>div{display:grid;gap:5px;flex:1;min-width:0}
+.friends-step strong{font-size:12px;font-weight:900;color:#fff}
+.friends-step small{font-size:10px;line-height:1.5;font-weight:650;color:#b8c8dd}
+.friends-share{align-self:center;flex:0 0 auto;padding:10px 12px;border:1px solid #ffffff42;border-radius:12px;background:linear-gradient(145deg,#9a8cff,#6955e8);box-shadow:inset 0 1px 0 #ffffff55,0 5px 14px #6552dc44;color:#fff;font-size:11px;font-weight:900}
+@media(max-width:370px){.profile-currency-option{font-size:9px;padding:8px 1px}.friends-step{gap:7px;padding:10px}.friends-share{padding:9px 8px}}
+</style>
 </head>
 <body>
 <div id="rubup-entry-loader" role="status" aria-label="Загрузка RubUP"><img src="/static/images/logo2.png" alt="RubUP"></div>
@@ -2343,24 +2394,26 @@ body.profile-page-active .profile-page{display:block!important}
 
 <section id="bonusesScreen" class="bonuses-screen" aria-label="Бонусы" hidden>
   <h1 class="bonuses-heading">Бонусы</h1>
-  <a class="bonus-hero-card" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал RubUP">
-    <div class="bonus-hero-copy">
-      <span class="bonus-eyebrow"><span class="bonus-live-dot"></span> RUBUP В TELEGRAM</span>
-      <h2>Розыгрыши и призы</h2>
-      <span class="bonus-telegram-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.1L3 9.8 21 3Z"/><path d="m9.7 13.9 5.1-5.1"/></svg> Открыть канал</span>
-    </div>
-    <div class="bonus-hero-art" aria-hidden="true"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="" loading="lazy" decoding="async"></div>
-    <span class="bonus-hero-glow" aria-hidden="true"></span>
-  </a>
+  <section class="deposit-hero promo-carousel bonus-promo-carousel" aria-label="Акции RubUP" aria-roledescription="карусель">
+    <article class="promo-slide active" data-bonus-slide="0"><img src="/static/images/gift.png" alt="" class="promo-image"><div class="promo-copy"><h1>Подарок</h1><p>за пополнение</p></div></article>
+    <article class="promo-slide" data-bonus-slide="1"><img src="/static/images/addfriend.jpg" alt="" class="promo-image"><div class="promo-copy"><h1>1300 звёзд</h1><p>за каждого друга</p></div></article>
+    <article class="promo-slide" data-bonus-slide="2"><img src="/static/images/prizido18000000.jpg" alt="" class="promo-image"><div class="promo-copy"><h1>500 NFT</h1><p>призы на 1 800 000</p></div></article>
+    <article class="promo-slide" data-bonus-slide="3"><img src="/static/images/kruticase.png" alt="" class="promo-image"><div class="promo-copy"><h1>Кейсы</h1><p>открывай и забирай призы</p></div></article>
+    <div class="promo-controls"><div class="deposit-hero-dots"><button type="button" data-bonus-dot="0" aria-label="Акция 1" aria-current="true"></button><button type="button" data-bonus-dot="1" aria-label="Акция 2"></button><button type="button" data-bonus-dot="2" aria-label="Акция 3"></button><button type="button" data-bonus-dot="3" aria-label="Акция 4"></button></div></div>
+  </section>
+  <a class="bonus-telegram-cta bonus-open-telegram" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.1L3 9.8 21 3Z"/><path d="m9.7 13.9 5.1-5.1"/></svg> Открыть в Telegram</a>
   <button class="friends-card" id="friendsToggle" type="button" aria-expanded="false" aria-controls="friendsPanel">
     <span class="friends-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
     <span class="friends-copy"><strong>Приглашённые друзья</strong><small>Ваш список приглашений</small></span>
     <svg class="friends-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
   </button>
   <div class="friends-panel" id="friendsPanel" hidden>
-    <div class="friends-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M17 8h5m-2.5-2.5v5"/></svg></div>
-    <strong>Пока нет приглашённых друзей</strong>
-    <button class="friends-close" id="friendsClose" type="button">Закрыть</button>
+    <div class="friends-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20M17 8h5m-2.5-2.5v5"/></svg></div>
+    <div class="friends-steps">
+      <div class="friends-step"><span>1</span><div><strong>Поделитесь реферальной ссылкой</strong><small>Отправьте другу персональную ссылку. Попросите его перейти по ней и впервые открыть RubUP.</small></div><button class="friends-share" id="friendsShare" type="button">Поделиться</button></div>
+      <div class="friends-step"><span>2</span><div><strong>Подождите 24 часа</strong><small>После первого входа друга в приложение дождитесь, пока пройдут 24 часа. Это время нужно, чтобы система могла подтвердить приглашение.</small></div></div>
+      <div class="friends-step"><span>3</span><div><strong>Получите подарок в профиль</strong><small>Когда приглашение будет подтверждено, вернитесь в RubUP и заберите бесплатный подарок. Он появится в вашем профиле.</small></div></div>
+    </div>
   </div>
   <div class="bonus-section-heading"><h2>Все розыгрыши</h2></div>
   <a class="bonus-giveaway-card" href="https://t.me/rubup" target="_blank" rel="noopener noreferrer">
@@ -4098,6 +4151,24 @@ body.case-detail-active .bottom-nav{display:none!important}
 
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <script src="/static/games.js?v=1"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),tg=window.Telegram?.WebApp;
+const slides=[...document.querySelectorAll('[data-bonus-slide]')],dots=[...document.querySelectorAll('[data-bonus-dot]')];
+let index=0,timer;
+function go(n){if(!slides.length)return;index=(n+slides.length)%slides.length;slides.forEach((el,i)=>{el.classList.toggle('active',i===index);el.style.transform=i===index?'translate3d(0,0,0)':'translate3d(100%,0,0)'});dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)))}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);clearInterval(timer);timer=setInterval(()=>go(index+1),4800)}));if(slides.length){go(0);timer=setInterval(()=>go(index+1),4800)}
+document.querySelectorAll('.earn-task-card').forEach(card=>{
+ if(!card.querySelector('.earn-task-description')){const d=document.createElement('div');d.className='earn-task-description';d.textContent=card.classList.contains('comments')?'Выполняйте задания сообщества и следуйте условиям, указанным в карточке. После выполнения вернитесь в RubUP для подтверждения.':'Откройте видео или публикацию из задания, выполните нужное действие и вернитесь в приложение для подтверждения.';card.append(d)}
+ if(!card.querySelector('.earn-task-steps')){const list=document.createElement('ol');list.className='earn-task-steps';const data=card.classList.contains('comments')?[['Откройте задание','Изучите условие и перейдите к указанному сообществу.'],['Выполните действие','Оставьте комментарий или выполните другое указанное действие.'],['Подтвердите результат','Вернитесь в RubUP и отправьте подтверждение, если оно требуется.']]:[['Откройте материал','Перейдите по ссылке из задания.'],['Выполните условие','Посмотрите видео или выполните действие полностью.'],['Вернитесь в RubUP','Подтвердите выполнение, если это предусмотрено заданием.']];data.forEach((v,i)=>{const li=document.createElement('li');li.innerHTML='<span>'+(i+1)+'</span><div><strong></strong><small></small></div>';li.querySelector('strong').textContent=v[0];li.querySelector('small').textContent=v[1];list.append(li)});card.append(list)}
+ const top=card.querySelector('.earn-task-topline')||card.querySelector('.earn-task-copy')?.parentElement;if(top&&!top.querySelector('.earn-task-chevron')){const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('class','earn-task-chevron');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="m6 9 6 6 6-6"/>';top.append(icon)}
+ card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-expanded','false');const toggle=()=>{const open=!card.classList.contains('task-expanded');card.classList.toggle('task-expanded',open);card.setAttribute('aria-expanded',String(open))};card.addEventListener('click',e=>{if(!e.target.closest('a,button'))toggle()});card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}})
+});
+$('friendsShare')?.addEventListener('click',e=>{e.stopPropagation();const user=tg?.initDataUnsafe?.user,ref=user?.id?'?start=ref_'+user.id:'?start=ref',link='https://t.me/rubup'+ref,url='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Присоединяйся к RubUP по моей ссылке!');if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank','noopener')});
+const ua=tg?.initDataUnsafe?.user;if(ua?.photo_url){['headerAvatar','profileAvatar'].forEach(id=>{const el=$(id);if(!el)return;const img=document.createElement('img');img.src=ua.photo_url;img.alt='';img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();el.textContent=(ua.first_name||ua.username||'П').slice(0,1).toUpperCase()};el.replaceChildren(img)})}
+document.querySelectorAll('.profile-currency-option').forEach(b=>b.addEventListener('click',()=>document.querySelector('.currency-option[data-currency="'+b.dataset.currency+'"]')?.click()));
+})();
+</script>
 </body>
 
 
