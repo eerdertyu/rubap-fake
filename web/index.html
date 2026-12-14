@@ -2118,9 +2118,8 @@ body.profile-page-active .profile-page{display:block!important}
 #profileTrigger #headerAvatar{z-index:2}
 .profile-page .avatar{width:48px;height:48px;flex:0 0 48px}
 .earn-task-card{cursor:pointer;align-items:flex-start!important;gap:12px!important;padding:14px 15px!important}
-.earn-task-card .earn-task-description,.earn-task-card .earn-task-steps{display:none;opacity:0;max-height:0;overflow:hidden;transform:translateY(-5px);transition:opacity .24s,transform .24s,max-height .3s}
-.earn-task-card.task-expanded .earn-task-description,.earn-task-card.task-expanded .earn-task-steps{display:block;opacity:1;max-height:500px;transform:translateY(0)}
-.earn-task-card.task-expanded .earn-task-steps{display:grid}
+.earn-task-card .earn-task-description{display:block!important;opacity:0;max-height:0;overflow:hidden;pointer-events:none;transform:translateY(-5px);transition:opacity .24s,transform .24s,max-height .3s}.earn-task-card .earn-task-steps{display:grid!important;opacity:0;max-height:0;overflow:hidden;pointer-events:none;transform:translateY(-5px);transition:opacity .24s,transform .24s,max-height .3s}
+.earn-task-card.task-expanded .earn-task-description,.earn-task-card.task-expanded .earn-task-steps{opacity:1;max-height:500px;pointer-events:auto;transform:translateY(0)}
 .earn-task-card .earn-task-name{font-size:16px!important;font-weight:900!important;color:#fff}
 .earn-task-copy small{font-size:11px!important;font-weight:700!important;color:#bdcce1!important;line-height:1.4}
 .earn-task-description{font-size:13px!important;font-weight:650;line-height:1.6!important;color:#e1eaff!important}
@@ -4169,9 +4168,6 @@ const ua=tg?.initDataUnsafe?.user;if(ua?.photo_url){['headerAvatar','profileAvat
 document.querySelectorAll('.profile-currency-option').forEach(b=>b.addEventListener('click',()=>document.querySelector('.currency-option[data-currency="'+b.dataset.currency+'"]')?.click()));
 })();
 </script>
-</body>
-
-
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
   <script src="/static/games.js?v=1"></script>
 </body>
